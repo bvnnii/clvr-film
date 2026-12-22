@@ -26,6 +26,8 @@ references/                         ← Shared knowledge base (all skills read f
   composition/                      ← coverage.md
   continuity/                       ← shot-plan-validation.md
   screenwriting/                    ← story-structure.md, character-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md
+  directing/                        ← blocking-staging.md, performance-direction.md, pacing-transitions.md
+  sound/                            ← sound-design.md
 scripts/                            ← Shared tools (read-only)
   extract_palette.py                ← Palette extraction (requires Pillow + numpy)
   validate_shot_plan.py             ← Shot plan consistency checker (stdlib only)

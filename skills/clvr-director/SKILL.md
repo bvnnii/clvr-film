@@ -22,6 +22,17 @@ Screenwriter  →  Director  →  DP (cinematography skill)
 
 Sources: [StudioBinder — Blocking and Staging](https://www.studiobinder.com/blog/blocking-and-staging/), [No Film School — Film Blocking Guide](https://nofilmschool.com/film-blocking-guide), [Sony Cinematography — The Cinematographer and Scene Blocking](https://sony-cinematography.com/articles/the-cinematographer-and-scene-blocking/).
 
+## References
+
+โหลดเฉพาะไฟล์ที่ workflow ต้องการ:
+
+| File | โหลดเมื่อ |
+|---|---|
+| [blocking-staging.md](../../references/directing/blocking-staging.md) | Full direction, Single scene — geometric patterns, movement, spatial power |
+| [performance-direction.md](../../references/directing/performance-direction.md) | Full direction, Single scene — Weston toolkit, Laban effort, AI performance rules |
+| [pacing-transitions.md](../../references/directing/pacing-transitions.md) | Full direction, Pacing pass — tempo, transition types, short-form pacing |
+| [sound-design.md](../../references/sound/sound-design.md) | Full direction — sound layers, foley matching, sound recipe logging |
+
 ## ขอบเขต
 
 Director **ทำ**:
