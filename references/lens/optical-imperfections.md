@@ -61,7 +61,59 @@ Shutter guide: exposure time = shutter angle / (360 × fps), เช่น 24fps 
 - Night practicals: optional restrained warm film-like halation localized to intense lamps, or distinct flare linked to a motivated camera path; don't conflate the two. For a clean digital look, omit both if scene conditions don't justify them.
 - Moving hand across table: one visible action, natural directional exposure blur following the motion; preserve focus and hand-object contact. Camera remains stationary unless motivated. A clean lens can be cinematic.
 
-## 6. Quality gate
+## 6. Skin & material physical realism
+
+ผิวหนังจริงและวัสดุจริงมีความซับซ้อนที่ AI มักทำให้หายไป ทำให้ดู "สะอาดเกินไป" หรือเหมือนพลาสติก.
+
+### 6.1 ผิวหนัง (skin)
+
+**Subsurface scattering (SSS):**
+- ผิวหนังมีความโปร่งแสงเล็กน้อย แสงทะลุผ่านชั้นผิวแล้วกระจายภายใน ทำให้ผิวดู "นุ่ม" ตามธรรมชาติ
+- เห็นชัดที่สุดเมื่อ backlight ส่องผ่านหู ใบหน้า หรือนิ้วมือ — เกิดโทนแดง/ส้มอุ่น
+- ถ้าไม่มี SSS ผิวจะดูเหมือนพลาสติกหรือโลหะ
+
+**Micro-detail ที่ต้องมี:**
+- รูขุมขน (pores) — เห็นได้ในระยะใกล้ โดยเฉพาะ close-up
+- ขนอ่อน (vellus hair / peach fuzz) — เห็นชัดเมื่อมี backlight หรือ rim light สร้าง "velvety" rim รอบใบหน้า (SIGGRAPH 2017, USC ICT)
+- สีเลือด (blood color variation) — แก้ม จมูก หู มีโทนแดงมากกว่าหน้าผาก
+- ริ้วรอย เส้นผิว (fine lines, texture) — ไม่ใช่ผิวเรียบเป็นกระเบื้อง
+
+**Prompt cues:**
+- `realistic skin texture with visible pores` — ใช้ใน close-up
+- `subtle subsurface scattering on backlit skin` — ใช้เมื่อมี backlight
+- `natural skin imperfections` — ป้องกันผิว airbrushed
+
+### 6.2 ผ้าและผม (fabric & hair)
+
+**น้ำหนักและแรงเฉื่อย (weight & inertia):**
+- ผ้าจริงมีน้ำหนัก — ผ้าหนักห้อยตรง ผ้าบางพลิ้วตามลม
+- ผมมีน้ำหนักและแรงเฉื่อย — เมื่อหัวหยุด ผมยังแกว่งต่อ
+- AI มักทำให้ผ้าและผมเคลื่อนไหวแบบไม่มีน้ำหนัก (floaty) หรือสั่นกระพือโดยไม่มีลม
+
+**AI tells ที่พบบ่อย:**
+- ผ้าเปลี่ยนรูปร่างทีละเฟรม (frame-by-frame warping/shimmering)
+- ผมปลิวในลมที่ไม่มีอยู่จริง
+- เนื้อผ้าหายไปเมื่อซูมออก — ควรยังเห็น weave pattern
+
+**Prompt cues:**
+- `physically accurate fabric draping with natural weight`
+- `hair with realistic inertia and gravity`
+- `clothing fabric texture visible at close range`
+
+### 6.3 Anti-AI tells checklist
+
+เมื่อต้องการภาพสมจริงสูงสุด ตรวจว่า prompt มี cue ต่อต้าน AI tells เหล่านี้:
+
+| AI tell | สาเหตุ | Prompt counter |
+|---|---|---|
+| ผิวเรียบเกินไป | model upscale ลบ high-frequency detail | `realistic skin pores and texture` |
+| ตาไม่นิ่ง / eye-line wobble | frame-by-frame generation | ระบุ eye direction ชัดเจนใน prompt |
+| ผ้า/ผมลอย | ไม่มี physics simulation | `physically grounded motion` |
+| แสงเงาไม่สอดคล้อง | ไม่มี scene-wide lighting model | ระบุ light source position + direction |
+| ความคมเกินจริง | digital sharpening | `restrained digital sharpness` |
+| ไม่มี depth haze | ไม่มี atmospheric model | `atmospheric perspective` (ดู lighting/techniques) |
+
+## 7. Quality gate
 
 ก่อนส่งพรอมต์หรือรีวิว output ตรวจ:
 1. ทุก imperfection มีสาเหตุหรือความตั้งใจในช็อตจริง; ไม่มีการยัด effect stack ทุกข้อเพื่ออ้าง realism.

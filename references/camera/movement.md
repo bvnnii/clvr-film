@@ -158,6 +158,35 @@ When asked a specific montage pattern, preserve the cut plan, change perspective
 - Maintain character blocking, hand/object contact, direction of travel, focus target, exposure, light source, shadow direction and consistent set state. Reproject the background and reflections with viewpoint. For conversation arcs, track 180-degree axis and show crossing/reestablish when intentional; don't mirror the scene. Match entry/exit frame and movement phase at cuts.
 - Check motion timing, screen speed, blur and hold. Don't add arbitrary shake, focus hunting, rubbery morph or flicker as “cinematic”; avoid overcomplicating short clips. Assess actual video only if available; otherwise state prompt-level risk; don't promise model obedience or measured movement.
 
+## Camera weight & inertia
+
+กล้องจริงมีน้ำหนัก การเคลื่อนที่ของกล้องจึงมี "ความรู้สึก" ที่แตกต่างตามวิธีรองรับ. AI มักสร้างการเคลื่อนที่กล้องแบบ "ลอยน้ำ" (floaty) ไม่มีน้ำหนัก ซึ่งเป็นหนึ่งใน AI tells ที่สังเกตได้ง่าย.
+
+### ลักษณะตาม stabilization method
+
+| วิธี | ความรู้สึก | ลักษณะเฉพาะ |
+|---|---|---|
+| **Handheld** | มนุษย์ถือ มีน้ำหนัก | high-frequency micro-shake, breathing rhythm, operator response lag |
+| **Steadicam** | ลอยนุ่มแต่มี inertia | น้ำหนักอยู่ห่างจากกล้อง ดูด bobbing ขณะเดิน แต่ยังมี low-frequency sway |
+| **Gimbal** | เรียบเกือบสมบูรณ์ | มอเตอร์ชดเชยหลายร้อยครั้ง/วินาที ขาด organic micro-movement |
+| **Tripod/dolly** | นิ่งสนิท / เคลื่อนที่สม่ำเสมอ | มี start/stop inertia, ไม่มี shake |
+
+### หลักสำคัญ
+
+- **น้ำหนักกล้อง = natural damping** — กล้องหนักกว่าดูดซับ high-frequency vibration ได้ดีกว่า กล้องเบามี jitter มากกว่า
+- **Inertia ปลอมไม่ได้** — กล้องจริงไม่สามารถเปลี่ยนทิศทางทันที มี acceleration/deceleration
+- **Low-frequency sway = human** — ร่างกายมนุษย์เป็น pendulum ธรรมชาติ สร้าง gentle sway ที่มอเตอร์ไม่จำลอง
+- **AI ไม่มี physics ของ operator** — กล้อง AI มักเคลื่อนที่เหมือน drone ที่ไม่มีมวล
+
+### Prompt cues ตามความต้องการ
+
+| ต้องการ | Prompt cue |
+|---|---|
+| สมจริงแบบ documentary | `handheld camera with natural weight and micro-movements` |
+| ลอยนุ่มแบบหนัง | `Steadicam with subtle inertia and low-frequency sway` |
+| เรียบแต่ยังมีชีวิต | `stabilized camera with slight organic drift` |
+| ป้องกัน AI float | `physically grounded camera movement, no weightless drift` |
+
 ## Sources and visual examples
 
 - Columbia University, [Film Language Glossary: Camera Movement](https://filmglossary.ccnmtl.columbia.edu/term/camera-movement/), [Dolly](https://filmglossary.ccnmtl.columbia.edu/term/dolly-dolly-shot/), [Pan Shot](https://filmglossary.ccnmtl.columbia.edu/term/pan-shot/), [Zoom Shot](https://filmglossary.ccnmtl.columbia.edu/term/zoom-shot/) — film terminology and excerpts.
@@ -174,6 +203,7 @@ When asked a specific montage pattern, preserve the cut plan, change perspective
 ## Quality gate
 
 - ทุกชื่อ movement ตรงกับ physical definition — ไม่สับสน dolly/zoom, pan/truck
+- Camera weight/inertia cues สอดคล้องกับ stabilization method ที่ระบุ — handheld ไม่ smooth เท่า gimbal, Steadicam มี sway
 - ตัวอย่างจาก vendor (Runway, etc.) ระบุว่าเป็น vendor example ไม่ใช่ universal behavior
 - ไม่อ้างว่า AI model จะ reproduce exact camera movement ที่อธิบายในพรอมต์
 - แหล่งอ้างอิงมี URL ที่ตรวจสอบได้

@@ -132,12 +132,40 @@ locked: source position/weather/practical state, actor blocking and set
 ```
 For shot-only request don't force YAML; keep the source record internally and repeat necessary anchors for independent generations. For actual images, report evidence vs inferred off-camera lights.
 
-## 8. Quality gate
+## 8. Atmospheric perspective (depth haze)
+
+Atmospheric perspective คือ depth cue ที่เกิดจากอากาศระหว่างกล้องกับวัตถุ ยิ่งไกลยิ่งเห็นผลชัด เป็นสิ่งที่ภาพจริงมีเสมอแต่ AI มักละเลย.
+
+**ผลที่เกิดขึ้นตามระยะทาง:**
+
+| ระยะ | Contrast | Saturation | Color shift | Detail |
+|---|---|---|---|---|
+| ใกล้ (foreground) | สูง | สูง | ตามจริง | คมชัด |
+| กลาง (midground) | ลดลง | ลดลงเล็กน้อย | เริ่มซีด | เริ่มนุ่ม |
+| ไกล (background) | ต่ำ | ต่ำ | เลื่อนไปน้ำเงิน/เทา | หายไป |
+
+**หลักฟิสิกส์:**
+- Rayleigh scattering ทำให้วัตถุไกลเลื่อนไปโทนน้ำเงิน (ท้องฟ้าแจ่มใส)
+- ในเมืองหรือพื้นที่มีมลพิษ haze อาจเป็นสีเหลือง น้ำตาล หรือส้ม — ไม่ใช่น้ำเงินเสมอไป
+- ความชื้นสูงเพิ่ม scatter ทำให้เอฟเฟกต์ชัดขึ้น
+
+**ใช้ใน prompt:**
+- ระบุ `atmospheric perspective` หรือ `depth haze` เมื่อฉากมี background ไกล
+- ระบุสภาพอากาศ (clear, humid, hazy, misty) เพราะส่งผลต่อระดับ haze
+- ภาพ interior ไม่จำเป็นต้องมี atmospheric perspective ยกเว้นมี smoke/haze ในฉาก
+
+**ข้อควรระวัง:**
+- Haze มากเกินจะลบ depth แทนที่จะสร้าง depth — ใช้พอประมาณ
+- Outdoor haze machine ไม่ค่อยได้ผล ใช้ได้ดีกว่าใน interior
+- แยก atmospheric perspective (depth cue ทั้งฉาก) จาก fog/mist (weather element เฉพาะจุด)
+
+## 9. Quality gate
 
 - Motivation: source exists or is explicitly proposed; position, color and quality do not contradict time/weather or reference. Soft lighting not confused with flat/uniform lighting. No mandatory rim/fill or arbitrary RGB light.
 - Physics: shadows fall away from relevant source, contact and occlusion plausible, reflection/catchlight consistent with viewpoint and material; no unexplained double shadows, independent sun directions or moving light that is neither motivated nor camera-relative reflection.
 - Continuity: source map before camera directions; check face rotation, reverse angle and 180-degree axis; preserve source state and intended contrast/color; allow visible screen-side changes. For deliberate experiential changes (dream, flicker, time jump), describe transition and preserve other scene details.
 - Realistic tone: do not bury skin texture in smoothing or crush all shadows, clip all windows, add fog/rays or overwhelm skin with grade; follow requested aesthetic when deliberately high-key/low-key/abstract. Distinguish lighting from film simulation and post-processing (read optical/film library as needed).
+- Atmospheric perspective: ใช้เมื่อฉากมี background ไกลจริง ไม่ยัดใส่ interior ที่ไม่มี haze. ระดับ haze สอดคล้องกับสภาพอากาศที่ระบุ. แยก atmospheric perspective จาก fog/mist effect.
 - Exposure claims: use measured data only if available; otherwise mark relative/estimated/planned. If no rendered outputs, test prompt logic only. Do not promise lighting consistency in actual AI output without examining frames.
 
 ## 9. Evidence and visual references
