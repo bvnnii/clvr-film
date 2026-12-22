@@ -1,0 +1,170 @@
+<p align="center">
+  <img src="assets/clover-logo.svg" width="200" alt="Clover Film">
+</p>
+
+<h1 align="center">Clover Film</h1>
+
+<p align="center">
+  <strong>AI Cinematic Production Skill Pack</strong><br>
+  เขียนบท &rarr; กำกับ &rarr; ถ่ายทำ &mdash; จาก idea สู่ shot prompt พร้อมใช้
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/skills-4-2DD4A8?style=flat-square" alt="Skills">
+  <img src="https://img.shields.io/badge/references-25-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse-16213e?style=flat-square" alt="Models">
+</p>
+
+---
+
+## แค่บอกสิ่งที่อยากได้
+
+```
+อยากได้คลิปโฆษณากาแฟ 30 วินาที ผู้หญิงนั่งในร้านตอนฝนตก
+```
+
+ไม่ต้องรู้ pipeline ไม่ต้องเลือก skill — ระบบ route ให้อัตโนมัติ ถ้าข้อมูลไม่พอจะถามกลับ
+
+## Pipeline
+
+```
+┌─────────────┐    ┌──────────────┐    ┌───────────────────┐
+│  clvr-       │    │  clvr-        │    │  clvr-             │
+│  screenwriter│───▶│  director     │───▶│  cinematography    │
+│              │    │               │    │                    │
+│  เขียนอะไร    │    │  แสดงยังไง     │    │  ถ่ายยังไง          │
+│  beat sheet  │    │  blocking     │    │  shot prompts      │
+│  characters  │    │  performance  │    │  look bible        │
+│  dialogue    │    │  pacing       │    │  continuity check  │
+└─────────────┘    └──────────────┘    └───────────────────┘
+       │                                         │
+       └────── ข้ามขั้นได้ ถ้ามี input พร้อมแล้ว ──────┘
+```
+
+ใช้ครบ pipeline หรือเข้าตรงที่ขั้นที่ต้องการก็ได้
+
+## Skills
+
+| Skill | หน้าที่ |
+|---|---|
+| **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
+| **clvr-director** | วาง blocking staging performance direction จัดจังหวะฉาก |
+| **clvr-cinematography** | วางมุมกล้อง แสง สี แตกช็อต เขียน prompt เช็กความต่อเนื่อง |
+| **clvr-help** | ถามวิธีใช้ ขอตัวอย่าง prompt ดู route tree |
+
+## ตัวอย่างการใช้งาน
+
+### เขียนบทสั้น
+```
+เขียนบทโฆษณากาแฟ 30 วินาที
+ตัวละคร: ผู้หญิงวัย 25 นั่งอ่านหนังสือในร้านกาแฟ
+โทน: อบอุ่น เศร้านิดหน่อย ฝนตกข้างนอก
+```
+
+### แตก shot prompt
+```
+แตก 3 ช็อต ฉากร้านกาแฟ 15 วินาที ใช้ Seedance
+beat 1: establishing ร้านกาแฟยามฝนตก
+beat 2: insert มือจับแก้วกาแฟ
+beat 3: close-up หน้ายิ้มเบาๆ
+```
+
+### วาง blocking
+```
+วาง blocking ฉากจีบกันในร้านกาแฟ
+Mali นั่งฝั่งหน้าต่าง Fah นั่งตรงข้าม
+หน้าต่างทิศตะวันตก แสงบ่ายส่องเข้ามา
+```
+
+### Full pipeline
+```
+อยากได้คลิป MV 60 วินาที
+เรื่องราว: สองคนเจอกันในร้านกาแฟ ฝนตก จากแปลกหน้ากลายเป็นคนรู้จัก
+โทน: โรแมนติก สีอุ่น แสงธรรมชาติ
+ใช้ Seedance 2.5
+```
+
+## Knowledge Base
+
+Skill pack มี reference files 25 ไฟล์ ครอบคลุม:
+
+| หมวด | เนื้อหา |
+|---|---|
+| **Camera** | โปรไฟล์กล้อง, camera movement |
+| **Lens** | โปรไฟล์เลนส์, focal length, optical imperfections |
+| **Film** | ฟิล์ม motion picture, still, print, digital simulation |
+| **Lighting** | เทคนิคแสง |
+| **Color** | วิเคราะห์ palette จากภาพ reference |
+| **Composition** | coverage patterns |
+| **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต |
+| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video) |
+| **Screenwriting** | story structure, character bible, scene writing, dialogue, genre, handoff format |
+
+## Model Adapters
+
+รองรับ AI video/image models:
+
+- **Veo** (Google)
+- **Runway** (Gen-3/Gen-4)
+- **Seedance** (ByteDance) — 2.0 / 2.5 / Fast
+- **HappyWan** (Wan)
+- **Muse Video** (MuseAI)
+
+ไม่ระบุ model ก็ได้ — ระบบใช้ core template ที่ไม่ผูกกับ model ใดโดยเฉพาะ
+
+## หลักการออกแบบ
+
+- **Three-scope hierarchy** — series &rarr; scene &rarr; shot แต่ละ scope ล็อกข้อเท็จจริงของตัวเอง
+- **World-space anchoring** — ระบุตำแหน่งจาก landmark ในฉาก ไม่ใช่ซ้าย/ขวาของจอ
+- **Evidence over invention** — แยก measured / observed / inferred / proposed ไม่แต่งข้อเท็จจริง
+- **Thai notes, English prompts** — โน้ตเป็นไทย prompt เป็นอังกฤษ (ค่าเริ่มต้น)
+- **YAML handoff** — ส่งต่อระหว่าง skill ด้วย structured YAML ที่มีทั้ง Thai และ `_en` fields
+
+## โครงสร้างโปรเจกต์
+
+```
+clvr-film/
+├── SKILL.md                          ← จุดเข้า + routing
+├── CLAUDE.md                         ← คู่มือสำหรับ Claude Code
+├── skills/
+│   ├── clvr-cinematography/          ← DP: มุมกล้อง แสง สี shot prompts
+│   ├── clvr-director/                ← กำกับ: blocking performance pacing
+│   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
+│   └── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
+├── references/                       ← ฐานความรู้ 25 ไฟล์
+├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
+├── assets/                           ← SVG assets
+└── agents/openai.yaml                ← OpenAI agent config
+```
+
+## การใช้งาน
+
+### Claude Code
+Skill ถูก discover อัตโนมัติผ่าน `.claude/skills/` symlinks เรียกใช้ผ่าน slash commands:
+
+```
+/clvr-screenwriter
+/clvr-director
+/clvr-cinematography
+/clvr-help
+```
+
+### OpenAI (ChatGPT, Codex, API)
+ใช้ผ่าน `agents/openai.yaml` — อ้าง `$clvr-film` ใน prompt
+
+## Scripts
+
+```bash
+# ตรวจสอบ shot plan
+python3 scripts/validate_shot_plan.py plan.json
+
+# วิเคราะห์ palette จากภาพ
+python3 scripts/extract_palette.py image.png --colors 6
+```
+
+---
+
+<p align="center">
+  <strong>Cinema Lover &rarr; Clover &rarr; clvr</strong><br>
+  <sub>by <a href="https://github.com/bvnnii">bvnnii</a></sub>
+</p>

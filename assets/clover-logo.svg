@@ -1,0 +1,85 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leaf1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4A8"/>
+      <stop offset="100%" stop-color="#0F9B6E"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D8AE"/>
+      <stop offset="100%" stop-color="#12A877"/>
+    </linearGradient>
+    <linearGradient id="leaf3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E8C63"/>
+      <stop offset="100%" stop-color="#2BC9A0"/>
+    </linearGradient>
+    <linearGradient id="leaf4" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#15B07A"/>
+      <stop offset="100%" stop-color="#38DDB5"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1A9E72"/>
+      <stop offset="100%" stop-color="#0D7A55"/>
+    </linearGradient>
+    <linearGradient id="filmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="190" fill="url(#filmGrad)" filter="url(#shadow)"/>
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#2DD4A8" stroke-width="1" opacity="0.3"/>
+
+  <!-- Film strip ring -->
+  <g opacity="0.12">
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#fff" stroke-width="16"/>
+    <!-- Sprocket holes -->
+    <rect x="192" y="26" width="16" height="10" rx="2" fill="#1a1a2e"/>
+    <rect x="192" y="364" width="16" height="10" rx="2" fill="#1a1a2e"/>
+    <rect x="26" y="195" width="10" height="16" rx="2" fill="#1a1a2e"/>
+    <rect x="364" y="195" width="10" height="16" rx="2" fill="#1a1a2e"/>
+    <rect x="62" y="82" width="14" height="10" rx="2" fill="#1a1a2e" transform="rotate(-45 69 87)"/>
+    <rect x="324" y="82" width="14" height="10" rx="2" fill="#1a1a2e" transform="rotate(45 331 87)"/>
+    <rect x="62" y="308" width="14" height="10" rx="2" fill="#1a1a2e" transform="rotate(45 69 313)"/>
+    <rect x="324" y="308" width="14" height="10" rx="2" fill="#1a1a2e" transform="rotate(-45 331 313)"/>
+  </g>
+
+  <!-- Four-leaf clover -->
+  <g transform="translate(200, 185)" filter="url(#glow)">
+    <!-- Top-left leaf -->
+    <path d="M-8,-8 C-8,-45 -45,-65 -55,-55 C-65,-45 -45,-8 -8,-8 Z" fill="url(#leaf1)" opacity="0.95"/>
+    <!-- Top-right leaf -->
+    <path d="M8,-8 C8,-45 45,-65 55,-55 C65,-45 45,-8 8,-8 Z" fill="url(#leaf2)" opacity="0.95"/>
+    <!-- Bottom-left leaf -->
+    <path d="M-8,8 C-8,45 -45,65 -55,55 C-65,45 -45,8 -8,8 Z" fill="url(#leaf3)" opacity="0.90"/>
+    <!-- Bottom-right leaf -->
+    <path d="M8,8 C8,45 45,65 55,55 C65,45 45,8 8,8 Z" fill="url(#leaf4)" opacity="0.90"/>
+
+    <!-- Leaf veins -->
+    <line x1="-6" y1="-6" x2="-38" y2="-38" stroke="#fff" stroke-width="0.8" opacity="0.25"/>
+    <line x1="6" y1="-6" x2="38" y2="-38" stroke="#fff" stroke-width="0.8" opacity="0.25"/>
+    <line x1="-6" y1="6" x2="-38" y2="38" stroke="#fff" stroke-width="0.8" opacity="0.2"/>
+    <line x1="6" y1="6" x2="38" y2="38" stroke="#fff" stroke-width="0.8" opacity="0.2"/>
+
+    <!-- Center dot -->
+    <circle cx="0" cy="0" r="5" fill="#1a1a2e" opacity="0.6"/>
+    <circle cx="0" cy="0" r="3" fill="#2DD4A8" opacity="0.8"/>
+
+    <!-- Stem -->
+    <path d="M0,8 C2,35 8,70 4,100 C2,110 -2,115 -4,120" stroke="url(#stem)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Text: clvr -->
+  <text x="200" y="340" text-anchor="middle" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="8" fill="#fff" opacity="0.9">CLVR</text>
+  <text x="200" y="362" text-anchor="middle" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="300" letter-spacing="4" fill="#2DD4A8" opacity="0.7">F I L M</text>
+</svg>
