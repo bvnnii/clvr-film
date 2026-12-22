@@ -1,0 +1,13 @@
+interface:
+  display_name: Clover Film
+  short_description: AI cinematic production — เขียนบท วาง blocking แตกช็อต เขียนพรอมต์วิดีโอ
+  default_prompt: ใช้ $clvr-film อยากได้คลิป 30 วิ แบ่งฉากเป็น 3 ช็อต เขียนพรอมต์แยกช็อตและเช็กความต่อเนื่องให้ด้วย
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
