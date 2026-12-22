@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```
 SKILL.md                            ← Pack entry point (routes to skills below)
 skills/
+  clvr-mode/SKILL.md                ← Orchestrator: รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default)
   clvr-cinematography/SKILL.md      ← Main DP skill: routing, shot prompts, look bibles, continuity
   clvr-help/SKILL.md                ← Navigator: help, examples, troubleshooting
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff

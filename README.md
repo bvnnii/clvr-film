@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-4-2DD4A8?style=flat-square" alt="Skills">
+  <img src="https://img.shields.io/badge/skills-5-2DD4A8?style=flat-square" alt="Skills">
   <img src="https://img.shields.io/badge/references-25-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video-16213e?style=flat-square" alt="Models">
 </p>
@@ -42,6 +42,7 @@ clvr-screenwriter ──▶ clvr-director ──▶ clvr-cinematography
 
 | Skill | หน้าที่ |
 |---|---|
+| **clvr-mode** | **Orchestrator** — รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default entry point) |
 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
 | **clvr-director** | วาง blocking staging performance direction จัดจังหวะฉาก |
 | **clvr-cinematography** | วางมุมกล้อง แสง สี แตกช็อต เขียน prompt เช็กความต่อเนื่อง |
@@ -122,6 +123,7 @@ clvr-film/
 ├── SKILL.md                          ← จุดเข้า + routing
 ├── CLAUDE.md                         ← คู่มือสำหรับ Claude Code
 ├── skills/
+│   ├── clvr-mode/                    ← Orchestrator: วิ่ง pipeline อัตโนมัติ
 │   ├── clvr-cinematography/          ← DP: มุมกล้อง แสง สี shot prompts
 │   ├── clvr-director/                ← กำกับ: blocking performance pacing
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
@@ -138,6 +140,7 @@ clvr-film/
 Skill ถูก discover อัตโนมัติผ่าน `.claude/skills/` symlinks เรียกใช้ผ่าน slash commands:
 
 ```
+/clvr-mode                ← orchestrator (default — รับ brief แล้วจัดการให้จบ)
 /clvr-screenwriter
 /clvr-director
 /clvr-cinematography

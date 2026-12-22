@@ -17,6 +17,7 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 
 | Skill | Use when |
 |---|---|
+| [clvr-mode](skills/clvr-mode/SKILL.md) | **Orchestrator** — รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default) |
 | [clvr-cinematography](skills/clvr-cinematography/SKILL.md) | วางมุมกล้อง แสง สี แตกช็อต เขียนพรอมต์ เช็กความต่อเนื่อง |
 | [clvr-help](skills/clvr-help/SKILL.md) | ถามวิธีใช้ ขอตัวอย่าง prompt ดู route tree |
 | [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md) | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
@@ -40,6 +41,7 @@ Brief → Screenwriter → Director → Cinematography → Shot prompts
 
 บอกสิ่งที่ต้องการ แล้วระบบจะ route ไปยัง skill ที่ถูกต้อง:
 
+- brief ภาษาคนไม่ระบุขั้น / ต้องการครบ pipeline → [clvr-mode](skills/clvr-mode/SKILL.md) **(default)**
 - เขียนบท / สร้างตัวละคร / แตก beat → [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md)
 - วาง blocking / กำกับฉาก / จัดจังหวะ → [clvr-director](skills/clvr-director/SKILL.md)
 - แตกช็อต / เขียน prompt / เช็กความต่อเนื่อง / look bible → [clvr-cinematography](skills/clvr-cinematography/SKILL.md)
