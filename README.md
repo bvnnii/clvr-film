@@ -85,10 +85,10 @@ Skill pack มี reference files 25 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
-| **Camera** | โปรไฟล์กล้อง, camera movement |
-| **Lens** | โปรไฟล์เลนส์, focal length, optical imperfections |
+| **Camera** | โปรไฟล์กล้อง, camera movement, camera weight & inertia |
+| **Lens** | โปรไฟล์เลนส์, focal length, optical imperfections, skin & material realism, anti-AI tells |
 | **Film** | ฟิล์ม motion picture, still, print, digital simulation |
-| **Lighting** | เทคนิคแสง |
+| **Lighting** | เทคนิคแสง, atmospheric perspective (depth haze) |
 | **Color** | วิเคราะห์ palette จากภาพ reference |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต |
