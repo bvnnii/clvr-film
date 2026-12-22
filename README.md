@@ -130,7 +130,8 @@ clvr-film/
 │   ├── clvr-director/                ← กำกับ: blocking performance pacing
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   └── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
-├── references/                       ← ฐานความรู้ 25 ไฟล์
+├── examples/                         ← ตัวอย่าง output ครบ pipeline
+├── references/                       ← ฐานความรู้ 29 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
 ├── assets/                           ← SVG assets
 └── agents/openai.yaml                ← OpenAI agent config
