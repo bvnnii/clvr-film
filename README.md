@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/skills-4-2DD4A8?style=flat-square" alt="Skills">
   <img src="https://img.shields.io/badge/references-25-0F9B6E?style=flat-square" alt="References">
-  <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse-16213e?style=flat-square" alt="Models">
+  <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video-16213e?style=flat-square" alt="Models">
 </p>
 
 ---
@@ -28,20 +28,15 @@
 ## Pipeline
 
 ```
-┌─────────────┐    ┌──────────────┐    ┌───────────────────┐
-│  clvr-       │    │  clvr-        │    │  clvr-             │
-│  screenwriter│───▶│  director     │───▶│  cinematography    │
-│              │    │               │    │                    │
-│  เขียนอะไร    │    │  แสดงยังไง     │    │  ถ่ายยังไง          │
-│  beat sheet  │    │  blocking     │    │  shot prompts      │
-│  characters  │    │  performance  │    │  look bible        │
-│  dialogue    │    │  pacing       │    │  continuity check  │
-└─────────────┘    └──────────────┘    └───────────────────┘
-       │                                         │
-       └────── ข้ามขั้นได้ ถ้ามี input พร้อมแล้ว ──────┘
+clvr-screenwriter ──▶ clvr-director ──▶ clvr-cinematography
+     [what]              [how]              [shoot]
+
+  beat sheet           blocking           shot prompts
+  characters           performance        look bible
+  dialogue             pacing             continuity
 ```
 
-ใช้ครบ pipeline หรือเข้าตรงที่ขั้นที่ต้องการก็ได้
+> ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้ ถ้ามี input พร้อมแล้ว
 
 ## Skills
 
