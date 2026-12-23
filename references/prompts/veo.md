@@ -13,6 +13,18 @@ Research snapshot: 2026-12-22. Use the [core templates](core.md) for scene locks
 
 Cloud Veo 3.1 lists 16:9 and 9:16, 24 fps, English prompt language. Thai dialogue should be preserved verbatim as a creative instruction; language accuracy is not guaranteed. Cloud subject reference mode supports up to three images of a single subject, not necessarily three separate identities. Do not invent UI controls or assume an API mode supports Flow ingredients; check official mode-specific docs.
 
+Prompt length: 1,024 tokens in the Gemini API. Compact is often required here; keep identity, dialogue, contact, light direction and end state. See [length and density](length-and-density.md).
+
+### Production controls (checked 2026-12-24)
+
+- **Resolution and duration are linked:** 1080p, 4K and reference images need 8 s; extension runs at 720p. Third-party guides quoting Google's docs; confirm in the interface.
+- **Audio:** guides to the Gemini API describe it as always on; other gateways expose `generateAudio`.
+- **Negatives:** a `negativePrompt` appears in Google Cloud examples but not in the Gemini API parameters. Use the field only where it exists.
+- **Seed:** optional where exposed; it helps similarity but does not guarantee the same result.
+- **People:** a `personGeneration` setting controls whether people, or only adults, may be generated, and allowed values vary by mode.
+- **Extending speech:** a voice that is not present in the last second of the clip does not extend well.
+- **Multi-shot:** no shot list setting. Generate separate clips and edit.
+
 ## 2. Core prompt model
 
 ### Text-to-video
@@ -75,6 +87,7 @@ For Cloud Veo where extension is available, current docs describe a 7s addition 
 For many shots, independently select supported durations, scene reference and coverage, then assemble in an editor rather than forcing frame-accurate multicuts into one short clip. On revision use the least necessary change; for actual generated frames, inspect identity, hand contact, geometry, speaker, audio and cut. No generated video is implied by a prompt plan.
 
 ## Sources
+- [ScreenWeaver — Veo 3.1 settings](https://www.screenweaver.ai/blog/prompting-veo-guide), [Prompt Architects — Veo audio](https://prompt-architects.com/blog/150-prompting-audio-in-veo-3-1-sound-music-ambience) and [Vercel — Veo 3.1 parameters](https://vercel.com/ai-gateway/models/google/veo-3.1-generate-001) — third-party, used for production controls
 - [Google Flow — create video](https://support.google.com/flow/answer/16353334)
 - [Google Flow — models and supported features](https://support.google.com/flow/answer/16352836)
 - [Google Cloud — Veo 3.1 model specifications](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate)

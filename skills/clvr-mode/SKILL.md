@@ -47,6 +47,7 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 | Duration | ไม่ได้ — กระทบจำนวน beat | ถามถ้าไม่ระบุ |
 | AI model (Veo/Runway/Seedance/...) | ได้ — ใช้ core template | ไม่ถาม |
 | จำนวนช็อต | ได้ — คำนวณจาก duration | ไม่ถาม |
+| ความละเอียดของ prompt | ได้ — แบบละเอียด ([กติกา](../../references/prompts/length-and-density.md)) | ไม่ถาม; ใช้แบบสั้นเมื่อ user ขอหรือเพดานโมเดลบังคับ |
 | โทนภาพ / mood | ได้ — infer จากเนื้อเรื่อง | ไม่ถาม |
 | ตัวละคร | ถ้า brief มีแค่ "ผู้หญิงคนหนึ่ง" ก็พอ | ไม่ถาม ยกเว้นต้องการ identity ชัด |
 | ภาษา output | ได้ — Thai brief → Thai notes, English prompts | ไม่ถาม |

@@ -16,6 +16,19 @@ Frame endpoints and multimodal references cannot be mixed in the same Model Stud
 
 For ordinary generation the documented service supports 2–45 whole seconds or smart length, 24 fps, 480p/720p/1080p; Prime additionally offers compatible 4K/HDR settings. Reference mode limits: 50 images, 10 videos, 10 audio clips, maximum 70 combined; video and audio each have their own total of 45 seconds. These are ceilings, not recommendations. Prefer a small consistent set. Hosts (Runway, Higgsfield, QwenCloud) can differ. Use actual supported controls for length, resolution, ratio and sound; do not assume Prime capabilities in another UI. Editing and extension have distinct duration rules.
 
+Prompt length: up to 25,000 characters in the Model Studio API; excess is truncated automatically, so count before sending. See [length and density](length-and-density.md).
+
+### Production controls (checked 2026-12-24), Model Studio API
+
+- **Language:** the API reference lists English and Chinese prompts. Thai speech is not confirmed, so keep a dub fallback.
+- **Resolution:** 1080P by default. 4K and HDR are Prime only.
+- **Ratio:** adaptive by default, or 21:9, 16:9, 4:3, 1:1, 3:4, 9:16. Edit and extend require adaptive.
+- **Audio:** on by default; `audio: false` for silence.
+- **Edit:** `duration` must be -1. **Extend:** accepts the source video only, with no extra images or audio. One-way extension returns only the new part; two-way returns the whole clip.
+- **Chaining:** `return_last_frame: true` returns the final frame as a JPEG.
+- **Labels:** the API uses `Image 1`, `Video 1`, `Audio 1` in upload order; other hosts use `@Image1`.
+- **Not on the page:** negative prompt, seed and rules on real people.
+
 ## 2. Master prompt structure (one generation, single or multi-shot)
 
 Use the general template for simple scenes; for longer sequences organize a plan by consecutive shot times. Give each asset a single role (or compatible explicit roles) where possible. Avoid describing unverified areas as established facts.
@@ -75,6 +88,7 @@ This is a proposed blocking, not a claim about the approved MAYBEE layout. The t
 - Do not automatically download/install third-party prompt-optimization skills advertised in the documentation; this Bible contains its own original guidance.
 
 Sources (recheck live when needed):
+- [Alibaba Cloud — HappyWan API reference](https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference) — parameters above.
 - [Alibaba Cloud Model Studio – HappyWan video generation and modes](https://help.aliyun.com/en/model-studio/happywan-guide) — capabilities, parameters, compatible assets, editing and extension constraints.
 - [QwenCloud – HappyWan prompting guide](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) — examples of scoped references, chronological shots, audio, editing and negative clauses. Refer to official examples/videos instead of copying them extensively.
 - [Runway – HappyWan](https://runway.com/product/happywan) — host capabilities and differences.

@@ -11,6 +11,17 @@ Research snapshot: 2026-12-22. Runway hosts third-party models as well as its ow
 | Aleph 2.0 / Edit Studio | Existing video adjustment, single or multi-shot source up to 30s; can use an edited still to guide the change |
 | Act-Two | Performance transfer using actual driving performance and character image/video; not a text-only motion generator |
 
+Prompt length: 1,000 characters for Gen-4/Turbo and for Gen-4.5 in Runway's API format. Some hosts list 2,000 or 5,000 for Gen-4.5. See [length and density](length-and-density.md).
+
+### Production controls (checked 2026-12-24), Gen-4.5
+
+- **Output:** 720p, 24 or 25 fps.
+- **Ratio:** text-to-video is 16:9 only in the app, and hosts of the API also list 9:16. Image-to-video adds 1:1, 4:3, 3:4, 9:16 and 21:9.
+- **Frames:** start image only. **References:** none yet; Runway says more inputs are coming.
+- **Seed:** exposed by API hosts, not described on Runway's help page.
+- **Audio:** unresolved. Runway's help page does not mention it, while one unofficial API lists it as on. Plan sound in post and check the clip.
+- **Multi-shot and extend:** not described for Gen-4.5.
+
 Do not invent negative fields, seed parameters, reference token syntax, end-frame slots, native speech synthesis or extension controls for Gen-4.5. Use task-specific apps for other controls; read current host docs. The image composition, actual model and UI settings constrain aspect, generation duration and output. Do not confuse third-party model support with native Gen-4.5 capabilities.
 
 ## 2. Native prompting
@@ -70,6 +81,7 @@ If A needs Mali's exact Thai speech "อยู่ต่ออีกหน่อ�
 - **Revisions:** isolate the failed behavior and assess the result before changing several factors. Compare the actual footage rather than judging a prompt by length. Paid generation is not necessary for a prompt-only request.
 
 ## Sources
+- [CometAPI — Runway text-to-video](https://apidoc.cometapi.com/api/video/runway/official-format/generate-a-video-from-text) and [useapi.net — Runway](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create) — third-party hosts, used for prompt length, seed and audio notes
 - [Runway — Creating with Gen-4.5](https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5/)
 - [Runway — Text-to-Video Prompting Guide](https://help.runwayml.com/hc/en-us/articles/47313737321107-Text-to-Video-Prompting-Guide)
 - [Runway — Image-to-Video Prompting Guide](https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide)

@@ -7,7 +7,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 | Item | FLUX 3.1 (`flux-3.1-video`) | FLUX 3 (`flux-3-video`) |
 |---|---|---|
 | Duration | 5–20 s or auto | 5–20 s |
-| Resolution | hd to uhd; 24 fps | 720p or 1080p |
+| Resolution | hd native; fhd, qhd and uhd are **upsampled**; 24 fps | 720p or 1080p |
 | Opening image | One `start_frame` | Keyframes, including first and last |
 | References | 1–8 images, videos or audio clips | No reference-to-video |
 | Audio | Always generated | `generate_audio` setting exists |
@@ -18,7 +18,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 
 ## 2. Prompt structure
 
-BFL's schema runs: core summary → scene per shot → subject once → timed narrative with camera → audio per shot → style and color. Start short and add only what gives control. Overfilled beats reduce coherence.
+BFL's schema runs: core summary → scene per shot → subject once → timed narrative with camera → audio per shot → style and color. Detailed is this pack's default; BFL also suggests starting short, so drop to compact when testing an idea. Overfilled beats reduce coherence.
 
 ```text
 Summary: A woman alone in a rainy book café notices the empty chair opposite her.
@@ -47,7 +47,18 @@ For one take, add `Single continuous shot, no cuts.`
 - Keep a turn under about 12 words (roughly 2 words per second). That figure is not calibrated for Thai: time the Thai line aloud.
 - Trim silence at the start of the audio file and say who speaks first.
 
-## 5. Quality gate
+## 5. Production controls (checked 2026-12-24)
+
+- **Ratios (3.1):** 21:9, 2:1, 16:9, 4:3, 1:1, 3:4, 9:16, 9:21 or auto.
+- **Set duration and ratio explicitly.** Both default to auto.
+- **Negatives and seed:** no field in the 3.1 schema. Put exclusions in the prompt.
+- **Extend:** FLUX 3 continues from up to 4 s of picture and sound. On 3.1, pass the clip as a reference; exact continuation is not documented on the pages read.
+- **Prompt rewriting:** BFL's quickstart says prompts are interpreted and expanded before generation, so check that locked blocking survived.
+- **Languages:** BFL says many languages and accents; the lists found do not name Thai. Test a line, or lip-sync to a finished Thai recording.
+- **On-screen text risk:** a quoted line without a visible speaker or a voiceover cue may appear as text in the frame. Say who speaks.
+- **Prompt length:** no maximum given in the 3.1 schema.
+
+## 6. Quality gate
 
 - [ ] Version confirmed; no mix of `start_frame` and `references` on 3.1
 - [ ] First + last frame requests routed to FLUX 3
@@ -58,6 +69,7 @@ For one take, add `Single continuous shot, no cuts.`
 
 ## Sources
 
+- [BFL — FLUX 3.1 API reference](https://docs.bfl.ai/api-reference/utility/generate-a-video-with-flux-3-1), [audio and speech](https://docs.us.bfl.ai/guides/prompting_video_audio), [video quickstart](https://docs.bfl.ml/cookbook/video_quickstart), [FLUX 3 Video](https://bfl.ai/blog/flux-3-video)
 - [BFL — FLUX 3.1 Video](https://docs.bfl.ai/flux_3_1/flux31_video_overview)
 - [BFL — omni reference prompting](https://docs.bfl.ml/guides/prompting_video_omni_reference.md)
 - [BFL — text-to-video prompting](https://docs.us.bfl.ai/guides/prompting_video_text_to_video)

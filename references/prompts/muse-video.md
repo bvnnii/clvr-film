@@ -17,6 +17,15 @@ Meta Model API model: `muse-video-2.0`. Clips: 4–30 whole seconds (default 10)
 
 Input clips must satisfy Meta's format constraints: MP4/MOV, exact supported output-ratio size, 24 fps, baked-in orientation, at least 4s each, total video input <=30s. Preserve aspect via fitting/padding or appropriate cropping rather than stretching. Documented reference-audio total 128 MiB. Check external host controls; do not invent a seed, audio disable switch, keyframe API field, or 4K support. On Mage, e.g., extension is an explicit UI toggle.
 
+Prompt length: up to 10,000 characters on fal; another host lists 4,000. Check the host. See [length and density](length-and-density.md).
+
+### Production controls (checked 2026-12-24), Meta API
+
+- **People:** A-list celebrities, national politicians and iconic film characters are blocked, whether named or shown. So are sexual or humiliating content about real people and realistic deceptive endorsements.
+- **Audio:** no off switch. Ask for the sounds you want, or remove the track in post.
+- **Edit:** length and ratio come from your settings, not the source. Sound is regenerated unless you write `Keep @Video1's original audio unchanged.`
+- **Not stated by Meta:** maximum prompt length, languages, negative prompt and seed. Test Thai speech before planning a scene around it.
+
 ## 2. Model-adapted core prompt
 
 Use natural descriptions of visible actions and audible sounds. Identify inputs with case-sensitive labels @Image1, @Video1, @Audio1, numbered separately per attachment type, only when actually present on the selected host. API rejects unknown tags. Prefer named characters linked to tags at first mention; specify roles and what remains coherent. Keep editing instructions such as future trims or dubbing outside generation prompt. Dialogue is quoted exactly with speaker's name.

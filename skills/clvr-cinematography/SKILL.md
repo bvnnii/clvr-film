@@ -54,7 +54,7 @@ For look bible and color extraction workflows, prompt mode does not apply.
 | Grok Imagine 1.5 | [Grok Imagine guide](../../references/prompts/grok-imagine.md) | Image tags start at 0; a pinned first frame shifts numbering. |
 | FLUX 3 / 3.1 Video | [FLUX Video guide](../../references/prompts/flux-video.md) | 3 and 3.1 take different inputs; 3.1 always has audio. |
 | LTX-2.5 | [LTX guide](../../references/prompts/ltx.md) | One paragraph; 48/50 fps available; no reference-to-video listed. |
-| Not specified or unknown | Core templates only | Plain descriptive language, no model-specific syntax. |
+| Not specified or unknown | Core templates only | Plain descriptive language, no model-specific syntax. Suggest a model from the [matrix](../../references/prompts/model-matrix.md) only if asked or if the brief needs a specific capability. |
 
 ### 4. Load references selectively
 
@@ -76,6 +76,8 @@ After routing, load only the references the workflow needs. The table below maps
 | Digital film simulations, ETERNA sim | [digital film simulation](../../references/film/digital-simulation.md) |
 | Color analysis, palette roles | [color palette extraction](../../references/color/palette-extraction.md) |
 | Coverage, axis, reverse angles, continuity | [coverage and continuity](../../references/composition/coverage.md) |
+| Which model fits, or a cross-model limit check | [model matrix](../../references/prompts/model-matrix.md) |
+| Prompt length, action budget, model text caps (every shot prompt) | [length and density](../../references/prompts/length-and-density.md) |
 | Prompt templates, preflight | [core prompt templates](../../references/prompts/core.md) |
 | Slow motion, time-lapse, ramps, music-beat timing | [speed and time](../../references/camera/speed-and-time.md) |
 | Native audio vs post, sound wording, Thai dialogue | [sound design](../../references/sound/sound-design.md) |
@@ -151,6 +153,7 @@ Separate actual film stock, gauge, processing, grade, print stage, and digital s
 
 ## Compose prompts and validate the plan
 
+- Write detailed prompts by default; compact only on request or when the model's text cap requires it. Add visible detail, not extra events, and fit actions to the seconds ([length and density](../../references/prompts/length-and-density.md)).
 - Use the core prompt templates and model adapter selected in the routing step. Select relevant knowledge rather than serializing the whole library into the prompt. Instantiate all needed placeholders; keep actual reference roles and identifiers distinct.
 - Establish shared scene locks and action-state entry/exit before independent clip prompts. Repeat needed visible anchors in each clip, choose appropriate view and story function, preserve exact dialogue and timing. Resolve contradictions before delivery; explicitly label feasible assumptions or ask only when essential. If first/last frames or references conflict, do not manufacture a physically impossible match.
 - For a complex sequential edited video plan, optionally use [shot plan validation](../../references/continuity/shot-plan-validation.md) and the read-only `../../scripts/validate_shot_plan.py` to catch declared duration, state, dialogue and camera-mode inconsistencies. It cannot inspect natural-language prompts, infer geometry or verify video outputs; perform the template preflight and semantic review either way. Don't require the manifest for simple or prompt-only tasks.
