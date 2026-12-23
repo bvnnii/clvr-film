@@ -47,6 +47,20 @@ CineStill 800T เป็น tungsten-balanced color negative สำหรับ 
 - [CineStill อธิบายความแตกต่างจาก cinema stock](https://help.cinestillfilm.com/hc/en-us/articles/360028873932-Is-CineStill-film-just-repackaged-Motion-Picture-film)
 - Cue ที่เสนอ: "Tungsten-balanced nocturnal photographic look, restrained reddish halation only around intensely bright practical lights, natural shadow texture." ไม่แผ่ halo รอบริมฝีปากหรือทุกคนในเฟรม
 
+## Kodachrome (เลิกผลิต, ใช้เป็น reference ทางประวัติศาสตร์)
+
+- ฟิล์ม color reversal ของ Kodak เริ่มปี 1935 หยุดผลิตปี 2009 และม้วนสุดท้ายล้างเมื่อ 18 มกราคม 2011
+- ตัวฟิล์มไม่มี color coupler สีเกิดทีละชั้นระหว่างล้างด้วย process K-14 จึง **ไม่ใช่** E-6 และไม่ใช่ Ektachrome
+- แหล่งที่อ่านบรรยายว่าเกรนละเอียด คมชัด สีเข้มแต่เป็นธรรมชาติ และคงสีได้นาน
+- เคยใช้ทั้งภาพนิ่งและฟิล์มหนังสมัครเล่น จึงเข้ากับแฟลชแบ็กยุคกลางศตวรรษที่ 20 ร่วมกับ [Super 8](retro-formats.md) ได้
+
+Cue ที่เสนอ: `Mid-century color slide look: clear direct sunlight, dense but separated colors, a deep red dress distinct from neutral stone, crisp fine detail, firm shadows, natural skin.`
+
+- ให้สีจัดมาจาก **ของในฉาก** เช่น ชุดแดงหรือรถสีฟ้า ไม่ใช่ดัน saturation ทั้งภาพจนหน้าแดง
+- สีซีดอมชมพูไม่ใช่ค่าเริ่มต้นของ Kodachrome เพราะจุดเด่นที่ถูกพูดถึงคือสีคงทน
+
+แหล่ง: [K-14 process](https://en.wikipedia.org/wiki/K-14_process), [SFMOMA — Sun and Shadow](https://openspace.sfmoma.org/2011/02/sun-and-shadow/), [Digital Camera World](https://www.digitalcameraworld.com/au/features/kodachrome-10-things-we-remember-a-decade-after-its-death), [Capture — Kodachrome](https://order.capture.com/blogs/photo/kodachrome)
+
 ## วิธีนำไปใช้
 
 - เลือก still-film look เมื่อ visual brief เหมาะ เช่น vintage family album, intimate portrait, urban snapshot. ไม่อ้างว่า AI ถ่ายด้วยม้วนฟิล์มจริง
@@ -56,7 +70,7 @@ CineStill 800T เป็น tungsten-balanced color negative สำหรับ 
 
 ## Quality gate
 
-- แยก negative (C-41) จาก reversal (E-6) — ไม่ใช้เป็นคำพ้อง
+- แยก negative (C-41) จาก reversal (E-6) — ไม่ใช้เป็นคำพ้อง; Kodachrome เป็น reversal ที่ใช้ K-14
 - ไม่อ้างว่า film stock ยังมีจำหน่ายโดยไม่ตรวจ
 - CineStill 800T ไม่เท่ากับ Kodak VISION3 500T — แยกชัด
 - Prompt cue อธิบาย visible look ก่อนชื่อ stock

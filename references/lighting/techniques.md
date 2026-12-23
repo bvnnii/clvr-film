@@ -11,8 +11,8 @@
 5. Contrast, exposure and color
 6. Scene recipe library
 7. Multi-view continuity and YAML example
-8. Quality gate
-9. Evidence and visual references
+8. Atmospheric perspective; day for night (8.1)
+9. Quality gate; evidence and visual references
 
 ## 1. Workflow: ทำแผนแสงก่อนแตกช็อต
 
@@ -159,7 +159,35 @@ Atmospheric perspective คือ depth cue ที่เกิดจากอา
 - Outdoor haze machine ไม่ค่อยได้ผล ใช้ได้ดีกว่าใน interior
 - แยก atmospheric perspective (depth cue ทั้งฉาก) จาก fog/mist (weather element เฉพาะจุด)
 
+## 8.1 Day for night — กลางคืนที่ถ่ายตอนกลางวัน
+
+เลือกก่อนว่าต้องการแบบไหน:
+
+| เป้าหมาย | วิธี |
+|---|---|
+| ฉากกลางคืนที่ดูจริง | สั่งเป็นกลางคืนตรงๆ พร้อมแหล่งแสงที่มีเหตุผล (ตาราง section 6) นี่คือค่าเริ่มต้นของงาน AI |
+| ลุคหนังเก่า ทะเลทราย หรือกลางคืนเหนือจริงที่เห็นรายละเอียดไกล | Day for night |
+
+**สิ่งที่ทำให้เชื่อ**
+- ดวงอาทิตย์ทำหน้าที่เป็นดวงจันทร์ ให้อยู่เฉียงหลังหรือด้านข้างตัวละคร และอยู่นอกเฟรม
+- เลี่ยงท้องฟ้า เพราะกลางวันฟ้าสว่างกว่าพื้นมาก ถ้าต้องเห็นให้แยก grade หรือเปลี่ยนฟ้า
+- เลี่ยงชุดขาว ผนังขาว และไฮไลต์จัด
+- เก็บแสงบนหน้าให้พออ่านอารมณ์ได้
+- หน้าต่าง โคมไฟ และไฟรถที่เปิดอยู่ช่วยยืนยันว่าเป็นกลางคืน แต่ต้องสว่างกว่ารอบข้าง
+
+**Exposure:** วิธีดั้งเดิมคือ underexpose ราว 2 stop แต่ Simon Duggan ผู้กำกับภาพ *Furiosa* บอกว่าถ่ายสว่างขึ้นราว 2 stop แล้วกดลงตอน grade เก็บรายละเอียดเงาได้ดีกว่า สำหรับ AI ให้ gen ภาพที่ยังมีรายละเอียดเงา แล้วกดใน post ไม่ใช่สั่งให้มืดตั้งแต่แรก
+
+```text
+Plate for a day-for-night grade: a rider crosses open scrubland, seen from a slightly raised camera angled down so the horizon and sky stay out of frame. Hard sunlight from behind and to one side outlines the horse and shoulders, long shadows fall toward the camera, the face holds soft readable fill. Dark clothing, no white objects, no clipped highlights.
+```
+
+**Post:** ลด exposure และความอิ่มสี ปรับไปทางเย็นเล็กน้อย รักษาหน้าให้อ่านได้ แล้วใช้ grade เดียวกันทุกช็อต
+
+**Continuity:** ทิศของ "ดวงจันทร์" ต้องคงที่เหมือนดวงอาทิตย์ทั่วไป เงาคมกว่ากลางคืนจริง จึงไม่ควรตัดสลับกับช็อตกลางคืนที่แสงนุ่มโดยไม่มีเหตุ
+
 ## 9. Quality gate
+
+- Day for night: sun out of frame and behind or beside the subject; sky avoided or treated separately; no white or clipped areas; faces readable; one grade and one "moon" direction across the scene.
 
 - Motivation: source exists or is explicitly proposed; position, color and quality do not contradict time/weather or reference. Soft lighting not confused with flat/uniform lighting. No mandatory rim/fill or arbitrary RGB light.
 - Physics: shadows fall away from relevant source, contact and occlusion plausible, reflection/catchlight consistent with viewpoint and material; no unexplained double shadows, independent sun directions or moving light that is neither motivated nor camera-relative reflection.
@@ -173,6 +201,7 @@ Atmospheric perspective คือ depth cue ที่เกิดจากอา
 - ARRI, [Lighting Handbook](https://www.arri.com/en/learn/lighting/lighting-handbook) and [English handbook PDF](https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf) — source quality, practical key/fill roles, diagrams, visual setups.
 - American Society of Cinematographers, [Lighting a Set with Stephen H. Burum, ASC](https://theasc.com/article/lighting-a-set/) — motivated sources, cross-keys, fill and inside/reverse coverage; [Elements of Lighting – Typical Daytime Interior](https://theasc.com/video/elements-of-lighting-typical-daytime-interior/) — Michael Goi's demonstration of color/intensity/angle/quality; [Basic Lighting Techniques – Russell Carpenter, ASC](https://theasc.com/video/mole-baby-5k-with-diffusion-russell-carpenter-asc/) — hard/soft, top/bounce/portrait demonstration.
 - ASC, [Remote-Location Lighting with Jon Joffin, ASC](https://theasc.com/article/shot-craft-remote-location-lighting-with-jon-joffin-asc/) — negative fill, daylight, bounce and location examples; [A Look Back at Out of the Past](https://theasc.com/article/out-of-the-past/) — lighting style should serve scene logic.
+- Definition, [Technique: Day for night](https://definitionmagazine.com/features/technique-day-for-night/) — Duggan on exposure and light direction, sky handling; B&H, [Basics of Day for Night](https://www.bhphotovideo.com/explora/node/103581) — avoid sky and white; Wikipedia, [Day for night](https://en.wikipedia.org/wiki/Day_for_night) — conventional two-stop underexposure.
 - Aputure, [Capturing Authenticity on Bad Influence](https://aputure.com/en-US/case-studies/lighting-bad-influence) — book light, soft key and practicals with BTS/plots; [Videography Lighting with Tom Shaw](https://aputure.com/en-US/articles/a-guide-to-videography-lighting-with-tom-shaw) — location prep and natural source motivation. Manufacturer case studies are examples, not universal presets.
 - Kalloniatis & Luu, [Psychophysics of Vision, Webvision / NCBI](https://www.ncbi.nlm.nih.gov/books/NBK11513/) — point-source illuminance and cosine relationship.
 - Sekonic, [Lighting Ratios for Small Flash Photography](https://sekonic.com/classroom/lighting-ratios-for-small-flash-photography/) — illuminated/shadow side ratios; [Studio Lighting: Understanding Ratios](https://global.sekonic.com/classroom/studio-lighting-understanding-ratios/) — practical metering and examples.
