@@ -64,13 +64,15 @@ After routing, load only the references the workflow needs. The table below maps
 |---|---|
 | Perspective, framing, FOV | [focal length](../../references/lens/focal-length.md) |
 | Camera body, color science, sensor | [camera profiles](../../references/camera/profiles.md) |
-| Named lenses, anamorphic, optical character | [lens profiles](../../references/lens/profiles.md) |
+| Named lenses, anamorphic, vintage and character lenses (Helios, K-35, Petzval) | [lens profiles](../../references/lens/profiles.md) |
 | Camera path, dolly, pan, timing | [camera movement](../../references/camera/movement.md) |
+| Glimmerglass, Pro-Mist, streak, split diopter | [lens filters](../../references/lens/filters.md) |
+| VHS, MiniDV, Super 8, CCTV, home video, surveillance look | [retro formats](../../references/film/retro-formats.md) |
 | Halation, bloom, grain, diffusion | [optical imperfections](../../references/lens/optical-imperfections.md) |
-| Light design, motivated sources, multi-view light | [lighting techniques](../../references/lighting/techniques.md) |
+| Light design, motivated sources, multi-view light, day for night | [lighting techniques](../../references/lighting/techniques.md) |
 | Cinema capture stocks | [motion picture film](../../references/film/motion-picture.md) |
-| Still photography film looks | [still photography film](../../references/film/still-photography.md) |
-| Print looks | [print film](../../references/film/print.md) |
+| Still photography film looks, Kodachrome | [still photography film](../../references/film/still-photography.md) |
+| Print looks, Technicolor | [print film](../../references/film/print.md) |
 | Digital film simulations, ETERNA sim | [digital film simulation](../../references/film/digital-simulation.md) |
 | Color analysis, palette roles | [color palette extraction](../../references/color/palette-extraction.md) |
 | Coverage, axis, reverse angles, continuity | [coverage and continuity](../../references/composition/coverage.md) |
@@ -109,7 +111,8 @@ For multiple views, action matches, reverse angles or continuity repairs, read [
 Prefer Kodak and Fujifilm as initial references when they fit the brief (user preference), but choose by intended appearance, lighting, and evidence, not by brand. Load only the relevant category:
 - For cinema capture stocks (VISION3, analog ETERNA), read [motion picture film](../../references/film/motion-picture.md).
 - For photographic still film looks (PORTRA, Fujicolor, CineStill), read [still photography film](../../references/film/still-photography.md).
-- For release-print looks (2383 and Fuji ETERNA-CP), read [print film](../../references/film/print.md).
+- For release-print looks (2383, Fuji ETERNA-CP) and Technicolor dye transfer, read [print film](../../references/film/print.md).
+- For VHS, MiniDV, Super 8 or CCTV as an in-story recording, read [retro formats](../../references/film/retro-formats.md).
 - For Fujifilm ETERNA and other in-camera digital Film Simulations, creative film emulation, and the user's proposed rainy teal/olive/amber looks, read [digital film simulation](../../references/film/digital-simulation.md).
 
 Separate actual film stock, gauge, processing, grade, print stage, and digital simulation. Never infer exact stock or gear from appearance alone. Identify manufacturer claims, observed evidence, and artistic cues; label uncertainty. If a prompt includes a film name, specify visible tonal, lighting, and texture choices that serve the scene; do not claim film/LUT settings or grain are applied unless the tool genuinely supports them.

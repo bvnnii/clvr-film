@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-5-2DD4A8?style=flat-square" alt="Skills">
-  <img src="https://img.shields.io/badge/references-40-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/references-42-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
 </p>
 
@@ -82,14 +82,14 @@ Mali นั่งฝั่งหน้าต่าง Fah นั่งตรง�
 
 ## Knowledge Base
 
-Skill pack มี reference files 40 ไฟล์ ครอบคลุม:
+Skill pack มี reference files 42 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
 | **Camera** | โปรไฟล์กล้อง, camera movement, long take, camera weight & inertia, speed & time (slow motion, time-lapse, ramp, จังหวะเพลง) |
-| **Lens** | โปรไฟล์เลนส์, focal length, optical imperfections, skin & material realism, anti-AI tells |
-| **Film** | ฟิล์ม motion picture, still, print, digital simulation |
-| **Lighting** | เทคนิคแสง, atmospheric perspective (depth haze) |
+| **Lens** | โปรไฟล์เลนส์ (รวมวินเทจ), ฟิลเตอร์ (diffusion, streak, split diopter), focal length, optical imperfections, skin & material realism, anti-AI tells |
+| **Film** | ฟิล์ม motion picture, still (รวม Kodachrome), print (รวม Technicolor), digital simulation, ฟอร์แมตย้อนยุค (VHS, MiniDV, Super 8, CCTV) |
+| **Lighting** | เทคนิคแสง, day for night, atmospheric perspective (depth haze) |
 | **Color** | วิเคราะห์ palette จากภาพ reference |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต |
@@ -137,7 +137,7 @@ clvr-film/
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   └── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
-├── references/                       ← ฐานความรู้ 40 ไฟล์
+├── references/                       ← ฐานความรู้ 42 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
 ├── assets/                           ← SVG assets
 └── agents/openai.yaml                ← OpenAI agent config

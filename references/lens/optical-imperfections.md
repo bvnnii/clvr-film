@@ -30,6 +30,8 @@
 | Focus breathing | มุมรับภาพหรือ magnification เปลี่ยนเมื่อเลื่อน focus แม้กล้องอยู่กับที่ | เฉพาะ rack focus หรือ focus pull และเลนส์ที่มี breathing; “very slight framing shift as focus moves from the cup to her face”; ห้ามจำลองเป็น dolly/zoom หรือให้พื้นหลังไหลเมื่อ focus คงที่ |
 | Diffraction | แสงกระจายที่ช่องรับแสง; aperture เล็กมากลด fine detail; จุดสว่างอาจเกิด diffraction star ขึ้นกับรูปม่านรูรับแสง | ใช้เมื่อแหล่งแสงและ aperture เหมาะสม; ห้ามเติม starburst ให้ทุกหลอดไฟหรือใช้เพื่อทำให้ใบหน้าชัดขึ้น |
 
+เลือกฟิลเตอร์จริง เช่น Glimmerglass, streak หรือ split diopter ดู [lens filters](filters.md)
+
 ## 3. Film and scan texture
 
 | ลักษณะ | สาเหตุ / เงื่อนไข | ตัวอย่าง cue |
