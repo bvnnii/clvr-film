@@ -76,6 +76,7 @@ After routing, load only the references the workflow needs. The table below maps
 | Digital film simulations, ETERNA sim | [digital film simulation](../../references/film/digital-simulation.md) |
 | Color analysis, palette roles | [color palette extraction](../../references/color/palette-extraction.md) |
 | Coverage, axis, reverse angles, continuity | [coverage and continuity](../../references/composition/coverage.md) |
+| Prompt length, action budget, model text caps (every shot prompt) | [length and density](../../references/prompts/length-and-density.md) |
 | Prompt templates, preflight | [core prompt templates](../../references/prompts/core.md) |
 | Slow motion, time-lapse, ramps, music-beat timing | [speed and time](../../references/camera/speed-and-time.md) |
 | Native audio vs post, sound wording, Thai dialogue | [sound design](../../references/sound/sound-design.md) |
@@ -151,6 +152,7 @@ Separate actual film stock, gauge, processing, grade, print stage, and digital s
 
 ## Compose prompts and validate the plan
 
+- Write detailed prompts by default; compact only on request or when the model's text cap requires it. Add visible detail, not extra events, and fit actions to the seconds ([length and density](../../references/prompts/length-and-density.md)).
 - Use the core prompt templates and model adapter selected in the routing step. Select relevant knowledge rather than serializing the whole library into the prompt. Instantiate all needed placeholders; keep actual reference roles and identifiers distinct.
 - Establish shared scene locks and action-state entry/exit before independent clip prompts. Repeat needed visible anchors in each clip, choose appropriate view and story function, preserve exact dialogue and timing. Resolve contradictions before delivery; explicitly label feasible assumptions or ask only when essential. If first/last frames or references conflict, do not manufacture a physically impossible match.
 - For a complex sequential edited video plan, optionally use [shot plan validation](../../references/continuity/shot-plan-validation.md) and the read-only `../../scripts/validate_shot_plan.py` to catch declared duration, state, dialogue and camera-mode inconsistencies. It cannot inspect natural-language prompts, infer geometry or verify video outputs; perform the template preflight and semantic review either way. Don't require the manifest for simple or prompt-only tasks.

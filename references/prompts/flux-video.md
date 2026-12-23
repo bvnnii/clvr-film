@@ -18,7 +18,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 
 ## 2. Prompt structure
 
-BFL's schema runs: core summary → scene per shot → subject once → timed narrative with camera → audio per shot → style and color. Start short and add only what gives control. Overfilled beats reduce coherence.
+BFL's schema runs: core summary → scene per shot → subject once → timed narrative with camera → audio per shot → style and color. Detailed is this pack's default; BFL also suggests starting short, so drop to compact when testing an idea. Overfilled beats reduce coherence.
 
 ```text
 Summary: A woman alone in a rainy book café notices the empty chair opposite her.

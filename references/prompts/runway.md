@@ -11,6 +11,8 @@ Research snapshot: 2026-12-22. Runway hosts third-party models as well as its ow
 | Aleph 2.0 / Edit Studio | Existing video adjustment, single or multi-shot source up to 30s; can use an edited still to guide the change |
 | Act-Two | Performance transfer using actual driving performance and character image/video; not a text-only motion generator |
 
+Prompt length: 1,000 characters for Gen-4/Turbo. Sources disagree for Gen-4.5 (1,000 or 2,000), so stay under 1,000 unless the host confirms more. See [length and density](length-and-density.md).
+
 Do not invent negative fields, seed parameters, reference token syntax, end-frame slots, native speech synthesis or extension controls for Gen-4.5. Use task-specific apps for other controls; read current host docs. The image composition, actual model and UI settings constrain aspect, generation duration and output. Do not confuse third-party model support with native Gen-4.5 capabilities.
 
 ## 2. Native prompting

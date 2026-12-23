@@ -17,7 +17,7 @@ skills/
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff
   clvr-director/SKILL.md            ← Director: blocking, staging, performance, pacing
 references/                         ← Shared knowledge base (all skills read from here)
-  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video, kling, gemini-omni, minimax-h3, grok-imagine, flux-video, ltx) + reference-sheets.md
+  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video, kling, gemini-omni, minimax-h3, grok-imagine, flux-video, ltx) + reference-sheets.md, length-and-density.md
   camera/                           ← profiles.md, movement.md, long-take.md, speed-and-time.md
   lens/                             ← profiles.md, focal-length.md, optical-imperfections.md, filters.md
   film/                             ← motion-picture.md, still-photography.md, print.md, digital-simulation.md, retro-formats.md
@@ -62,6 +62,7 @@ Both scripts are read-only.
 - **World-space anchoring**: positions relative to set landmarks, not screen-left/right.
 - **Evidence over invention**: distinguish measured/observed/inferred/proposed. Never invent facts.
 - **Thai notes, English prompts**: default for Thai briefs. Dialogue verbatim in original language.
+- **Detailed by default**: shot prompts are detailed unless the user asks for compact or the model's text cap forces it. Detail never means more events than the seconds allow.
 - **Selective reference loading**: each workflow loads only the files it needs.
 
 ## When editing

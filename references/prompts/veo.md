@@ -13,6 +13,8 @@ Research snapshot: 2026-12-22. Use the [core templates](core.md) for scene locks
 
 Cloud Veo 3.1 lists 16:9 and 9:16, 24 fps, English prompt language. Thai dialogue should be preserved verbatim as a creative instruction; language accuracy is not guaranteed. Cloud subject reference mode supports up to three images of a single subject, not necessarily three separate identities. Do not invent UI controls or assume an API mode supports Flow ingredients; check official mode-specific docs.
 
+Prompt length: 1,024 tokens in the Gemini API. Compact is often required here; keep identity, dialogue, contact, light direction and end state. See [length and density](length-and-density.md).
+
 ## 2. Core prompt model
 
 ### Text-to-video

@@ -1,6 +1,6 @@
 # Prompt Templates & Preflight — ใช้ความรู้ทั้ง Bible
 
-Use for shot prompts, still frames, storyboard panels, text/image/reference-to-video, first/last frame transitions, scene coverage, and targeted corrections. These templates are working structures, not universal special syntax, and are not mandatory word-for-word. Choose the shortest structure that preserves the approved constraints; never fill missing facts just to satisfy a field.
+Use for shot prompts, still frames, storyboard panels, text/image/reference-to-video, first/last frame transitions, scene coverage, and targeted corrections. These templates are working structures, not universal special syntax, and are not mandatory word-for-word. Write **detailed prompts by default**; use compact ones only on request or when the model's text cap requires it. Detail describes what is in the shot, not extra events: follow [length and density](length-and-density.md) for the action budget, model caps and cut order. Never fill missing facts just to satisfy a field.
 
 ## Contents
 1. Workflow and selective reference loading
@@ -20,7 +20,7 @@ Use for shot prompts, still frames, storyboard panels, text/image/reference-to-v
 3. Lock scene/world anchors before drafting independent prompts; preserve approved source images. When images conflict, prefer explicit role/time and user-approved frame; if conflict materially prevents exact matching, surface it and resolve rather than averaging identities or mirroring set.
 4. Open only needed knowledge: camera/lens/focal guides for perspective or gear; film profiles/simulation for a named film or look; lighting and palette for source direction and grade; optical imperfections for subtle physically motivated texture; camera movement and coverage for path/angles/continuity. Do not paste the library into every prompt or select named gear/film simply because it exists.
 5. Build entry/exit state and cut plan; use one main action and one primary camera decision for a short clip, with a meaningful reaction/hold as appropriate. Give sufficient time for action and speech. Confirm model duration and input features if named. Choose one of the modes below and a shot template; instantiate concrete supported values and remove unused tokens. Use natural, visible descriptions and avoid contradictions.
-6. Run preflight before delivery; for complex video sequences optionally use the structured checker described below. If output exists, review actual frames/clips after generation and use only necessary changes. Passing a plan check does not prove generated footage continuity.
+6. Check [length and density](length-and-density.md): enough visible detail, actions that fit the seconds, and total length under the host's cap. Run preflight before delivery; for complex video sequences optionally use the structured checker described below. If output exists, review actual frames/clips after generation and use only necessary changes. Passing a plan check does not prove generated footage continuity.
 
 ## 2. Scene lock and shot card
 
@@ -179,6 +179,7 @@ The camera changes only at edits; small visible motion is within each clip. Exit
 ## 8. Preflight and actual-output review
 
 Mandatory semantic checklist (perform silently if prompt-only requested):
+- **Length and density:** detailed unless compact was requested or the cap forces it; main actions playable in the duration; characters counted against the host's cap; no filler adjectives.
 - **Deliverable:** exact requested shot/panel count, clip lengths/timeline, input mode, ratio, language and dialogue. No placeholder, unsupported model control, invented token, conflicting action or accidental multiple cuts in one-take.
 - **Identity and world:** approved role mapping, wardrobe/object and space scale, scene fixed landmarks, seats/axis/contact, extras, weather/time and lighting world direction. Do not infer unseen settings as fact.
 - **Story & staging:** each shot does a specific job; shot size + perspective + visible hands/gaze/props fit story. Camera path does not pass through physical furniture/people; moving subject and camera stay physically consistent. Reproject reverse light/screen direction, preserve depth/occlusion.

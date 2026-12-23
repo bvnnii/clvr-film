@@ -14,6 +14,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 - Modes: text, image and **audio-to-video**, where the clip length follows the audio.
 - Image-to-video can take a last frame, which needs a fixed duration. Duration `null` lets the model choose the length.
 - Ratios: 16:9, 9:16, 1:1, 3:2, 2:3. No 21:9 listed.
+- Prompt length: 5,000 characters on Runware; check other hosts.
 - Reference-to-video is not listed. For recurring characters, build an approved start frame for each shot.
 
 ## 2. Prompt pattern

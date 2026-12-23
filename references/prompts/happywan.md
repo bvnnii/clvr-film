@@ -16,6 +16,8 @@ Frame endpoints and multimodal references cannot be mixed in the same Model Stud
 
 For ordinary generation the documented service supports 2–45 whole seconds or smart length, 24 fps, 480p/720p/1080p; Prime additionally offers compatible 4K/HDR settings. Reference mode limits: 50 images, 10 videos, 10 audio clips, maximum 70 combined; video and audio each have their own total of 45 seconds. These are ceilings, not recommendations. Prefer a small consistent set. Hosts (Runway, Higgsfield, QwenCloud) can differ. Use actual supported controls for length, resolution, ratio and sound; do not assume Prime capabilities in another UI. Editing and extension have distinct duration rules.
 
+Prompt length: up to 25,000 characters in the Model Studio API; excess is truncated automatically, so count before sending. See [length and density](length-and-density.md).
+
 ## 2. Master prompt structure (one generation, single or multi-shot)
 
 Use the general template for simple scenes; for longer sequences organize a plan by consecutive shot times. Give each asset a single role (or compatible explicit roles) where possible. Avoid describing unverified areas as established facts.

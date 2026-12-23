@@ -15,7 +15,7 @@ Direct 2.5/2.6 support Thai prompt input; do not infer dialect/voice fidelity fr
 Runway 2.6 exposes References, Keyframes, Edit and Extend. References without attachments is text-to-video. Keyframes can take additional references on that host; do not assume this mix on other endpoints. Direct edit/extend task selection and duration semantics differ from new video: Volcengine 2.5/2.6 edit uses adaptive ratio and automatic source-matching duration; choose edit with the target source clip. Consult the current direct API combination table before giving an invocation.
 
 ## 2. Prompt patterns
-Use short natural language; choose reference roles, global scene facts and a chronological action plan. The exact label syntax depends on the confirmed host: on Runway use selected labels like @Image 1 and @Video 1. On other hosts use the supplied token or numbered references per documented syntax, never fabricate attachments. Keep notes to the editor outside the prompt.
+Use plain natural language with concrete detail ([length and density](length-and-density.md)); time the plot in intervals of about one second or longer, without gaps, and avoid timestamps for rapid repeated actions; choose reference roles, global scene facts and a chronological action plan. The exact label syntax depends on the confirmed host: on Runway use selected labels like @Image 1 and @Video 1. On other hosts use the supplied token or numbered references per documented syntax, never fabricate attachments. Keep notes to the editor outside the prompt.
 
 **Text-to-video**
 ```text

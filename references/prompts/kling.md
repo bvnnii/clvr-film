@@ -11,6 +11,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 | Multi-shot | On by default; the model splits shots itself | Auto or Custom; sources disagree on 5 or 6 shots, so check the host |
 | Frames | First, last and up to 10 keyframes | Start, end or both |
 | References | Max 15 combined: 10 images, 5 videos (30 s total), 3 voice profiles, 7 elements | Elements tagged with @ |
+| Prompt length | Up to 8,000 tokens | Not confirmed |
 | Audio | Stereo. The guide warns that subtitles and background music may be added by default | Native audio on/off |
 
 **Mode exclusion (4.0 consumer guide):** Omni Reference and Keyframes cannot be combined in one task. The API manual describes a separate omni endpoint that accepts keyframes together with elements, voices and an action video. Do not assume the app has it.

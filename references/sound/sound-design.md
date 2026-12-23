@@ -25,7 +25,7 @@ Workflow 6 ขั้นด้านล่างใช้กับ **Post** แ�
 | [Kling 4.0](../prompts/kling.md) | มี stereo | ไม่ยืนยัน | voice profile |
 | [Gemini Omni](../prompts/gemini-omni.md) | มีเป็นค่าเริ่มต้น | ไม่พบสวิตช์; สั่งใน prompt | ไม่รองรับ |
 | [MiniMax H3](../prompts/minimax-h3.md) | มีเป็นค่าเริ่มต้น | ได้ | ได้ ต้องมีภาพหรือวิดีโอร่วม |
-| [Grok Imagine 1.5](../prompts/grok-imagine.md) | มี | ไม่ยืนยัน | preset voice |
+| [Grok Imagine 1.5](../prompts/grok-imagine.md) | มีเป็นค่าเริ่มต้น | ได้ใน API | preset voice |
 | [FLUX 3.1](../prompts/flux-video.md) | มีเสมอ | ไม่ได้ | ใช้ไฟล์ตรง หรือ clone เสียง |
 | [LTX-2.5](../prompts/ltx.md) | มี | ได้บน host ที่ตรวจ | audio-to-video |
 
