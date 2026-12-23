@@ -22,14 +22,19 @@ Workflow 6 ขั้นด้านล่างใช้กับ **Post** แ�
 
 | โมเดล | เสียงในตัว | ปิดได้ไหม | Reference เสียง |
 |---|---|---|---|
-| [Kling 4.0](../prompts/kling.md) | มี stereo | ไม่ยืนยัน | voice profile |
+| [Kling 4.0](../prompts/kling.md) | มีเป็นค่าเริ่มต้น | คู่มือแอปไม่มีสวิตช์; สั่งใน prompt | voice profile |
 | [Gemini Omni](../prompts/gemini-omni.md) | มีเป็นค่าเริ่มต้น | ไม่พบสวิตช์; สั่งใน prompt | ไม่รองรับ |
 | [MiniMax H3](../prompts/minimax-h3.md) | มีเป็นค่าเริ่มต้น | ได้ | ได้ ต้องมีภาพหรือวิดีโอร่วม |
 | [Grok Imagine 1.5](../prompts/grok-imagine.md) | มีเป็นค่าเริ่มต้น | ได้ใน API | preset voice |
 | [FLUX 3.1](../prompts/flux-video.md) | มีเสมอ | ไม่ได้ | ใช้ไฟล์ตรง หรือ clone เสียง |
-| [LTX-2.5](../prompts/ltx.md) | มี | ได้บน host ที่ตรวจ | audio-to-video |
+| [LTX-2.5](../prompts/ltx.md) | มีเป็นค่าเริ่มต้น | ได้ | audio-to-video |
+| [Seedance 2.5 / 2.6](../prompts/seedance.md) | มี | ได้ | ได้ |
+| [HappyWan](../prompts/happywan.md) | มีเป็นค่าเริ่มต้น | ได้ | ได้ |
+| [Muse Video 2.0](../prompts/muse-video.md) | มี | ไม่มีสวิตช์ | ได้ |
+| [Veo 3.1](../prompts/veo.md) | มี | ขึ้นกับ host | ไม่พบ |
+| [Runway Gen-4.5](../prompts/runway.md) | แหล่งขัดกัน ให้วางเสียงใน post | ไม่ยืนยัน | ไม่มี |
 
-Veo, Runway, Seedance, HappyWan และ Muse Video: ดู adapter ของแต่ละตัว.
+**บทพูดไทย:** ในเอกสารที่ตรวจ มีเพียง Seedance 2.5/2.6 ที่ระบุภาษาไทยไว้ชัดทั้ง prompt และเสียง ตัวอื่นให้ถือว่ายังไม่ยืนยัน.
 
 ### เขียนเสียงใน prompt
 

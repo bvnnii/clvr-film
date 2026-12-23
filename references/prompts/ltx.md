@@ -14,7 +14,7 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 - Modes: text, image and **audio-to-video**, where the clip length follows the audio.
 - Image-to-video can take a last frame, which needs a fixed duration. Duration `null` lets the model choose the length.
 - Ratios: 16:9, 9:16, 1:1, 3:2, 2:3. No 21:9 listed.
-- Prompt length: 5,000 characters on Runware; check other hosts.
+- Prompt length: 5,000 characters.
 - Reference-to-video is not listed. For recurring characters, build an approved start frame for each shot.
 
 ## 2. Prompt pattern
@@ -39,7 +39,19 @@ An eye-level medium shot looks across a small rainy book café from the east ais
 
 Audio-to-video is worth testing for performance shots driven by a finished vocal. Check mouth timing and Thai pronunciation shapes on a short phrase first. Input length limits were not on the page read.
 
-## 5. Quality gate
+## 5. Production controls (checked 2026-12-24)
+
+- **Audio:** on by default; `generate_audio: false` gives a silent clip.
+- **Multi-shot:** 2–4 shots, written as one chronological paragraph. Name every transition, such as `hard cut`, and introduce each new shot again. No numbered shot lists.
+- **Detail:** LTX suggests about 4–8 descriptive sentences for a simple single shot. Write this pack's detailed mode as dense sentences, not labelled blocks.
+- **Do not paste prompts written for Kling or Seedance.** Their tags and shot lists underperform here.
+- **Pauses:** write them in (`a beat of silence`), because automatic duration times the action as written.
+- **Camera setting:** the API has an optional `camera_motion`. Leave it empty when the move is in the prompt, or when shots need different moves.
+- **Speech:** put lines in quotation marks and name the language. Languages validated for LTX's dubbing feature are English, French, Spanish, German and Russian, not Thai.
+- **Retake and extend:** offered by the LTX API, but one developer check in November 2026 reported they were not available on 2.5. Confirm first.
+- **Not found:** negative prompt, seed and rules on real people.
+
+## 6. Quality gate
 
 - [ ] Duration, fps and resolution are a listed combination
 - [ ] Single paragraph; camera and subject motion separate
@@ -49,5 +61,7 @@ Audio-to-video is worth testing for performance shots driven by a finished vocal
 
 ## Sources
 
+- [LTX — prompting guide](https://docs.ltx.io/api-documentation/implementation-guides/prompting-guide) and [text-to-video API](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video)
+- [Developer check of 2.5 features](https://github.com/creativeghq/material-kai-vision-platform/issues/540) — third party
 - [LTX — LTX-2.5](https://docs.ltx.io/models/ltx-2-5)
 - [Runware — LTX-2.5 Pro prompting](https://runware.ai/docs/models/lightricks-ltx-2-5-pro/guides/prompting) — host guide

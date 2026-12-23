@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-5-2DD4A8?style=flat-square" alt="Skills">
-  <img src="https://img.shields.io/badge/references-43-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/references-44-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
 </p>
 
@@ -82,7 +82,7 @@ Mali นั่งฝั่งหน้าต่าง Fah นั่งตรง�
 
 ## Knowledge Base
 
-Skill pack มี reference files 43 ไฟล์ ครอบคลุม:
+Skill pack มี reference files 44 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
@@ -93,7 +93,7 @@ Skill pack มี reference files 43 ไฟล์ ครอบคลุม:
 | **Color** | วิเคราะห์ palette จากภาพ reference |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต |
-| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density |
+| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density, model matrix |
 | **Screenwriting** | story structure, character bible, location & prop bible, scene writing, dialogue, genre, twists & foreshadowing, handoff format |
 | **Directing** | blocking & staging patterns, performance direction (Weston + Laban), pacing & transitions |
 | **Sound** | native audio vs post, sound design layers, foley matching, ambience, music, AI sound tools |
@@ -138,7 +138,7 @@ clvr-film/
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   └── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
-├── references/                       ← ฐานความรู้ 43 ไฟล์
+├── references/                       ← ฐานความรู้ 44 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
 ├── assets/                           ← SVG assets
 └── agents/openai.yaml                ← OpenAI agent config

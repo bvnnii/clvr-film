@@ -11,6 +11,8 @@ Research snapshot: 2026-12-24. Use the [core templates](core.md) for scene locks
 | Pinned frames | First frame, last frame and up to 4 keyframes |
 | Edit / extend | Listed under the older `grok-imagine-video`, not 1.5 |
 
+- **Default resolution is 480p.** Set 720p or 1080p explicitly.
+- Ratios: 16:9 (default), 9:16, 1:1, 4:3, 3:4, 3:2, 2:3, 21:9 and 5:2. Image-to-video follows the input image.
 - Pinned frames can be combined with reference images and voices. Several other models forbid this, so do not copy the rule across.
 - Keyframe times must fall after 0 and before the end, at least 1/3 s apart.
 - API voices are presets chosen by ID. Custom voice files are limited to trusted partners.
@@ -36,7 +38,15 @@ Rain on glass and soft room tone. No speech, no music.
 
 Thai speech quality was not confirmed in the pages read. Test one line and keep a dub fallback.
 
-## 4. Quality gate
+## 4. Production controls (checked 2026-12-24)
+
+- **1.5-lite:** text and image to video only; its 1080p is upscaled from 720p.
+- **Edit:** older `grok-imagine-video` only, up to 8.7 s and 720p. **Extend:** same model, continuing from the last frame. Moving a 1.5 clip there can change the look, so test first.
+- **Multi-shot:** no setting. xAI's own example writes a wide shot and an over-the-shoulder cut in one prompt.
+- **Too long a prompt is rejected**, not shortened.
+- **Not stated:** negative prompt, seed, output fps, speech languages and detailed rules on people.
+
+## 5. Quality gate
 
 - [ ] Image numbering starts at 0 and accounts for a pinned first frame
 - [ ] 1080p not promised for reference-to-video
@@ -48,5 +58,5 @@ Thai speech quality was not confirmed in the pages read. Test one line and keep 
 
 - [xAI — reference to video](https://docs.grok.com/developers/model-capabilities/video/reference-to-video)
 - [xAI — video overview](https://docs.x.ai/developers/model-capabilities/video/overview) — seen as a search extract only
-- [xAI — video generation](https://docs.x.ai/developers/model-capabilities/video/generation) — `generate_audio`, search extract only
+- [xAI — video generation](https://docs.grok.com/developers/model-capabilities/video/generation) — ratios, resolution, audio, edit and extend
 - [Krea — Grok Imagine API](https://docs.krea.ai/api-reference/video/grok-imagine.md) — prompt length on that host

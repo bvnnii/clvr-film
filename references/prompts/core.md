@@ -151,6 +151,7 @@ Use lens/film/lighting/texture clauses only where they help describe visible out
 - **Grok Imagine Video:** read [Grok Imagine guide](grok-imagine.md).
 - **FLUX 3 / 3.1 Video:** read [FLUX Video guide](flux-video.md).
 - **LTX-2.5:** read [LTX guide](ltx.md).
+- **Choosing or comparing models:** see the [model matrix](model-matrix.md).
 - **Unknown model:** deliver plain English (or requested language) rather than imaginary controls, no special syntax. Check current official docs for named model and version when needed. Never silently exceed supported duration; if exact run length cannot be selected, state and propose generating supported clips and trimming/editing with user's desired time.
 - **Dialogue/audio:** record speaker and exact utterance, ordered turn, delivery/emotion/silence, timing and visible mouth only when appropriate. Leave reaction shot listener without speaking unless script says otherwise. Specify diegetic ambiance, music or silence only if desired; don't fabricate dialogue, overdub, subtitles, voice reference, matching lip sync, or audio controls. If spoken line won't fit estimated duration, suggest cut split/longer clip instead of rewriting words; don't claim timing measured if not timed. Apply model-supported audio syntax; otherwise offer separate dialogue track instructions. Thai notes, English prompts by default unless user requests Thai or another format.
 

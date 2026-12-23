@@ -41,7 +41,15 @@ Sound: soft rain on glass, the book closing on wood, quiet room tone. No music, 
 
 An audio reference can guide voice timbre. Use only authorized voices and bind each one to a named speaker. Thai support was not confirmed in the pages read: test one line before planning a full scene.
 
-## 4. Quality gate
+## 4. Production controls (checked 2026-12-24)
+
+- **Camera tags:** MiniMax's guide suggests tags such as `[pan]`, `[zoom]` or `[static]` right after the description they apply to. Use one per shot and still describe the path and stop.
+- **Multi-shot:** no dedicated setting found. Describe cuts with contiguous times, or generate separate clips.
+- **Edit:** supported through reference video. **Extend:** not found; continue from an approved last frame.
+- **Negatives and seed:** no field in MiniMax's API pages. Exclusions go in the prompt. One hosted variant offers a seed.
+- **Not stated:** output fps, speech languages and rules on real people. Check the host before promising any of them.
+
+## 5. Quality gate
 
 - [ ] Variant and resolution match (2K is not available on Max)
 - [ ] Frame roles and reference roles not mixed

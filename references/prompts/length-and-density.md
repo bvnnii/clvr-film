@@ -64,14 +64,16 @@
 |---|---|---|
 | Veo 3.1 | 1,024 token | Gemini API |
 | Runway Gen-4 / Turbo | 1,000 ตัวอักษร | [adapter](runway.md) |
-| Runway Gen-4.5 | ใช้ 1,000 ตัวอักษรเป็นค่าปลอดภัย | แหล่งไม่ตรงกัน: spec API ที่พบระบุ 1,000, host หนึ่งระบุ 2,000 |
-| Kling 4.0 | 8,000 token | คู่มือ Kling |
+| Runway Gen-4.5 | 1,000 ตัวอักษรตามรูปแบบ API ของ Runway | บาง host ระบุ 2,000 หรือ 5,000 |
+| Kling 4.0 | 8,000 token | คู่มือ Kling; Tencent Cloud ระบุ 26,000 ตัวอักษรอังกฤษ หรือ 11,000 ถ้าไม่ใช่อังกฤษ |
+| Kling 3.0 | แนะนำไม่เกิน 2,500 ตัวอักษร สูงสุด 3,072; แบบแยกช็อต ช็อตละ 512 | Tencent Cloud (host) |
 | MiniMax H3 | 7,000 ตัวอักษร; H3-Max 50,000 | MiniMax API |
-| LTX-2.5 | 5,000 ตัวอักษร | Runware (host) |
-| Grok Imagine | 4,096 ตัวอักษร | Krea และ Picsart (host) |
+| LTX-2.5 | 5,000 ตัวอักษร | LTX API |
+| Gemini Omni | 131,072 token รวมภาพและวิดีโอ | Gemini API |
+| Grok Imagine | 4,096 ตัวอักษร ส่วนที่เกินถูกปฏิเสธ | Krea และ Picsart (host) |
 | HappyWan | 25,000 ตัวอักษร ส่วนเกินถูกตัดทิ้งอัตโนมัติ | Alibaba Model Studio |
 | Muse Video 2.0 | 10,000 ตัวอักษรบน fal | host อื่นอาจต่ำกว่า พบ 4,000 บน APIMODELS |
-| Seedance, Gemini Omni, FLUX, Kling 3.0 | ยังไม่ยืนยัน | ตรวจกับ host |
+| Seedance, FLUX | เอกสารที่อ่านไม่ระบุเพดาน | ตรวจกับ host |
 
 **รับได้ไม่ได้แปลว่าทำตามครบ** เพดานใช้กันข้อความโดนตัด ไม่ใช่เป้าความยาว
 
@@ -84,6 +86,8 @@
 **ห้ามตัด:** ตัวตนและจุดสังเกต, บทพูด, ตำแหน่งและ contact, ทิศแสง, ท่าจบ
 
 บอก user เมื่อโมเดลบังคับให้ใช้ Compact เช่น Veo และ Runway เพื่อให้เลือกเปลี่ยนโมเดลหรือใช้ภาพอ้างอิงช่วยได้
+
+เทียบความสามารถอื่นของทุกโมเดลได้ที่ [model matrix](model-matrix.md)
 
 ## 5. ตัวอย่าง: ฉากเดียวกันสองโหมด
 
@@ -125,4 +129,4 @@ Sound: steady rain on glass, the soft thud of the cover closing, low room tone. 
 - [BytePlus — Seedance 2.5 prompt guide](https://docs.byteplus.com/docs/en/modelark/seedance-2-5-prompt-guide.md) — ความแน่นของพล็อต, หน่วย 1 วินาที, action ถี่, การไม่บรรยายซ้ำ reference
 - [BFL — text-to-video prompting](https://docs.us.bfl.ai/guides/prompting_video_text_to_video) — prompt ยาวคุมได้มากกว่า แต่ยัดแน่นทำให้ motion ปะติดปะต่อน้อยลง
 - [fal — Muse Video 2 guide](https://fal.ai/learn/tools/meta-muse-video-2-ugc-realism-prompting-guide) — 10,000 ตัวอักษร, 5 ช่วงใน 30 วินาที
-- เพดาน: [Veo 3.1](https://ai.google.dev/gemini-api/docs/models/veo-3.1-generate-preview), [Kling 4.0](https://kling.ai/quickstart/kling-4-model-user-guide), [MiniMax](https://platform.minimax.io/docs/api-reference/video-generation-v2-create), [HappyWan](https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference), [LTX บน Runware](https://runware.ai/docs/models/lightricks-ltx-2-5-pro/guides/prompting), [Grok บน Krea](https://docs.krea.ai/api-reference/video/grok-imagine.md), Runway Gen-4.5: [API spec](https://apis.io/apis/runway/runway-text-to-video-api/) และ [Magnific](https://docs.magnific.com/api-reference/video/runway-gen-4-5/overview), [Muse บน APIMODELS](https://apimodels.app/docs/muse-video)
+- เพดาน: [Veo 3.1](https://ai.google.dev/gemini-api/docs/models/veo-3.1-generate-preview), [Kling 4.0](https://kling.ai/quickstart/kling-4-model-user-guide), [MiniMax](https://platform.minimax.io/docs/api-reference/video-generation-v2-create), [HappyWan](https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference), [LTX](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video), [Gemini Omni](https://aistudio.google.com/docs/models/gemini-omni-flash), [Kling บน Tencent Cloud](https://www.tencentcloud.com/document/product/1300/83714), [Grok บน Krea](https://docs.krea.ai/api-reference/video/grok-imagine.md), Runway Gen-4.5: [API spec](https://apis.io/apis/runway/runway-text-to-video-api/) และ [Magnific](https://docs.magnific.com/api-reference/video/runway-gen-4-5/overview), [Muse บน APIMODELS](https://apimodels.app/docs/muse-video)

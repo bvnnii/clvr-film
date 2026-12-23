@@ -17,7 +17,7 @@ skills/
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff
   clvr-director/SKILL.md            ← Director: blocking, staging, performance, pacing
 references/                         ← Shared knowledge base (all skills read from here)
-  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video, kling, gemini-omni, minimax-h3, grok-imagine, flux-video, ltx) + reference-sheets.md, length-and-density.md
+  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video, kling, gemini-omni, minimax-h3, grok-imagine, flux-video, ltx) + reference-sheets.md, length-and-density.md, model-matrix.md
   camera/                           ← profiles.md, movement.md, long-take.md, speed-and-time.md
   lens/                             ← profiles.md, focal-length.md, optical-imperfections.md, filters.md
   film/                             ← motion-picture.md, still-photography.md, print.md, digital-simulation.md, retro-formats.md
