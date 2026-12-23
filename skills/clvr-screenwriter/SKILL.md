@@ -59,6 +59,7 @@ project:
 
 Load: [story-structure.md](../../references/screenwriting/story-structure.md) — เลือก duration tier ที่เหมาะ
 Load: [genre-conventions.md](../../references/screenwriting/genre-conventions.md) — ใช้ genre กำหนด pacing + beat pattern
+Load (เฉพาะเมื่อ brief ขอจุดหักมุม เฉลย ความลับ หรืองานหลายตอนที่จบค้าง): [twists-foreshadowing.md](../../references/screenwriting/twists-foreshadowing.md) — ห้ามใส่ twist เองถ้า brief ไม่ได้ขอ
 
 ### 2. Build characters
 
@@ -113,6 +114,7 @@ beat_sheet:
 - [ ] `total_duration_seconds` = sum of beat durations
 - [ ] ทุก Thai text field มี `_en` คู่กัน
 - [ ] `defining_visual_trait` ไม่ซ้ำกันระหว่างตัวละคร
+- [ ] ถ้ามี twist: มีบล็อก `reveal` และ `must_match_en` อยู่ใน `continuity_notes_en` ครบ
 
 ## Workflow: Character bible
 

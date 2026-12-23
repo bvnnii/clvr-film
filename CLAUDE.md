@@ -25,7 +25,7 @@ references/                         ← Shared knowledge base (all skills read f
   color/                            ← palette-extraction.md
   composition/                      ← coverage.md
   continuity/                       ← shot-plan-validation.md
-  screenwriting/                    ← story-structure.md, character-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md
+  screenwriting/                    ← story-structure.md, character-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
   directing/                        ← blocking-staging.md, performance-direction.md, pacing-transitions.md
   sound/                            ← sound-design.md
 scripts/                            ← Shared tools (read-only)

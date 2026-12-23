@@ -81,6 +81,14 @@ beat_sheet:
   total_duration_seconds: 13
 ```
 
+## Optional: `reveal` block
+
+Add a top-level `reveal` block only when the story has a twist. Omit it otherwise. Fields and example: [twists-foreshadowing.md](twists-foreshadowing.md).
+
+- The director keeps the block unchanged and reads `truth` so performances hold up on a second viewing.
+- Every `must_match_en` item is repeated in `scenes[].continuity_notes_en`, where the DP reads it.
+- Never copy `truth_en` into the prompt of a shot before `reveal_beat`.
+
 ## What the DP reads from this
 
 | DP needs | Found in |
