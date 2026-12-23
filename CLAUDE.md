@@ -18,7 +18,7 @@ skills/
   clvr-director/SKILL.md            ← Director: blocking, staging, performance, pacing
 references/                         ← Shared knowledge base (all skills read from here)
   prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video)
-  camera/                           ← profiles.md, movement.md
+  camera/                           ← profiles.md, movement.md, long-take.md
   lens/                             ← profiles.md, focal-length.md, optical-imperfections.md
   film/                             ← motion-picture.md, still-photography.md, print.md, digital-simulation.md
   lighting/                         ← techniques.md
