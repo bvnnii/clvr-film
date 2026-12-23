@@ -79,6 +79,7 @@ Load (เฉพาะเมื่อ brief ขอจุดหักมุม เ
 - **Setting**: world-space location ทั้ง Thai + English, time, weather, int/ext
 - **Beats**: แต่ละ beat มี `visual_anchor` (สิ่งที่กล้องเห็น), `story_function`, `duration_seconds`, `emotional_target`
 - **Dialogue**: คำต่อคำในภาษาตัวละคร ใส่ `line_en` สำหรับ pipeline
+  - ถ้ามีบทพูด Load: [dialogue-patterns.md](../../references/screenwriting/dialogue-patterns.md) — งบบทพูด และบทไทยให้เหมือนคนพูด
 - **Continuity notes**: flag props, wardrobe, positions ที่ DP ต้องรักษา
 - **Scene purpose**: หนึ่งประโยค บอกว่า scene นี้มีไว้ทำไม
 
@@ -130,7 +131,7 @@ beat_sheet:
 
 รับ scene ที่มีอยู่แล้ว → เติม/แก้ dialogue ในแต่ละ beat → ส่งคืน scene ที่อัปเดต
 
-Load: [dialogue-patterns.md](../../references/screenwriting/dialogue-patterns.md) — ตรวจ dialogue budget ตาม duration + Thai conventions
+Load: [dialogue-patterns.md](../../references/screenwriting/dialogue-patterns.md) — ตรวจ dialogue budget ตาม duration + Thai conventions + เกลาบทไทยที่ไม่ได้ล็อกให้เหมือนคนพูด
 
 ## Workflow: Single scene
 
