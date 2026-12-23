@@ -70,6 +70,8 @@ Load (เฉพาะเมื่อ brief ขอจุดหักมุม เ
 - `appearance` ต้องเป็นสิ่งที่กล้องเห็นได้ — ห้ามเขียน inner state
 - `defining_visual_trait` ต้องไม่ซ้ำกันระหว่างตัวละคร
 
+ถ้าสถานที่หรือของสำคัญปรากฏมากกว่า 1 ช็อต ให้เพิ่ม `locations` และ `props` ตาม [location-prop-bible.md](../../references/screenwriting/location-prop-bible.md)
+
 ### 3. Write scenes + beats
 
 เขียนทีละ scene ตาม [scene-writing.md](../../references/screenwriting/scene-writing.md):

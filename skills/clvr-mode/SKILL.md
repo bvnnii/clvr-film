@@ -78,7 +78,7 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 
 1. **Deliverable** — shot prompt / look bible / reverse angle / review / correction
 2. **Input type → prompt mode** — text-to-video / image-to-video / keyframe / etc.
-3. **Target model → adapter** — Veo / Runway / Seedance / HappyWan / Muse Video / core
+3. **Target model → adapter** — Veo / Runway / Seedance / HappyWan / Muse Video / Kling / Gemini Omni / MiniMax H3 / Grok Imagine / FLUX Video / LTX / core
 4. **Selective reference loading** — โหลดเฉพาะ reference ที่ต้องใช้
 
 Output: shot prompts พร้อม generation, continuity checked

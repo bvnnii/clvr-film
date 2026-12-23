@@ -67,7 +67,7 @@ Sources: [Adobe — Types of Film Transitions](https://www.adobe.com/creativeclo
 
 ## Transition choices for AI video
 
-AI video สร้าง transition ไม่ได้ — Director วาง transition note ไว้ให้ DP หรือ editor ใช้ตอน edit.
+โมเดล multi-shot บางตัวสร้าง hard cut ในคลิปเดียวได้ (ดู adapter) แต่ตำแหน่ง cut ไม่แม่นระดับเฟรม — Director วาง transition note ไว้ให้ DP หรือ editor ใช้ตอน edit.
 
 ### สิ่งที่ทำได้ใน prompt
 
@@ -81,7 +81,7 @@ AI video สร้าง transition ไม่ได้ — Director วาง tr
 
 - Dissolve, fade, wipe — ต้องตัดต่อ
 - L-cut / J-cut — ต้อง audio editing
-- Speed ramp — ต้อง time remapping
+- Speed ramp — ต้อง time remapping; วิธีทำ, slow motion และการลงจังหวะเพลงดู [speed & time](../camera/speed-and-time.md)
 
 ### Transition note format
 

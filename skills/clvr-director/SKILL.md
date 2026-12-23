@@ -31,6 +31,8 @@ Sources: [StudioBinder — Blocking and Staging](https://www.studiobinder.com/bl
 | [blocking-staging.md](../../references/directing/blocking-staging.md) | Full direction, Single scene — geometric patterns, movement, spatial power |
 | [performance-direction.md](../../references/directing/performance-direction.md) | Full direction, Single scene — Weston toolkit, Laban effort, AI performance rules |
 | [pacing-transitions.md](../../references/directing/pacing-transitions.md) | Full direction, Pacing pass — tempo, transition types, short-form pacing |
+| [speed-and-time.md](../../references/camera/speed-and-time.md) | มี slow motion, time-lapse, speed ramp หรือ MV ที่ต้องลงจังหวะเพลง |
+| [location-prop-bible.md](../../references/screenwriting/location-prop-bible.md) | handoff มี `locations` / `props` หรือฉากกับของสำคัญใช้ซ้ำหลายช็อต |
 | [sound-design.md](../../references/sound/sound-design.md) | Full direction — sound layers, foley matching, sound recipe logging |
 
 ## ขอบเขต

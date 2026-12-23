@@ -17,15 +17,15 @@ skills/
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff
   clvr-director/SKILL.md            ← Director: blocking, staging, performance, pacing
 references/                         ← Shared knowledge base (all skills read from here)
-  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video)
-  camera/                           ← profiles.md, movement.md, long-take.md
+  prompts/                          ← core.md + model adapters (veo, runway, seedance, happywan, muse-video, kling, gemini-omni, minimax-h3, grok-imagine, flux-video, ltx) + reference-sheets.md
+  camera/                           ← profiles.md, movement.md, long-take.md, speed-and-time.md
   lens/                             ← profiles.md, focal-length.md, optical-imperfections.md
   film/                             ← motion-picture.md, still-photography.md, print.md, digital-simulation.md
   lighting/                         ← techniques.md
   color/                            ← palette-extraction.md
   composition/                      ← coverage.md
   continuity/                       ← shot-plan-validation.md
-  screenwriting/                    ← story-structure.md, character-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
+  screenwriting/                    ← story-structure.md, character-bible.md, location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
   directing/                        ← blocking-staging.md, performance-direction.md, pacing-transitions.md
   sound/                            ← sound-design.md
 scripts/                            ← Shared tools (read-only)
