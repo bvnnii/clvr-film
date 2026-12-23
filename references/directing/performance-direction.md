@@ -116,6 +116,26 @@ Example:
 | **Face = 1/3 ของ narrative** | Body language (posture, gait, gesture) สื่อมากกว่าหน้า — อย่า rely แค่ expression |
 | **Generate variants** | สร้าง 2-3 versions แล้วเลือก — AI performance ไม่ deterministic |
 
+### Reaction chain — ปฏิกิริยาเป็นลำดับ
+
+อย่าสั่งคิ้ว ตา จมูก ปากแยกเป็นรายการ เพราะหน้าจะสลับเหมือนสติกเกอร์ ให้เขียนเป็นเหตุเป็นผล:
+
+1. **รับ:** ได้ยินหรือเห็นอะไร
+2. **หยุดเข้าใจ:** จังหวะสั้นๆ ก่อนตอบสนอง
+3. **หน้าเริ่มเปลี่ยน:** จุดเดียวก่อน มักเป็นตา
+4. **ร่างกายตาม:** ไหล่ มือ น้ำหนัก
+5. **ของเก่าค้าง:** อารมณ์เดิมยังไม่หายทันที
+6. **สภาพจบ:** ท่าที่ช่วงถัดไปรับต่อ
+
+```text
+She hears the door behind her. Her hand stops on the page. After a short pause her eyes shift toward the sound, her shoulders rise slightly, and the smile she was holding fades but does not fully leave. She ends turned halfway to the door, fingers still on the book.
+```
+
+- 4–6 วินาทีมักพอสำหรับหนึ่ง chain ไม่ต้องใส่ครบ 6 ขั้นถ้าช็อตสั้น ปฏิกิริยาทั้งชุดนับเป็น action หลักหนึ่งอย่าง
+- อาการที่เป็นสี เช่น หน้าแดง มักกลายเป็นฟิลเตอร์ชมพู ให้สั่งพฤติกรรมแทน เช่น หลบตา พูดช้าลง มือชะงัก
+
+แหล่ง: [awesome-seedance — dialogue performance](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/dialogue-performance-beats.md) (awesome-seedance / goodcase.ai, CC BY 4.0; ดัดแปลงและเขียนใหม่)
+
 ### Emotion → Action translation table
 
 สำหรับ reference เวลา Director ต้องแปลง emotional note เป็น prompt:
@@ -137,5 +157,6 @@ Example:
 - [ ] มี Laban effort quality อย่างน้อย weight + time เมื่อบอก "how"
 - [ ] AI prompt มี posture + weight + hand action (three-keyword rule)
 - [ ] ไม่เกิน 1 upper + 1 lower body action ต่อ 4-6s clip
+- [ ] ปฏิกิริยาเขียนเป็นลำดับเหตุผล และมีสภาพจบ
 - [ ] Contact points ระบุเมื่อตัวละครยืน/เดิน/พิง
 - [ ] Delivery direction (ถ้ามี dialogue) บอก how ไม่ใช่ what

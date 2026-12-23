@@ -83,6 +83,16 @@ Sources: [Adobe — Types of Film Transitions](https://www.adobe.com/creativeclo
 - L-cut / J-cut — ต้อง audio editing
 - Speed ramp — ต้อง time remapping; วิธีทำ, slow motion และการลงจังหวะเพลงดู [speed & time](../camera/speed-and-time.md)
 
+### การจบคลิป
+
+- อย่าเขียน `fade out` ใน prompt ถ้าโมเดลทำตาม จะเสียภาพช่วงท้ายไปกับการมืดลง
+- **ค่าเริ่มต้น:** จบด้วยท่าที่ค้าง เช่น `She holds the gaze to the final frame.` แล้วใส่ fade ใน post
+- ต้องการจบกะทันหัน: `Hard cut to black on the sound of the door. No fade, no extra footage.`
+- MV หรือคลิปมีจังหวะ: จบด้วย action ที่หยุดจริง เช่น ปิดหนังสือหรือไฟดับ ตรงโน้ตสุดท้าย
+- เผื่อท้ายคลิปราว 0.5–1 วินาที (เสนอ) สำหรับ trim
+
+แหล่ง: [awesome-seedance — cinematic narrative](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/cinematic-narrative-short.md) และ [music beat sync](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/music-beat-sync-mv.md) (awesome-seedance / goodcase.ai, CC BY 4.0; ดัดแปลงและเขียนใหม่)
+
 ### Transition note format
 
 Director เขียน transition note ใน YAML handoff:
@@ -148,4 +158,5 @@ Tempo options: `slow` / `medium-slow` / `medium` / `medium-fast` / `fast`
 - [ ] Hook element อยู่ใน 1-3 วินาทีแรก
 - [ ] Duration รวม ≈ target ± 10%
 - [ ] Transition type เป็นไปได้ใน AI video workflow (ไม่ใส่ dissolve ใน prompt)
+- [ ] ไม่มี fade ใน prompt; ท่าจบหรือ hard cut ระบุชัด
 - [ ] Last beat duration ≥ average beat duration

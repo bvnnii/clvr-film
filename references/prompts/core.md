@@ -179,6 +179,8 @@ The camera changes only at edits; small visible motion is within each clip. Exit
 
 ## 8. Preflight and actual-output review
 
+When real footage is available, score it with [output review](../continuity/output-review.md): 0–2 per dimension, a timestamp for each failure, one bounded fix at a time.
+
 Mandatory semantic checklist (perform silently if prompt-only requested):
 - **Length and density:** detailed unless compact was requested or the cap forces it; main actions playable in the duration; characters counted against the host's cap; no filler adjectives.
 - **Deliverable:** exact requested shot/panel count, clip lengths/timeline, input mode, ratio, language and dialogue. No placeholder, unsupported model control, invented token, conflicting action or accidental multiple cuts in one-take.

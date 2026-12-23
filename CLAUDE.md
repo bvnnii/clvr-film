@@ -24,7 +24,7 @@ references/                         ← Shared knowledge base (all skills read f
   lighting/                         ← techniques.md
   color/                            ← palette-extraction.md
   composition/                      ← coverage.md
-  continuity/                       ← shot-plan-validation.md
+  continuity/                       ← shot-plan-validation.md, output-review.md
   screenwriting/                    ← story-structure.md, character-bible.md, location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
   directing/                        ← blocking-staging.md, performance-direction.md, pacing-transitions.md
   sound/                            ← sound-design.md
