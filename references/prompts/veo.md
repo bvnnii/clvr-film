@@ -9,7 +9,7 @@ Research snapshot: 2026-12-22. Use the [core templates](core.md) for scene locks
 | Google Cloud Veo 3.1 Generate | 4/6/8s; reference-image generation only 8s; text, first image, first/last frames, supported asset references, native sound and video extension. Up to 4K subject to mode/parameters. |
 | Google Cloud Veo 3.1 Fast | 4/6/8s; 720p/1080p. Text/frames, asset reference and extension supported; verify duration restrictions for reference mode. |
 | Google Cloud Veo 3.1 Lite preview | 4/6/8s; 720p/1080p; text/frames and extension supported in Cloud spec, asset reference not supported in that spec. This differs from Flow features. |
-| Google Flow Omni Flash 1.2 | Different model. Docs list lengths 3–10s without subscription, 3–15s with subscription, mode and plan dependent; supports editing and paid extension. Use a separate adaptation if user selects it. |
+| Google Flow Omni Flash 1.2 | Different model. Docs list lengths 3–10s without subscription, 3–15s with subscription, mode and plan dependent; supports editing and paid extension. Use the [Gemini Omni guide](gemini-omni.md) if user selects it. |
 
 Cloud Veo 3.1 lists 16:9 and 9:16, 24 fps, English prompt language. Thai dialogue should be preserved verbatim as a creative instruction; language accuracy is not guaranteed. Cloud subject reference mode supports up to three images of a single subject, not necessarily three separate identities. Do not invent UI controls or assume an API mode supports Flow ingredients; check official mode-specific docs.
 

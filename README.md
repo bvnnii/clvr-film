@@ -11,8 +11,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-5-2DD4A8?style=flat-square" alt="Skills">
-  <img src="https://img.shields.io/badge/references-31-0F9B6E?style=flat-square" alt="References">
-  <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video-16213e?style=flat-square" alt="Models">
+  <img src="https://img.shields.io/badge/references-40-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
 </p>
 
 ---
@@ -82,21 +82,21 @@ Mali นั่งฝั่งหน้าต่าง Fah นั่งตรง�
 
 ## Knowledge Base
 
-Skill pack มี reference files 31 ไฟล์ ครอบคลุม:
+Skill pack มี reference files 40 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
-| **Camera** | โปรไฟล์กล้อง, camera movement, long take, camera weight & inertia |
+| **Camera** | โปรไฟล์กล้อง, camera movement, long take, camera weight & inertia, speed & time (slow motion, time-lapse, ramp, จังหวะเพลง) |
 | **Lens** | โปรไฟล์เลนส์, focal length, optical imperfections, skin & material realism, anti-AI tells |
 | **Film** | ฟิล์ม motion picture, still, print, digital simulation |
 | **Lighting** | เทคนิคแสง, atmospheric perspective (depth haze) |
 | **Color** | วิเคราะห์ palette จากภาพ reference |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต |
-| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video) |
-| **Screenwriting** | story structure, character bible, scene writing, dialogue, genre, twists & foreshadowing, handoff format |
+| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets |
+| **Screenwriting** | story structure, character bible, location & prop bible, scene writing, dialogue, genre, twists & foreshadowing, handoff format |
 | **Directing** | blocking & staging patterns, performance direction (Weston + Laban), pacing & transitions |
-| **Sound** | sound design layers, foley matching, ambience, music, AI sound tools |
+| **Sound** | native audio vs post, sound design layers, foley matching, ambience, music, AI sound tools |
 
 ## Model Adapters
 
@@ -107,6 +107,12 @@ Skill pack มี reference files 31 ไฟล์ ครอบคลุม:
 - **Seedance** (ByteDance) — 2.0 / 2.5 / Fast
 - **HappyWan** (Wan)
 - **Muse Video** (MuseAI)
+- **Kling** (Kuaishou) — 4.0 / 3.0
+- **Gemini Omni** (Google) — Flash 1.2
+- **MiniMax H3**
+- **Grok Imagine Video** (xAI) — 1.5
+- **FLUX Video** (Black Forest Labs) — 3 / 3.1
+- **LTX** (Lightricks) — 2.5
 
 ไม่ระบุ model ก็ได้ — ระบบใช้ core template ที่ไม่ผูกกับ model ใดโดยเฉพาะ
 
@@ -131,7 +137,7 @@ clvr-film/
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   └── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
-├── references/                       ← ฐานความรู้ 31 ไฟล์
+├── references/                       ← ฐานความรู้ 40 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
 ├── assets/                           ← SVG assets
 └── agents/openai.yaml                ← OpenAI agent config

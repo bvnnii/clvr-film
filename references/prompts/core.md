@@ -145,6 +145,12 @@ Use lens/film/lighting/texture clauses only where they help describe visible out
 - **Seedance through Runway/other hosts:** read [Seedance model guide](seedance.md).
 - **HappyWan:** see [HappyWan model guide](happywan.md) for explicit reference bindings, timed multi-shot prompts, audio, mutually exclusive frame/reference modes, edits and extension; check host limits.
 - **Muse Video 2.0:** see [Muse Video 2.0 model guide](muse-video.md) for reference role tags, visual targets, voice and previous-video continuation. Use quoted exact dialogue; distinguish edit sources from continuation and check host controls.
+- **Kling 4.0 / 3.0:** read [Kling guide](kling.md).
+- **Gemini Omni Flash:** read [Gemini Omni guide](gemini-omni.md); do not apply Veo rules.
+- **MiniMax H3:** read [MiniMax H3 guide](minimax-h3.md).
+- **Grok Imagine Video:** read [Grok Imagine guide](grok-imagine.md).
+- **FLUX 3 / 3.1 Video:** read [FLUX Video guide](flux-video.md).
+- **LTX-2.5:** read [LTX guide](ltx.md).
 - **Unknown model:** deliver plain English (or requested language) rather than imaginary controls, no special syntax. Check current official docs for named model and version when needed. Never silently exceed supported duration; if exact run length cannot be selected, state and propose generating supported clips and trimming/editing with user's desired time.
 - **Dialogue/audio:** record speaker and exact utterance, ordered turn, delivery/emotion/silence, timing and visible mouth only when appropriate. Leave reaction shot listener without speaking unless script says otherwise. Specify diegetic ambiance, music or silence only if desired; don't fabricate dialogue, overdub, subtitles, voice reference, matching lip sync, or audio controls. If spoken line won't fit estimated duration, suggest cut split/longer clip instead of rewriting words; don't claim timing measured if not timed. Apply model-supported audio syntax; otherwise offer separate dialogue track instructions. Thai notes, English prompts by default unless user requests Thai or another format.
 

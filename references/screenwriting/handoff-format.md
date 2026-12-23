@@ -81,6 +81,14 @@ beat_sheet:
   total_duration_seconds: 13
 ```
 
+## Optional: `locations`, `props`, `time_treatment`, `audio_route`
+
+All four are optional. Existing handoffs without them stay valid.
+
+- `locations` and `props`: top-level lists for places and hero props seen in more than one shot. Point to a place with `scenes[].setting.location_id`; keep `location` / `location_en`. Fields: [location-prop-bible.md](location-prop-bible.md).
+- `beats[].time_treatment`: slow motion, ramp, time-lapse and similar. `duration_seconds` always means screen time. Fields: [speed-and-time.md](../camera/speed-and-time.md).
+- `project.audio_route`: `native`, `post` or `hybrid`. See [sound-design.md](../sound/sound-design.md).
+
 ## Optional: `reveal` block
 
 Add a top-level `reveal` block only when the story has a twist. Omit it otherwise. Fields and example: [twists-foreshadowing.md](twists-foreshadowing.md).
@@ -99,7 +107,10 @@ Add a top-level `reveal` block only when the story has a twist. Omit it otherwis
 | Dialogue for audio/lip-sync | `beats[].dialogue[].line` |
 | Lighting direction | `scenes[].setting.time` + `world.mood_board_notes` |
 | Scene geography for world-space blocking | `scenes[].setting.location_en` |
-| Sound design cues | `beats[].sound_en` |
+| Sound design cues | `beats[].sound_en`, `project.audio_route` |
+| Fixed landmarks and light positions | `locations[].landmarks` + `light_sources` |
+| Hero prop state at each cut | `props[].state_by_beat` |
+| Slow motion, ramps, time-lapse | `beats[].time_treatment` |
 | Evidence provenance | `beats[].evidence` |
 | Total duration for pacing | `beat_sheet.total_duration_seconds` |
 

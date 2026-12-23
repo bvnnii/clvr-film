@@ -1,6 +1,6 @@
 ---
 name: clvr-film
-description: "Clover Film — AI cinematic production skill pack. Full pipeline: screenwriting (เขียนบท, สร้างตัวละคร, แตก beat, dialogue) → directing (blocking, staging, performance, pacing) → cinematography (มุมกล้อง, แสง, สี, shot prompts, continuity). From story to shootable AI video prompts. Use for กำหนดโทนภาพ, แตกช็อต, เปลี่ยนมุมกล้องโดยคงตำแหน่ง, แก้ภาพวิดีโอดูปลอม, เช็กความต่อเนื่อง, เขียนบทสั้น, วาง blocking, จัดจังหวะฉาก across storyboards, series, films and MVs. Camera, lens, film, lighting profiles. Color palette extraction, shot-plan validation, model-specific prompts (Veo, Runway, Seedance, HappyWan, Muse Video)."
+description: "Clover Film — AI cinematic production skill pack. Full pipeline: screenwriting (เขียนบท, สร้างตัวละคร, แตก beat, dialogue) → directing (blocking, staging, performance, pacing) → cinematography (มุมกล้อง, แสง, สี, shot prompts, continuity). From story to shootable AI video prompts. Use for กำหนดโทนภาพ, แตกช็อต, เปลี่ยนมุมกล้องโดยคงตำแหน่ง, แก้ภาพวิดีโอดูปลอม, เช็กความต่อเนื่อง, เขียนบทสั้น, วาง blocking, จัดจังหวะฉาก across storyboards, series, films and MVs. Camera, lens, film, lighting profiles. Color palette extraction, shot-plan validation, model-specific prompts (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX)."
 ---
 
 # Clover Film (clvr-film)

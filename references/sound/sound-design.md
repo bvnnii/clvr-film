@@ -1,12 +1,48 @@
 # Sound Design for AI Video
 
-AI video ออกมาเงียบ — เสียงต้องสร้างทีหลังทั้งหมด. ไฟล์นี้ครอบคลุม layer order, เทคนิค, และ workflow.
+โมเดลวิดีโอรุ่นปัจจุบันหลายตัวสร้างเสียงพร้อมภาพได้. ไฟล์นี้ช่วยเลือกว่าจะใช้เสียงจากโมเดล ทำเสียงทีหลัง หรือผสม แล้วครอบคลุม layer order, เทคนิค, และ workflow.
 
 ## ทำไมต้อง sound design
 
-AI video model สร้างภาพ ไม่สร้างเสียง (หรือสร้างได้แค่ placeholder คุณภาพต่ำ). ฉากที่ดูสมจริงแต่ไม่มีเสียงจะรู้สึก "ลอย" — เสียงเป็นตัวยึดฉากให้อยู่ในโลกจริง.
+ฉากที่ดูสมจริงแต่ไม่มีเสียงจะรู้สึก "ลอย" — เสียงเป็นตัวยึดฉากให้อยู่ในโลกจริง. เสียงจากโมเดลช่วยได้ แต่แต่ละคลิป gen แยกกัน ambience, เสียงพูด และดนตรีจึงอาจไม่ต่อเนื่องเมื่อนำมาตัดต่อ.
 
 Sources: [HackerNoon — Sound Design Workflow for AI Video](https://hackernoon.com/ai-video-comes-out-silent-here-is-the-sound-design-workflow-i-run-on-every-shot), [InVideo — Sound Design for AI Generated Footage](https://invideo.io/faq/does-sound-design-make-ai-generated-footage-feel-more/).
+
+## เลือกเส้นทางเสียงก่อนเขียน prompt
+
+| เส้นทาง | ใช้เมื่อ | ทำอย่างไร |
+|---|---|---|
+| **Native** | คลิปเดี่ยว, SFX ที่ sync กับ action, บทพูดในภาษาที่โมเดลรองรับ | เขียนเสียงใน prompt แล้วตรวจผล |
+| **Post** | MV, เพลงจริง, บทไทยที่ต้องเป๊ะ, หลายคลิปที่เสียงต้องต่อเนื่อง | ปิดเสียงหรือทิ้ง track เดิม แล้วทำตาม workflow ด้านล่าง |
+| **Hybrid** (default สำหรับหลายช็อต) | อยากได้ foley ที่ sync แต่ ambience และดนตรีต้องต่อเนื่อง | ขอเฉพาะเสียง action กับ room tone, ไม่เอาดนตรี; วาง ambience, ดนตรี และเสียงพูดหลักใน post |
+
+Workflow 6 ขั้นด้านล่างใช้กับ **Post** และ **Hybrid**.
+
+### ความสามารถต่อโมเดล (ตรวจ 2026-12-24 — ยืนยันกับ host ก่อนใช้)
+
+| โมเดล | เสียงในตัว | ปิดได้ไหม | Reference เสียง |
+|---|---|---|---|
+| [Kling 4.0](../prompts/kling.md) | มี stereo | ไม่ยืนยัน | voice profile |
+| [Gemini Omni](../prompts/gemini-omni.md) | มีเป็นค่าเริ่มต้น | ไม่พบสวิตช์; สั่งใน prompt | ไม่รองรับ |
+| [MiniMax H3](../prompts/minimax-h3.md) | มีเป็นค่าเริ่มต้น | ได้ | ได้ ต้องมีภาพหรือวิดีโอร่วม |
+| [Grok Imagine 1.5](../prompts/grok-imagine.md) | มี | ไม่ยืนยัน | preset voice |
+| [FLUX 3.1](../prompts/flux-video.md) | มีเสมอ | ไม่ได้ | ใช้ไฟล์ตรง หรือ clone เสียง |
+| [LTX-2.5](../prompts/ltx.md) | มี | ได้บน host ที่ตรวจ | audio-to-video |
+
+Veo, Runway, Seedance, HappyWan และ Muse Video: ดู adapter ของแต่ละตัว.
+
+### เขียนเสียงใน prompt
+
+```text
+Sound: [ambience of this location]. [One or two SFX tied to visible actions]. [Speaker] says: [exact line]. [No music / specified music].
+```
+
+- ใช้เครื่องหมายคำพูดและ tag ตาม adapter — Veo ใช้ colon ไม่ใส่ quote
+- ระบุ `No music` ถ้าจะใส่เพลงเอง ดนตรีที่ติดมากับคลิปแยกออกยาก
+- บอกว่าใครพูด และใครฟังเงียบๆ
+- **บทไทย:** อย่าสรุปว่าออกเสียงถูกเพียงเพราะโมเดลมี native audio. ทดสอบ 1 ประโยค ฟังวรรณยุกต์และคำควบกล้ำ แล้วเตรียม dub + lip-sync สำรอง
+- **MV:** เพลง master เป็นหลักเสมอ ห้ามให้โมเดลแต่งเพลงทับ
+- ช็อตที่ปรับความเร็ว: เสียงในตัวจะไม่ตรง ดู [speed & time](../camera/speed-and-time.md)
 
 ## 4 Audio layers
 
@@ -154,6 +190,8 @@ beats:
       music: "Sparse piano, starts at 2.0s, melancholic"
 ```
 
+เพิ่ม `audio_route: native | post | hybrid` ระดับ `project` ได้ และ override ต่อ beat เมื่อจำเป็น.
+
 **sound_layers เป็น optional.** ถ้า Director ระบุแค่ `sound` / `sound_en` → DP หรือ sound designer ตัดสินใจ layers เอง.
 
 ## Common mistakes
@@ -169,6 +207,8 @@ beats:
 
 ## Quality gate
 
+- [ ] เลือกเส้นทาง Native / Post / Hybrid แล้ว และ prompt ตรงกับเส้นทาง
+- [ ] บทไทยผ่านการฟังจริง หรือมีแผน dub
 - [ ] ทุก beat มี `sound` / `sound_en` field
 - [ ] Ambience match setting ของฉาก (ไม่ใช่ generic)
 - [ ] Foley ใส่เฉพาะ action ที่กล้องเห็น

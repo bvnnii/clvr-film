@@ -20,6 +20,7 @@ Classify the brief before loading references or writing output. Resolve each for
 | "กลับมุม", "reverse angle", "เปลี่ยนมุมกล้อง", new camera on same instant | **Reverse angle** | Coverage check, re-project light, one or more new-angle prompts. |
 | "เช็กความต่อเนื่อง", "ดูให้หน่อย", review existing prompts or footage | **Continuity review** | Locate mismatch, evidence, smallest correction. |
 | "แก้ตรงนี้", "fix", a single identified defect in an existing prompt or output | **Correction** | Targeted edit, preserve unaffected work. |
+| "character sheet", "ภาพอ้างอิงตัวละคร", "ชุดภาพฉาก/พร็อพ" | **Reference sheets** | Still-image prompts for approved character, location or prop references. Prompt mode A or E. |
 | "วิเคราะห์สี", "ดูโทนสี", color analysis of a reference image | **Color extraction** | Run `../../scripts/extract_palette.py`, interpret results as proposed palette. |
 | "เช็ก shot plan", validate a structured JSON manifest | **Plan validation** | Run `../../scripts/validate_shot_plan.py`, report errors, review semantics. |
 
@@ -47,6 +48,12 @@ For look bible and color extraction workflows, prompt mode does not apply.
 | Seedance 2.0 / 2.5 / 2.6 | [Seedance guide](../../references/prompts/seedance.md) | Check version/host duration limits and reference caps. |
 | HappyWan, Prime, Wan 4.0 | [HappyWan guide](../../references/prompts/happywan.md) | Don't combine mutually exclusive frame and reference modes. |
 | Muse Video 2.0 | [Muse Video guide](../../references/prompts/muse-video.md) | Separate edit from continuation; check speaker/audio rules. |
+| Kling 4.0 / 3.0 | [Kling guide](../../references/prompts/kling.md) | Multi-shot is on by default in 4.0; Omni Reference and Keyframes are separate modes. |
+| Gemini Omni, Omni Flash | [Gemini Omni guide](../../references/prompts/gemini-omni.md) | Not Veo. No audio references; first/last frame up to 10 s. |
+| MiniMax H3, Hailuo H3 | [MiniMax H3 guide](../../references/prompts/minimax-h3.md) | Frame roles and reference roles cannot mix; check prompt expansion. |
+| Grok Imagine 1.5 | [Grok Imagine guide](../../references/prompts/grok-imagine.md) | Image tags start at 0; a pinned first frame shifts numbering. |
+| FLUX 3 / 3.1 Video | [FLUX Video guide](../../references/prompts/flux-video.md) | 3 and 3.1 take different inputs; 3.1 always has audio. |
+| LTX-2.5 | [LTX guide](../../references/prompts/ltx.md) | One paragraph; 48/50 fps available; no reference-to-video listed. |
 | Not specified or unknown | Core templates only | Plain descriptive language, no model-specific syntax. |
 
 ### 4. Load references selectively
@@ -68,6 +75,10 @@ After routing, load only the references the workflow needs. The table below maps
 | Color analysis, palette roles | [color palette extraction](../../references/color/palette-extraction.md) |
 | Coverage, axis, reverse angles, continuity | [coverage and continuity](../../references/composition/coverage.md) |
 | Prompt templates, preflight | [core prompt templates](../../references/prompts/core.md) |
+| Slow motion, time-lapse, ramps, music-beat timing | [speed and time](../../references/camera/speed-and-time.md) |
+| Native audio vs post, sound wording, Thai dialogue | [sound design](../../references/sound/sound-design.md) |
+| Character, location or prop reference images | [reference sheets](../../references/prompts/reference-sheets.md) |
+| Recurring place or hero prop facts | [location and prop bible](../../references/screenwriting/location-prop-bible.md) |
 | Shot plan JSON validation | [shot plan validation](../../references/continuity/shot-plan-validation.md) |
 
 Proceed to the matched workflow section below.
