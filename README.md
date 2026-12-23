@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/skills-5-2DD4A8?style=flat-square" alt="Skills">
   <img src="https://img.shields.io/badge/references-45-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2DD4A8?style=flat-square" alt="License: MIT"></a>
 </p>
 
 ---
@@ -141,7 +142,9 @@ clvr-film/
 ├── references/                       ← ฐานความรู้ 45 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation)
 ├── assets/                           ← SVG assets
-└── agents/openai.yaml                ← OpenAI agent config
+├── agents/openai.yaml                ← OpenAI agent config
+├── LICENSE                           ← MIT
+└── THIRD_PARTY_NOTICES.md            ← เครดิตส่วนที่ดัดแปลงจากงานอื่น
 ```
 
 ## การใช้งาน
@@ -169,6 +172,12 @@ python3 scripts/validate_shot_plan.py plan.json
 # วิเคราะห์ palette จากภาพ
 python3 scripts/extract_palette.py image.png --colors 6
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 bvnnii ใช้ แก้ และแจกจ่ายต่อได้ โดยคงข้อความลิขสิทธิ์ไว้
+
+บางส่วนดัดแปลงจากงานอื่นและยังอยู่ภายใต้ license เดิม ดูที่ [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ---
 
