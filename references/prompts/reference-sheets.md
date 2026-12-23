@@ -61,6 +61,7 @@ Reference photographs of one [prop]: front, three-quarter, side, and [detail or 
 
 - ใช้ label ตาม adapter ของโมเดล เช่น Kling `@Image1`, FLUX 3.1 `image 1`, Grok `<IMAGE_0>`
 - บอกสิ่งที่ห้ามติดมา เช่น พื้นหลังสีเทาและท่ายืนตรง
+- **แผ่น storyboard:** อย่าใส่ timecode บนภาพ เพราะอาจติดมาในวิดีโอ ให้บอกเวลาใน prompt และบอกว่าแผ่นไหนคุมหน้า แผ่นไหนคุมลำดับกับท่า ([awesome-seedance](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/storyboard-grid-to-video.md), CC BY 4.0)
 - แผ่น turnaround คือตัวตนหลายมุม **ไม่ใช่ลำดับช็อต** ต้องบอกถ้าโมเดลอาจอ่านเป็น storyboard
 - โมเดลที่ไม่รับ reference เช่น LTX ให้สร้าง start frame ต่อช็อตจากชุดนี้แทน
 - ภาพคนจริงและเสียงจริงต้องได้รับอนุญาต

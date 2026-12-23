@@ -21,6 +21,22 @@
 - **Image-to-video, keyframe และ reference:** ละเอียดที่ motion, contact, จังหวะ, เสียง และท่าจบ ไม่บรรยายซ้ำสิ่งที่ภาพอ้างอิงให้ถูกต้องอยู่แล้ว
 - Correction: แก้เฉพาะจุด ไม่ขยายทั้ง prompt
 
+### หลักฐานเรื่องความยาว
+
+โครงการ awesome-seedance เอา prompt ของ Seedance ไป gen ซ้ำบนโมเดลอื่นแล้วให้คะแนน เราคำนวณจากข้อมูลดิบวันที่ 2026-12-23 เฉพาะ prompt ภาษาอังกฤษที่มีคะแนน "ผ่าน" คือ 70 ขึ้นไป
+
+| ความยาว (คำ) | MiniMax H3 Max | Grok Imagine | ใช้อย่างไร |
+|---|---|---|---|
+| 100–200 | 98% (n=48) | 91% (n=76) | ปลอดภัย |
+| 200–350 | 89% (n=56) | 91% (n=58) | ปลอดภัย เป็นช่วงของ Detailed |
+| 350–600 | 83% (n=60) | 83% (n=54) | ใช้ได้ เหมาะกับหลายช็อต |
+| 600–1,000 | 96% (n=23) | 74% (n=27) | ผลไม่นิ่ง ใช้เมื่อจำเป็น |
+| เกิน 1,000 | 58% (n=12) | 71% (n=7) | เตือน user และเสนอแยกคลิป |
+
+ช่วง 150–350 คำที่ Detailed ใช้เป็นจุดเริ่มสำหรับช็อตเดียว ผ่าน 93% (n=82) และ 90% (n=96) ตามลำดับ
+
+**อ่านแบบเผื่อใจ:** ไม่ได้ทดสอบบน Seedance เอง กลุ่มเกิน 1,000 คำมีน้อย และ prompt ยาวมักเป็นฉากที่ยากกว่า จึงบอกได้ว่าสัมพันธ์กัน ไม่ใช่ว่าความยาวทำให้พัง ตัวเลขนี้เป็นคำแนะนำ **ไม่ใช่ข้อจำกัด** ถ้า user ต้องการยาวกว่านี้ให้ทำตาม
+
 ## 2. ใส่ความละเอียดตรงไหน
 
 ไล่จากบนลงล่าง:
@@ -53,6 +69,9 @@
 - กล้องหนึ่งการเคลื่อนต่อช็อต
 - บทพูดกินเวลา ให้อ่านออกเสียงจับเวลา แล้วเผื่อช่วงหายใจ
 - **ทดสอบด้วยการเล่นจริง:** ทำท่าตามลำดับพร้อมจับเวลา ถ้าไม่ทัน ให้ตัด action เพิ่มความยาว หรือแยกช็อต **อย่าลดรายละเอียดเพื่อเก็บ action**
+- **ตัวตนบอกครั้งเดียวต่อคลิป:** ใส่ชุด ผม และจุดสังเกตในส่วนกลาง แล้วเรียกชื่อหรือบทบาทสั้นๆ ในแต่ละช่วง awesome-seedance พบว่าการบรรยายซ้ำทุกช่วงทำให้หน้าตาเปลี่ยนระหว่างช่วง กฎนี้ใช้ **ภายในการ gen ครั้งเดียว** ส่วนคลิปที่ gen แยกกันยังต้องบอกตัวตนครบทุกคลิป
+- **ส่งต่อสภาพ:** จบช่วงด้วยสภาพที่เห็น แล้วเปิดช่วงถัดไปจากสภาพเดียวกัน
+- **เฟรมแรกไม่ว่าง:** เปิดด้วยท่าที่กำลังเกิดขึ้น เว้นแต่ความนิ่งเป็นเจตนา
 - ใช้ช่วงเวลาอย่างต่ำราว 1 วินาทีและต่อเนื่องไม่มีช่องว่าง ไม่สั่งระดับเฟรมหรือทศนิยมหลายตำแหน่ง
 - action เร็วถี่ เช่น รัวหมัด ให้บรรยายรวม ไม่ใส่ timestamp ทีละครั้ง
 
@@ -119,6 +138,8 @@ Sound: steady rain on glass, the soft thud of the cover closing, low room tone. 
 - [ ] ใช้ Detailed เว้นแต่ user ขอสั้นหรือเพดานโมเดลบังคับ
 - [ ] จำนวน action หลักเล่นจริงทันในเวลา และกล้องเคลื่อนหนึ่งอย่างต่อช็อต
 - [ ] ทุกประโยคบอกสิ่งที่เห็นหรือได้ยิน ไม่มีคำขยายลอย
+- [ ] เกิน 1,000 คำ ต้องมีเหตุผล หรือเสนอแยกคลิป
+- [ ] ภายในคลิปเดียว ตัวตนบอกครั้งเดียวและสภาพส่งต่อระหว่างช่วง
 - [ ] ไม่มีคำสั่งขัดกัน และช่วงเวลาต่อเนื่องรวมเท่าความยาวคลิป
 - [ ] นับความยาวแล้ว ต่ำกว่าเพดานของ host ที่ใช้
 - [ ] ไม่บรรยายซ้ำสิ่งที่ภาพอ้างอิงให้อยู่แล้ว
@@ -129,4 +150,5 @@ Sound: steady rain on glass, the soft thud of the cover closing, low room tone. 
 - [BytePlus — Seedance 2.5 prompt guide](https://docs.byteplus.com/docs/en/modelark/seedance-2-5-prompt-guide.md) — ความแน่นของพล็อต, หน่วย 1 วินาที, action ถี่, การไม่บรรยายซ้ำ reference
 - [BFL — text-to-video prompting](https://docs.us.bfl.ai/guides/prompting_video_text_to_video) — prompt ยาวคุมได้มากกว่า แต่ยัดแน่นทำให้ motion ปะติดปะต่อน้อยลง
 - [fal — Muse Video 2 guide](https://fal.ai/learn/tools/meta-muse-video-2-ugc-realism-prompting-guide) — 10,000 ตัวอักษร, 5 ช่วงใน 30 วินาที
+- [awesome-seedance — cases.json](https://github.com/LearnPrompt/awesome-seedance/blob/main/data/cases.json) (ผล retest, คำนวณเอง) และ [timeline](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/timeline-shot-script.md), [continuous take](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/pov-continuous-take.md) — awesome-seedance / goodcase.ai, CC BY 4.0; ดัดแปลงและเขียนใหม่
 - เพดาน: [Veo 3.1](https://ai.google.dev/gemini-api/docs/models/veo-3.1-generate-preview), [Kling 4.0](https://kling.ai/quickstart/kling-4-model-user-guide), [MiniMax](https://platform.minimax.io/docs/api-reference/video-generation-v2-create), [HappyWan](https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference), [LTX](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video), [Gemini Omni](https://aistudio.google.com/docs/models/gemini-omni-flash), [Kling บน Tencent Cloud](https://www.tencentcloud.com/document/product/1300/83714), [Grok บน Krea](https://docs.krea.ai/api-reference/video/grok-imagine.md), Runway Gen-4.5: [API spec](https://apis.io/apis/runway/runway-text-to-video-api/) และ [Magnific](https://docs.magnific.com/api-reference/video/runway-gen-4-5/overview), [Muse บน APIMODELS](https://apimodels.app/docs/muse-video)

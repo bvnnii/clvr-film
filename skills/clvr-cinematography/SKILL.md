@@ -19,6 +19,7 @@ Classify the brief before loading references or writing output. Resolve each for
 | "แตกช็อต", "เขียนพรอมต์", scene description, shot count, duration | **Shot prompt** | Scene lock, per-shot prompts, preflight. |
 | "กลับมุม", "reverse angle", "เปลี่ยนมุมกล้อง", new camera on same instant | **Reverse angle** | Coverage check, re-project light, one or more new-angle prompts. |
 | "เช็กความต่อเนื่อง", "ดูให้หน่อย", review existing prompts or footage | **Continuity review** | Locate mismatch, evidence, smallest correction. |
+| "ตรวจคลิป", "ให้คะแนนคลิป", generated footage supplied | **Output review** | Score 0–2 per dimension with timestamps, usable range and one bounded fix, using [output review](../../references/continuity/output-review.md). |
 | "แก้ตรงนี้", "fix", a single identified defect in an existing prompt or output | **Correction** | Targeted edit, preserve unaffected work. |
 | "character sheet", "ภาพอ้างอิงตัวละคร", "ชุดภาพฉาก/พร็อพ" | **Reference sheets** | Still-image prompts for approved character, location or prop references. Prompt mode A or E. |
 | "วิเคราะห์สี", "ดูโทนสี", color analysis of a reference image | **Color extraction** | Run `../../scripts/extract_palette.py`, interpret results as proposed palette. |
@@ -83,6 +84,7 @@ After routing, load only the references the workflow needs. The table below maps
 | Native audio vs post, sound wording, Thai dialogue | [sound design](../../references/sound/sound-design.md) |
 | Character, location or prop reference images | [reference sheets](../../references/prompts/reference-sheets.md) |
 | Recurring place or hero prop facts | [location and prop bible](../../references/screenwriting/location-prop-bible.md) |
+| Generated clip to score or repair | [output review](../../references/continuity/output-review.md) |
 | Shot plan JSON validation | [shot plan validation](../../references/continuity/shot-plan-validation.md) |
 
 Proceed to the matched workflow section below.
