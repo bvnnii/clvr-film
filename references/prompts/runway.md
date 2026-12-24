@@ -43,14 +43,14 @@ Names alone will not lock identity if image references are absent. Use approved 
 ### Gen-4.5 / Gen-4 image-to-video
 Treat image as composition and look. Write a short motion prompt: what moves, in what direction, its pace, and final state. Identify the visible person/prop by role or placement. Add relevant visual details only when intentionally introducing/changing an element.
 ```text
-The woman nearest the window slowly raises her eyes from the book and makes a small smile. Her left hand stays relaxed beside the open pages. The camera holds its framing and remains still. Raindrops trickle down the glass; movement is gentle and natural.
+The woman nearest the window slowly raises her eyes from the book and makes a small smile. Her left hand stays relaxed beside the open pages. The camera is locked off and holds its framing. Raindrops trickle down the glass; movement is gentle and natural.
 ```
 For Gen-4 legacy specifically use positive phrasing (it does not support negative prompting as a separate technique). Prefer "fixed camera; uninterrupted shot" to a list such as "don't move, no cuts". In Gen-4.5 start with essential motion, then refine only where actual result fails. Do not generate camera/speed/focus changes merely because there is room.
 
 ### Timing and camera examples
 Use then/after/before for natural beats or sparse time windows for sequential motion when helpful. Prompted timing, path or ending composition is not exact.
 - Dolly: `The camera gently moves toward the seated woman along the clear aisle, holding its lens angle and level horizon, then stops on a medium close-up.`
-- Pan: `From a stationary tripod, pan slowly from the open book to her face and hold.` (choose framing compatible with rotation; no translational parallax claimed).
+- Pan: `From a stationary tripod, pan slowly from the open book to her face and settle there while she keeps reading.` (choose framing compatible with rotation; no translational parallax claimed).
 - Rack focus: `The camera holds the framing; focus shifts gently from the cup in the foreground to her eyes farther behind it.`
 - Ambient hold: `The camera stays locked while the curtain lifts slightly in the breeze and rain beads on the glass.`
 If unwanted cuts appear, check for contradictory shot changes or excessive action, use a continuous take description, choose longer supported length or simplify. For a nearly still shot describe desired small movement and fixed camera; stabilize in post if appropriate. Do not equate dolly with optical zoom.

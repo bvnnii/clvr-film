@@ -5,6 +5,8 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 
 # Clover Film (clvr-film)
 
+**ก่อนเริ่มทุกครั้ง:** อ่าน [core rules](references/core-rules.md) และ [AI slop ที่ห้ามใช้](references/ai-slop.md)
+
 บอกสิ่งที่อยากได้เป็นภาษาคน ระบบจัดการให้เอง.
 
 ```
@@ -19,6 +21,8 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 |---|---|
 | [clvr-mode](skills/clvr-mode/SKILL.md) | **Orchestrator** — รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default) |
 | [clvr-cinematography](skills/clvr-cinematography/SKILL.md) | วางมุมกล้อง แสง สี แตกช็อต เขียนพรอมต์ เช็กความต่อเนื่อง |
+| [prompt-slop-check](skills/prompt-slop-check/SKILL.md) | **บังคับก่อน gen** ตรวจ prompt ภาพนิ่งและวิดีโอไม่ให้เป็น AI slop |
+| [video-slop-check](skills/video-slop-check/SKILL.md) | **บังคับก่อนตัดต่อ** ตรวจคลิปจริงทีละช็อต ทุกคลิปต้องผ่าน |
 | [clvr-help](skills/clvr-help/SKILL.md) | ถามวิธีใช้ ขอตัวอย่าง prompt ดู route tree |
 | [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md) | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
 | [clvr-director](skills/clvr-director/SKILL.md) | วาง blocking staging performance direction จัดจังหวะ |
@@ -26,15 +30,16 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 ## Pipeline
 
 ```
-Brief → Screenwriter → Director → Cinematography → Shot prompts
+Brief → Screenwriter → scene design ★ → shot design ★ → Cinematography
+      → prompt-slop-check → keyframe ★ → gen → video-slop-check → ตัดต่อ
 ```
 
-ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้.
+★ คือจุดที่ user เลือก นอกนั้นระบบทำเอง ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้ แต่ข้าม ★ ไม่ได้
 
 ## Shared resources
 
 - `references/` — knowledge base (camera, lens, film, lighting, color, composition, prompts, screenwriting)
-- `scripts/` — read-only tools (`extract_palette.py`, `validate_shot_plan.py`)
+- `scripts/` — read-only tools (`extract_palette.py`, `validate_shot_plan.py`, `production_gate.py`, `slop_check.py`)
 - `assets/` — SVG assets
 
 ## Routing
@@ -45,4 +50,6 @@ Brief → Screenwriter → Director → Cinematography → Shot prompts
 - เขียนบท / สร้างตัวละคร / แตก beat → [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md)
 - วาง blocking / กำกับฉาก / จัดจังหวะ → [clvr-director](skills/clvr-director/SKILL.md)
 - แตกช็อต / เขียน prompt / เช็กความต่อเนื่อง / look bible → [clvr-cinematography](skills/clvr-cinematography/SKILL.md)
+- เช็ก slop ใน prompt / prompt ดูเป็น AI → [prompt-slop-check](skills/prompt-slop-check/SKILL.md)
+- เช็กคลิป / ก่อนตัดต่อ → [video-slop-check](skills/video-slop-check/SKILL.md)
 - ถามวิธีใช้ / ขอตัวอย่าง → [clvr-help](skills/clvr-help/SKILL.md)

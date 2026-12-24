@@ -67,7 +67,7 @@ Hypothetical approved mapping: @Image 1 Mali, @Image 2 Fah, @Image 3 café layou
 ```text
 A restrained Bangkok romance scene. Use @Image 1 for Mali's identity and wardrobe; @Image 2 for Fah's; @Image 3 for the café geometry and furniture. Mali sits north, Fah south, facing each other. Both hands rest apart beside the open book. Camera viewpoints remain east of the conversation axis. Diffuse rainy daylight comes from the west window, natural skin, muted cool green background and soft contrast.
 
-0–5s: Eye-level medium close-up of Mali from the southeast aisle. She looks at Fah and says softly in Thai: "อยู่ต่ออีกหน่อยได้ไหม". Hold her gaze; hands stay apart.
+0–5s: Eye-level medium close-up of Mali from the southeast aisle. She looks at Fah and says softly in Thai: "อยู่ต่ออีกหน่อยได้ไหม". She waits, blinks once and draws a small breath; hands stay apart.
 5–10s: Cut to a close tabletop insert from the east. Fah reaches gently with her right hand and rests it over Mali's left. Natural touch and settling fingers; the book stays open.
 10–15s: Cut to an eye-level close-up of Fah from the northeast aisle. She looks toward Mali and smiles faintly, silent. Their joined hands remain together below frame.
 

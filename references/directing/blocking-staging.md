@@ -47,6 +47,8 @@ Example: *A Clockwork Orange* — the droogs sit in a triangle until Alex descen
 | Confrontation | หันหน้าเข้าหากัน = face-off |
 | March / unity | เดินคู่กัน = partnership หรือ solidarity |
 
+**ห้ามใช้เป็นค่าเริ่มต้น** ยืนเรียงแถวหันหน้าเข้ากล้องทำให้ภาพแบนและดูจัดฉาก ใช้ได้เมื่อเรื่องต้องการจริง เช่น แถวทหาร ถ่ายรูปหมู่ หรือการเผชิญหน้า ดู [กันยืนเหมือนหุ่น](#กันยืนเหมือนหุ่น)
+
 ### 4. Circle
 
 ตัวละครเคลื่อนที่เป็นวงกลม.
@@ -101,6 +103,43 @@ Sources: [No Film School — Blocking a Conversation](https://nofilmschool.com/b
 
 Example: *Django Unchained* — Django begins shackled and seated (powerless) while traders move freely around him. As his power grows, his physical position rises.
 
+## กันยืนเหมือนหุ่น
+
+ภาพนิ่งที่สวยไม่ใช่ฉากที่มีชีวิต วิธีคิดเต็มอยู่ใน [scene design](scene-design.md) ฉบับย่อ: ก่อนวางใครลงเฟรม ให้ตอบ 4 ข้อ ตอบไม่ได้แปลว่ายังไม่พร้อมเขียน prompt:
+
+1. **มาทำไม** คนนี้ต้องการอะไรในวินาทีนี้
+2. **ก่อนเฟรมแรกทำอะไรอยู่** ให้เข้าฉากกลางการกระทำ ไม่ใช่เริ่มจากท่ายืนรอ
+3. **สนใจอะไร** คน ของ หรือเสียงในฉาก ไม่ใช่กล้อง
+4. **อะไรเปลี่ยนก่อนช็อตจบ** ระยะห่าง สายตา น้ำหนักตัว หรือสิ่งที่มือทำ
+
+### จัดคน 2 คนขึ้นไป
+
+| จุด | แข็ง | มีชีวิต |
+|---|---|---|
+| ความลึก | ยืนแนวเดียวกัน | คนหนึ่งใกล้ คนหนึ่งไกล บังกันบ้าง |
+| ลำตัว | หันตรงเข้ากล้องทั้งคู่ | หันคนละทาง อย่างน้อยหนึ่งคนเฉียง 3/4 หรือหันหลัง |
+| สายตา | มองกล้องหรือมองว่าง | มองกัน หรือคนหนึ่งมองแล้วอีกคนหลบ |
+| น้ำหนัก | ลงสองขาเท่ากัน | ลงขาเดียว พิงเสา หรือกำลังจะก้าว |
+| มือ | ห้อยข้างตัว | แตะของในฉาก ชุด หรืออีกคน |
+| จังหวะ | ขยับพร้อมกันหรือนิ่งพร้อมกัน | คนหนึ่งทำ อีกคนตอบสนองช้ากว่า |
+
+- ไม่ต้องใส่ครบทุกข้อ ความลึก ทิศลำตัว และสิ่งที่มือทำ ให้ผลมากสุด
+- ห้ามเติมท่าลอยๆ เพื่อให้ดูขยับ ทุกท่าต้องมาจากคำตอบ 4 ข้อ
+- ตัวละครนิ่งได้ แต่ต้องนิ่งเพราะ**กลั้นอะไรไว้** และยังมีลมหายใจ สายตา หรือนิ้วที่ขยับ
+- กล้องดันเข้าหาคนที่ยืนเฉยไม่ได้ทำให้ฉากมีชีวิต
+
+### คำที่มักได้หุ่น
+
+`stand side by side`, `standing in a line`, `both facing the camera`, `posing`, `looking at the camera` แทนด้วยตำแหน่งความลึก ทิศที่หัน และสิ่งที่กำลังทำของแต่ละคน
+
+### ตัวอย่าง
+
+❌ `The two women stand side by side in the gateway, facing the camera, as the camera pushes in.`
+
+✅ `In the foreground the short-haired woman still holds the gate bar, turned three-quarters away as she looks back over her shoulder. Several steps behind her, the taller woman has stopped mid-stride beside the column, weight on her back foot, two fingers catching the loose end of the red sash. Their eyes meet; the short-haired woman's smile slips first and her hand slides down the bar.`
+
+Sources: [LibreTexts — Directing: Levels](https://human.libretexts.org/Bookshelves/Theater_Film_and_Storytelling/Directing_(Garcia)/07%3A_Lessons_in_Staging/7.04%3A_Lesson_3-__Levels) (แถวตรงทำให้ภาพแบน), [Videomaker — Blocking](https://www.videomaker.com/article/15091-blocking-people) (คนเรียงฝั่งเดียวกันดูไม่จริง) ตารางและคำถาม 4 ข้อเป็นข้อเสนอของ skill pack นี้
+
 ## Rules for AI video
 
 Blocking สำหรับ AI video ต่างจาก live-action:
@@ -118,4 +157,6 @@ Blocking สำหรับ AI video ต่างจาก live-action:
 - [ ] ใช้ world-space landmarks ไม่ใช่ screen direction
 - [ ] ตัวละครที่เคลื่อนที่มี start + end position
 - [ ] Spatial relationship สอดคล้องกับ power dynamic ของ beat
+- [ ] ทุกคนตอบ 4 คำถามใน [กันยืนเหมือนหุ่น](#กันยืนเหมือนหุ่น) ได้
+- [ ] 2 คนขึ้นไปไม่อยู่ความลึกเดียวกันพร้อมหันทางเดียวกัน เว้นแต่เรื่องต้องการ
 - [ ] Contact points ระบุเมื่อเสี่ยง floating (ยืน, เดิน, พิงผนัง)

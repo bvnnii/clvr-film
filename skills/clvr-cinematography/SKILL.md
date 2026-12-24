@@ -5,6 +5,8 @@ description: Plan a cinematography bible, turn scenes or visual references into 
 
 # Cinematography Bible
 
+**Before anything else:** read [core rules](../../references/core-rules.md) and [banned AI slop](../../references/ai-slop.md). For two or more clips, deliver or generate only the clips that `../../scripts/production_gate.py` lists as READY. FAIL or HOLD means stop. If you cannot run it, stop and say why; never write PASS yourself. Pick one camera/lens/filter kit for the whole project and size, angle, move, rig, light and focal length for every shot from the [menu](../../references/catalog.json); the chosen wording must be in the prompt, except gear names and mm, which stay in `project.json`. Start only from a scene design and shot sheet the user has chosen ([director, design step](../clvr-director/SKILL.md)); if there is none, do that step first. Every shot needs a user-approved [keyframe](../../references/prompts/reference-sheets.md#keyframe-ภาพนิ่งของช็อต) before video. Do the one thing on the `NEXT` line, then rerun. Run [prompt-slop-check](../prompt-slop-check/SKILL.md) on every prompt, even a single shot or still, before delivering or generating; run [video-slop-check](../video-slop-check/SKILL.md) on every generated clip before editing.
+
 Follow the user's language and format. For Thai briefs default to Thai notes and English generation prompts, preserving spoken lines verbatim in their original language.
 
 ## Route the request
@@ -75,6 +77,8 @@ After routing, load only the references the workflow needs. The table below maps
 | Still photography film looks, Kodachrome | [still photography film](../../references/film/still-photography.md) |
 | Print looks, Technicolor | [print film](../../references/film/print.md) |
 | Digital film simulations, ETERNA sim | [digital film simulation](../../references/film/digital-simulation.md) |
+| Two or more clips that will be cut together (**mandatory**) | [color lock](../../references/color/color-lock.md) |
+| People in frame, two or more characters, stiff or posed staging | [scene design](../../references/directing/scene-design.md), then [blocking and staging](../../references/directing/blocking-staging.md) |
 | Color analysis, palette roles | [color palette extraction](../../references/color/palette-extraction.md) |
 | Coverage, axis, reverse angles, continuity | [coverage and continuity](../../references/composition/coverage.md) |
 | Which model fits, or a cross-model limit check | [model matrix](../../references/prompts/model-matrix.md) |
@@ -162,6 +166,7 @@ Separate actual film stock, gauge, processing, grade, print stage, and digital s
 
 ## Deliver and check
 
+- For two or more clips, follow [color lock](../../references/color/color-lock.md), run the gate after every prompt change and every new clip, and paste its READY, LOCKED and verdict lines unchanged. Only the user can grant an exception, in their own quoted words. Never edit the script or its limits to pass.
 - For a sequence give a compact shared setup, one copyable block per requested clip and the relevant cut cues. If the user asks for prompts only, perform checks silently. Repeat enough visible context for each independent run. Replace vague references like “same as before” with the actual state.
 - Verify duration totals, dialogue order, sightlines, camera reach, focus, light direction and the state of hands, objects, seats and extras across each cut. Resolve contradictions before delivery. Keep planned continuity distinct from what is visible in supplied footage.
 - In a review locate the mismatch by shot or timestamp, state the evidence and offer the smallest correction. Preserve unaffected work. If no output frames were supplied, report only prompt-level risks. Never promise exact reproduction or claim to have rendered a clip from a written plan.

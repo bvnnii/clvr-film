@@ -26,7 +26,7 @@ Images are numbered from zero: `<IMAGE_0>`, `<IMAGE_1>`. Voices: `<AUDIO_0>`. **
 ```text
 The woman from <IMAGE_0> sits at the north side of the table in the café from <IMAGE_1>. The brown clothbound book from <IMAGE_2> lies open in front of her and stays there.
 Eye-level medium shot from the east aisle, camera locked. Overcast daylight from the west window, muted cyan-green room, natural skin.
-She turns one page, stops, and looks up toward the empty chair opposite. Hold on her gaze.
+She turns one page, stops, and looks up toward the empty chair opposite. The page she let go of settles as she breathes out.
 Rain on glass and soft room tone. No speech, no music.
 ```
 

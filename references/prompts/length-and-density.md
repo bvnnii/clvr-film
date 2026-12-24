@@ -100,7 +100,7 @@
 - เหลือที่ว่างราว 10% และรวมบทพูด
 - วางสิ่งสำคัญไว้ช่วงต้น เพราะถ้าถูกตัด ส่วนท้ายหายก่อน
 
-**ถ้าเกินเพดาน ให้ตัดตามลำดับ:** คำขยายลอยๆ → ชื่ออุปกรณ์ → texture ที่ขนาดภาพไม่เห็น → ฉากหลังที่ไม่มีผล → รวมคำสั่งกันเสียให้สั้น → แยกเป็นหลายช็อต
+**ถ้าเกินเพดาน ให้ตัดตามลำดับ:** คำขยายลอยๆ → texture ที่ขนาดภาพไม่เห็น → ฉากหลังที่ไม่มีผล → รวมคำสั่งกันเสียให้สั้น → แยกเป็นหลายช็อต
 
 **ห้ามตัด:** ตัวตนและจุดสังเกต, บทพูด, ตำแหน่งและ contact, ทิศแสง, ท่าจบ
 
@@ -114,7 +114,7 @@
 
 **Compact**
 ```text
-One continuous 8-second shot, no cuts. Eye-level medium shot from the east aisle of a small rainy book café. A woman in an ivory linen blouse sits at the north side of a wooden table with an open brown book. Overcast daylight from the west window, muted cyan-green room, natural skin. She slowly closes the book, rests her palm on the cover, then lifts her gaze to the empty chair opposite and holds. Locked camera. Rain on glass, quiet room tone, no music.
+One continuous 8-second shot, no cuts. Eye-level medium shot from the east aisle of a small rainy book café. A woman in an ivory linen blouse sits at the north side of a wooden table with an open brown book. Overcast daylight from the west window, muted cyan-green room, natural skin. She slowly closes the book, rests her palm on the cover, then lifts her gaze to the empty chair opposite; a slow breath lowers her shoulders. Locked camera. Rain on glass, quiet room tone, no music.
 ```
 
 **Detailed**
@@ -124,7 +124,7 @@ One continuous 8-second shot, no cuts. Locked-off eye-level medium shot from the
 A woman in her late twenties sits at the north side of a worn walnut table, facing the empty chair on the south side. Shoulder-length black hair tucked behind her left ear, a small mole beneath her left eye, an ivory linen blouse with soft creases at the elbows and one cuff folded back. Both forearms rest on the table; her right hand lies flat on the page of an open brown clothbound book. A half-finished cup of black coffee stands untouched beyond the book.
 
 0-4s: She stops reading. Her right hand slides beneath the cover and closes the book without hurry; the pages settle and the cover lands softly. Her palm stays on the cloth, fingers slightly spread.
-4-8s: Her shoulders lower with a quiet breath. Her eyes rise first, then her chin, until she is looking at the empty chair. Her lips stay closed and the corners of her mouth do not move. She holds that gaze to the end, palm still on the book.
+4-8s: Her shoulders lower with a quiet breath. Her eyes rise first, then her chin, until she is looking at the empty chair. Her lips stay closed and the corners of her mouth do not move. She blinks slowly and her thumb rubs the edge of the cover as the shot ends.
 
 Soft overcast daylight enters through the tall west window, brightest on the window-side cheek and the ridge of her knuckles, falling gently into shadow on the room side. Rain runs down the glass in uneven lines. Behind her, dark shelves stay softly out of focus with one small warm lamp near the counter. Focus rests on her eyes, with fine skin texture and visible linen weave. Muted cyan-green surroundings, natural warm-neutral skin, gentle contrast.
 

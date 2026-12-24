@@ -86,7 +86,7 @@ Sources: [Adobe — Types of Film Transitions](https://www.adobe.com/creativeclo
 ### การจบคลิป
 
 - อย่าเขียน `fade out` ใน prompt ถ้าโมเดลทำตาม จะเสียภาพช่วงท้ายไปกับการมืดลง
-- **ค่าเริ่มต้น:** จบด้วยท่าที่ค้าง เช่น `She holds the gaze to the final frame.` แล้วใส่ fade ใน post
+- **ค่าเริ่มต้น:** ค้างที่ **กล้องและองค์ประกอบ** ไม่ใช่ที่คน ให้ร่างกายยังทำอะไรค้างอยู่จนเฟรมสุดท้าย เช่น `Her thumb is still moving along the bar as the shot ends.` แล้วใส่ fade ใน post ([ท้ายช็อตตาย](scene-design.md#ท้ายช็อตตาย))
 - ต้องการจบกะทันหัน: `Hard cut to black on the sound of the door. No fade, no extra footage.`
 - MV หรือคลิปมีจังหวะ: จบด้วย action ที่หยุดจริง เช่น ปิดหนังสือหรือไฟดับ ตรงโน้ตสุดท้าย
 - เผื่อท้ายคลิปราว 0.5–1 วินาที (เสนอ) สำหรับ trim
@@ -158,5 +158,5 @@ Tempo options: `slow` / `medium-slow` / `medium` / `medium-fast` / `fast`
 - [ ] Hook element อยู่ใน 1-3 วินาทีแรก
 - [ ] Duration รวม ≈ target ± 10%
 - [ ] Transition type เป็นไปได้ใน AI video workflow (ไม่ใส่ dissolve ใน prompt)
-- [ ] ไม่มี fade ใน prompt; ท่าจบหรือ hard cut ระบุชัด
+- [ ] ไม่มี fade ใน prompt; สภาพจบหรือ hard cut ระบุชัด และคนไม่หยุดนิ่งก่อนตัด
 - [ ] Last beat duration ≥ average beat duration

@@ -57,6 +57,28 @@ The same empty location as the supplied image, photographed from beside [opposit
 Reference photographs of one [prop]: front, three-quarter, side, and [detail or underside]. [Dimensions relative to a hand], [material], [color], [distinctive mark and its exact position]. Same object and scale in every view. Plain background, soft even light, no hands, no added text.
 ```
 
+### Keyframe ภาพนิ่งของช็อต
+
+หนึ่งภาพต่อหนึ่งช็อต เป็นวินาทีแรกของช็อต ทำ 3–5 แบบจากภาพตัวละครและสถานที่ที่อนุมัติแล้ว ให้ user เลือกหนึ่ง
+
+```text
+[Photographic genre, e.g. film still of a night scene]. [Viewpoint: where the camera stands and how far], [shot size], [angle].
+[Setting and landmarks]. [Who is where, what each hand is touching, where each person looks].
+[One named light source, what it hits, what stays dark, where highlights lose detail].
+[Material and skin texture visible at this distance only].
+```
+
+ตรวจก่อนส่งให้ user ตกข้อไหนทำใหม่:
+
+- [ ] ทุกคนกำลังทำอะไรอยู่ มือแตะของจริง น้ำหนักตัวลงที่เท้าหรือสิ่งที่พิง
+- [ ] ไม่ยืนเรียงแถวหันเข้ากล้อง และไม่มีใครมองเลนส์โดยไม่ตั้งใจ
+- [ ] ชี้ได้ว่าแสงมาจากไหน และมีส่วนที่มืดจริง
+- [ ] มุมและขนาดภาพตรงกับที่เลือกใน `shots`
+- [ ] ฉากหลังตรงกับภาพสถานที่ ไม่ใช่ที่ไหนก็ได้
+- [ ] วางเรียงกับ keyframe ช็อตก่อนและหลังแล้วต่อกัน
+
+ใช้กับวิดีโอ: `Opens on @Image3.` แล้วบรรยายเฉพาะสิ่งที่ขยับ ภาพมืดต้องใช้ keyframe เพราะ Muse Video 2.0 มักเติมแสงให้ฉากมืด ([คู่มือ Muse](https://dev.meta.ai/docs/skills/muse-video-2-guide.md)) แนวโครงภาพมาจาก [Meta image guide](https://dev.meta.ai/docs/skills/image-generation) รายการตรวจเป็นข้อเสนอของเรา
+
 ### Look: ภาพโทนสี
 
 ใช้คุมสี contrast และความนุ่มของไฮไลต์ให้ตรงกันทุกช็อต **ไม่ใช้คุมหน้า ชุด หรือผังฉาก**

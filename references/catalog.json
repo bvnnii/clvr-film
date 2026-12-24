@@ -1,0 +1,170 @@
+{
+ "_note": "Menu checked by scripts/production_gate.py. Names must exist in the listed reference file. 'cue' is a proposed prompt phrase, not a measured property.",
+ "camera": {
+  "source": "references/camera/profiles.md",
+  "items": {
+   "ARRI ALEXA 35": {
+    "format": "S35",
+    "cue": "gentle highlight roll-off with readable tonal detail in the shadows"
+   },
+   "ARRI ALEXA Mini LF": {
+    "format": "LF",
+    "cue": "gentle focus transition and dimensional portraits"
+   },
+   "ARRI ALEXA 65": {
+    "format": "65",
+    "cue": "expansive environmental framing with controlled subject separation"
+   },
+   "Sony VENICE 2": {
+    "format": "FF",
+    "cue": "soft practical light, natural shadow detail and controlled highlights"
+   },
+   "RED V-RAPTOR [X] 8K VV": {
+    "format": "FF",
+    "cue": "stable vertical lines and clean shapes in motion"
+   },
+   "Blackmagic URSA Cine 12K LF": {
+    "format": "LF",
+    "cue": "fine tactile detail with controlled microcontrast"
+   },
+   "ARRIFLEX 435": {
+    "format": "film",
+    "cue": "restrained photochemical texture with subtle organic grain"
+   }
+  }
+ },
+ "lens": {
+  "source": "references/lens/profiles.md",
+  "items": {
+   "Cooke S4/i S35": {
+    "format": "S35",
+    "cue": "natural facial detail and gentle tonal transitions"
+   },
+   "Cooke Panchro/i Classic S35": {
+    "format": "S35",
+    "cue": "a lightly vintage look with soft-edged highlights"
+   },
+   "ARRI/ZEISS Master Prime": {
+    "format": "S35",
+    "cue": "clean optical detail with controlled flare"
+   },
+   "ZEISS Supreme Prime": {
+    "format": "FF",
+    "cue": "clear focus separation and natural fine detail"
+   },
+   "ARRI Signature Prime": {
+    "format": "FF",
+    "cue": "natural skin detail with gentle focus fall-off"
+   },
+   "Panavision C Series": {
+    "format": null,
+    "cue": "elongated out-of-focus highlights"
+   },
+   "Atlas Orion Series": {
+    "format": null,
+    "cue": "oval bokeh with a controlled edge character"
+   },
+   "Canon K-35": {
+    "format": null,
+    "cue": "low contrast with a clear center and softer corners"
+   },
+   "Helios 44-2": {
+    "format": null,
+    "cue": "background highlights swirling around a sharp center"
+   }
+  }
+ },
+ "filter": {
+  "source": "references/lens/filters.md",
+  "items": {
+   "none": {
+    "cue": ""
+   },
+   "Glimmerglass": {
+    "cue": "fine skin texture gently softened"
+   },
+   "Black Pro-Mist": {
+    "cue": "restrained soft glow around the light sources"
+   }
+  }
+ },
+ "size": {
+  "source": "references/prompts/core.md",
+  "items": {
+   "ECU": "extreme close-up",
+   "CU": "(?<!medium )(?<!extreme )close-up",
+   "MCU": "medium close-up",
+   "MS": "medium shot",
+   "MWS": "medium[- ]wide|cowboy shot",
+   "WS": "(?<!medium[- ])wide shot|full shot",
+   "EWS": "extreme wide|establishing",
+   "INSERT": "insert"
+  }
+ },
+ "angle": {
+  "source": "references/composition/coverage.md",
+  "items": {
+   "eye": "eye[- ]level",
+   "low": "low[- ]angle|from below|low camera",
+   "high": "high[- ]angle|from above|raised camera",
+   "ground": "ground[- ]level|floor[- ]level",
+   "overhead": "overhead|top[- ]down",
+   "shoulder": "over[- ]the[- ]shoulder|past (?:her|his|their) shoulder|shoulder[- ]height"
+  }
+ },
+ "move": {
+  "source": "references/camera/movement.md",
+  "items": {
+   "Locked-off": "locked[- ]off|static camera|camera (?:stays|is|remains) (?:locked|fixed)|fixed camera",
+   "Pan": "\\bpans?\\b",
+   "Tilt": "\\btilts?\\b",
+   "Dolly in": "push(?:es)? in|doll(?:y|ies) in|(?:moves?|eases?|drifts?|creeps?) (?:\\w+ )?(?:closer|in\\b|forward)",
+   "Dolly out": "pull(?:s)? (?:back|out)|doll(?:y|ies) (?:back|out)|(?:moves?|drifts?|eases?) (?:\\w+ )?(?:back|away)",
+   "Truck": "\\btrucks?\\b|(?:slides?|glides?|moves?|drifts?) (?:\\w+ )?(?:sideways|laterally|along|past)",
+   "Pedestal": "(?:rises?|lowers?|descends?|sinks?) (?:\\w+ )?(?:vertically|straight)|pedestals?",
+   "Crane": "\\bcranes?\\b|\\bjib\\b",
+   "Arc": "\\barcs?\\b|curves? around|partial orbit",
+   "Follow": "follows? (?:\\w+ )?(?:behind|from behind|her|him|them)",
+   "Lead": "backs? away ahead of|tracks? backward|leads? (?:her|him|them)",
+   "Side tracking": "tracks? (?:alongside|beside|parallel)|parallel track",
+   "Rack focus": "rack focus|focus (?:shifts?|moves?|transfers?|slides?)",
+   "Reveal": "until .{3,80} (?:is|are|comes?|becomes?) (?:\\w+ )?(?:visible|revealed|into view)"
+  }
+ },
+ "rig": {
+  "source": "references/camera/movement.md",
+  "items": {
+   "Tripod": "tripod|locked[- ]off|fixed camera|static camera",
+   "Dolly": "dolly|weighted|gentle (?:start|stop)|eases? to a stop",
+   "Handheld": "handheld|shoulder[- ]mounted|operator",
+   "Steadicam": "steadicam|floating (?:but )?weighted|gentle sway"
+  }
+ },
+ "light": {
+  "source": "references/lighting/techniques.md",
+  "items": {
+   "Front light": "from the front|frontal",
+   "3/4 / side key": "three[- ]quarter|from (?:her|his|one|the) side|side[- ]lit|across (?:her|his|their) (?:cheek|face)",
+   "Side / split": "half (?:of )?(?:her|his|the) face|split light",
+   "Backlight": "from behind|backlit|backlight|rim",
+   "Top light": "from above|overhead light",
+   "Underlight": "from below|upward light|underlit",
+   "Practical": "lantern|lamp|candle|neon|bulb|screen glow|window"
+  }
+ },
+ "focal_mm": [
+  14,
+  18,
+  24,
+  28,
+  35,
+  40,
+  50,
+  65,
+  75,
+  85,
+  100,
+  135,
+  200
+ ]
+}

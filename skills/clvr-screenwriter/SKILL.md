@@ -5,6 +5,8 @@ description: เขียนบท beat sheet character bible และ scene de
 
 # Screenwriter
 
+**บังคับ:** อ่าน [core rules](../../references/core-rules.md) และ [AI slop ที่ห้ามใช้](../../references/ai-slop.md) ก่อนเริ่ม งาน 2 คลิปขึ้นไปส่งได้เฉพาะคลิปที่ `production_gate.py` ขึ้น READY
+
 รับ brief จากผู้ใช้แล้วเขียนบทในรูปแบบ YAML handoff ที่ส่งต่อให้ DP (cinematography skill) ได้โดยตรง
 
 ตอบภาษาตาม brief — Thai brief → Thai notes + English `_en` fields. Dialogue เขียนคำต่อคำในภาษาของตัวละคร ห้ามแปลทับ

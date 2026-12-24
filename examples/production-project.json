@@ -1,0 +1,184 @@
+{
+  "_note": "ตัวอย่างสมมติ: ข้อความอนุมัติเป็นตัวอย่าง ห้ามคัดลอกไปใช้ ต้องใส่คำพูดจริงของ user",
+  "model": "muse-video-2.0",
+  "can_continue": true,
+  "max_chars": 10000,
+  "dominant": "warm",
+  "look_approved": "(ตัวอย่าง) เอาโทนอุ่น",
+  "color_lock": "Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure with moderate contrast. Skin stays natural.",
+  "kit": {
+    "camera": "ARRI ALEXA 35",
+    "lens": "Cooke Panchro/i Classic S35",
+    "filter": "Black Pro-Mist"
+  },
+  "lighting": {
+    "gate": "iron lanterns on the stone columns"
+  },
+  "locks": {
+    "FAH": "Fah has short black hair, one chipped front tooth, and wears a cream knit cardigan over a dark purple top.",
+    "RIN": "Rin has waist-length black hair, a thin scar through one eyebrow, and wears a white one-shoulder top with a red sash."
+  },
+  "references": [],
+  "clips": [
+    {
+      "id": "S01",
+      "scene": "gate",
+      "link": "new",
+      "seconds": 9,
+      "actions": [
+        "works the latch",
+        "smiles"
+      ],
+      "start": {
+        "gate": "gate is closed",
+        "hood": "hood down"
+      },
+      "end": {
+        "gate": "gate is closed",
+        "hood": "hood down"
+      },
+      "uses": [
+        "FAH"
+      ],
+      "staging": {
+        "FAH": {
+          "depth": "midground",
+          "facing": "turned toward the visitor",
+          "doing": "works the stiff latch with one hand",
+          "wants": "ให้แขกเข้ามาก่อนมีคนเห็น"
+        }
+      },
+      "turn": "the latch gives",
+      "tail": "her fingers still trembling on the latch",
+      "shots": [
+        {
+          "seconds": 5,
+          "mm": 35,
+          "size": "WS",
+          "angle": "eye",
+          "move": "Truck",
+          "rig": "Dolly",
+          "light": "Practical",
+          "reveals": "มีสวนสว่างอยู่หลังประตู",
+          "viewpoint": "from the lower steps about six meters back"
+        },
+        {
+          "seconds": 4,
+          "mm": 65,
+          "size": "MCU",
+          "angle": "low",
+          "move": "Dolly in",
+          "rig": "Dolly",
+          "light": "3/4 / side key",
+          "reveals": "เธอโล่งใจมากกว่าที่ควร",
+          "viewpoint": "an arm's length outside the bars",
+          "cut": {
+            "pick": "action",
+            "why": "มือที่เริ่มดึงสลักในภาพกว้าง ไปจบในภาพใกล้"
+          }
+        }
+      ],
+      "prompt": "Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure with moderate contrast. Skin stays natural. Look: gentle highlight roll-off with readable tonal detail in the shadows; a lightly vintage look with soft-edged highlights; restrained soft glow around the light sources. Fah has short black hair, one chipped front tooth, and wears a cream knit cardigan over a dark purple top.\nSetting: a wet marble gateway to a garden at night. The gate is closed; a visitor with her hood down, long black hair visible, stands outside. The key light is the iron lanterns on the stone columns, falling on Fah from one side.\n0-5s: Wide shot, eye-level, on a dolly, from the lower steps about six meters back. The camera slides sideways behind the visitor until the lit columns are visible through the bars. Fah hurries to the gate, turned toward the visitor, and works the stiff latch with one hand; it slips twice.\n5-9s: Medium close-up from a low angle, an arm's length outside the bars. The camera pushes in with a gentle start. The latch gives. She lets out a breath, and a smile comes late and only on one side. Lantern light runs across her face. Her fingers still trembling on the latch as the shot ends. The latch clicks and the chain keeps swinging against the bar.",
+      "prompt_slop": {
+        "anywhere_place": "works the stiff latch with one hand",
+        "plastic": "a cream knit cardigan",
+        "flat_space": "slides sideways behind the visitor",
+        "vacuum_sound": "the chain keeps swinging against the bar"
+      },
+      "design": "D1"
+    },
+    {
+      "id": "S02",
+      "scene": "gate",
+      "link": "previous",
+      "from": "S01",
+      "seconds": 10,
+      "actions": [
+        "opens the gate",
+        "is caught"
+      ],
+      "start": {
+        "gate": "gate is closed",
+        "hood": "hood down"
+      },
+      "end": {
+        "gate": "gate is open",
+        "hood": "hood down"
+      },
+      "uses": [
+        "FAH",
+        "RIN"
+      ],
+      "staging": {
+        "FAH": {
+          "depth": "foreground",
+          "facing": "half turned toward the visitor",
+          "doing": "leans her weight into the heavy gate",
+          "wants": "พาแขกเข้าไปให้พ้นสายตา"
+        },
+        "RIN": {
+          "depth": "background",
+          "facing": "her eyes on the visitor",
+          "doing": "winds the loose red sash around her finger",
+          "wants": "รู้ว่าแขกเป็นใคร"
+        }
+      },
+      "turn": "her smile drops",
+      "tail": "the end of the sash still lifting in the wind",
+      "shots": [
+        {
+          "seconds": 6,
+          "mm": 50,
+          "size": "MS",
+          "angle": "eye",
+          "move": "Locked-off",
+          "rig": "Tripod",
+          "light": "Backlight",
+          "reveals": "มีคนอยู่ข้างหลังเธอ",
+          "viewpoint": "just behind the visitor's shoulder",
+          "cut": {
+            "pick": "answer",
+            "why": "สลักหลุดแล้ว คนดูรอดูว่าประตูจะเปิดไหม"
+          }
+        },
+        {
+          "seconds": 4,
+          "mm": 85,
+          "size": "MWS",
+          "angle": "eye",
+          "move": "Rack focus",
+          "rig": "Tripod",
+          "light": "Practical",
+          "reveals": "คนที่จับได้คือใคร",
+          "viewpoint": "from the gateway looking down the garden path",
+          "cut": {
+            "pick": "sound",
+            "why": "เสียงฝีเท้ามาก่อน แล้วเห็นว่าเป็นใคร"
+          }
+        }
+      ],
+      "prompt": "Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure with moderate contrast. Skin stays natural. Look: gentle highlight roll-off with readable tonal detail in the shadows; a lightly vintage look with soft-edged highlights; restrained soft glow around the light sources. Fah has short black hair, one chipped front tooth, and wears a cream knit cardigan over a dark purple top. Rin has waist-length black hair, a thin scar through one eyebrow, and wears a white one-shoulder top with a red sash.\nHard cut from the previous video. The gate is closed but unlatched; the visitor still has her hood down, long black hair visible. The key light is the iron lanterns on the stone columns.\n0-6s: Medium shot, eye-level, fixed camera, just behind the visitor's shoulder. In the foreground Fah, half turned toward the visitor, leans her weight into the heavy gate; it sticks, then swings open. A footstep sounds on wet stone behind her. Her hand stops on the bar, and her smile drops before she turns her head. The lantern lights the near side of her hair from behind.\n6-10s: Medium-wide, eye-level, from the gateway looking down the garden path. Focus shifts slowly from Fah's shoulder to the far column, where Rin, her eyes on the visitor, rests one shoulder against the stone and winds the loose red sash around her finger. The fixed camera does not move. The end of the sash still lifting in the wind.",
+      "prompt_slop": {
+        "anywhere_place": "The gate is closed but unlatched",
+        "plastic": "white one-shoulder top with a red sash",
+        "flat_space": "just behind the visitor's shoulder",
+        "vacuum_sound": "A footstep sounds on wet stone behind her"
+      },
+      "design": "D2"
+    }
+  ],
+  "marks": {
+    "FAH": "one chipped front tooth",
+    "RIN": "a thin scar through one eyebrow"
+  },
+  "designs": {
+    "D1": {
+      "pattern": "unsure_hand",
+      "ok": "(ตัวอย่าง) เอาแบบนี้"
+    },
+    "D2": {
+      "pattern": "heard_first",
+      "ok": "(ตัวอย่าง) เอาแบบนี้"
+    }
+  }
+}

@@ -113,7 +113,7 @@ motion:
   orientation: restrained counter-pan toward Fah as needed
   framing: partially obscured -> medium close framing of Fah
   pace: slow steady, soften stop, no overshoot
-  timing: brief hold, slide, final expression hold
+  timing: brief hold, slide, camera settles while she keeps breathing and moving
   focus: maintain Fah at her eye distance; foreground remains soft
 end_state:
   camera: open aisle same side of conversation axis

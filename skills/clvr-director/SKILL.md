@@ -5,6 +5,8 @@ description: กำกับฉาก — รับ YAML handoff จาก scree
 
 # Director
 
+**บังคับ:** อ่าน [core rules](../../references/core-rules.md) และ [AI slop ที่ห้ามใช้](../../references/ai-slop.md) ก่อนเริ่ม งาน 2 คลิปขึ้นไปส่งได้เฉพาะคลิปที่ `production_gate.py` ขึ้น READY
+
 รับ YAML handoff จาก screenwriter (หรือ brief ตรงจากผู้ใช้) แล้วเพิ่มชั้นการกำกับ: blocking, staging, performance direction, pacing ก่อนส่งต่อให้ DP
 
 ตอบภาษาตาม brief — Thai brief → Thai notes + English `_en` fields
@@ -28,6 +30,9 @@ Sources: [StudioBinder — Blocking and Staging](https://www.studiobinder.com/bl
 
 | File | โหลดเมื่อ |
 |---|---|
+| [scene-patterns.md](../../references/directing/scene-patterns.md) | **เริ่มที่นี่เสมอ** อ่านตาราง แล้วเปิดเฉพาะ 3 แบบที่จะเสนอ |
+| [shot-patterns.md](../../references/directing/shot-patterns.md) | หลังเลือกแบบซีน ก่อนเขียน prompt — ใบช็อต จังหวะตัด ความยาว |
+| [scene-design.md](../../references/directing/scene-design.md) | **ทุก workflow ที่มีคนในช็อต** — จุดหัก ความต้องการ งานในมือ การเข้าฉาก สายตา |
 | [blocking-staging.md](../../references/directing/blocking-staging.md) | Full direction, Single scene — geometric patterns, movement, spatial power |
 | [performance-direction.md](../../references/directing/performance-direction.md) | Full direction, Single scene — Weston toolkit, Laban effort, AI performance rules |
 | [pacing-transitions.md](../../references/directing/pacing-transitions.md) | Full direction, Pacing pass — tempo, transition types, short-form pacing |
@@ -58,6 +63,21 @@ Director **ไม่ทำ**:
 | "จัดจังหวะ", "pacing", beat sheet + ขอปรับจังหวะ | **Pacing pass** | ปรับ duration + transition notes ใน beat sheet |
 | "scene breakdown", "เตรียม production" | **Scene breakdown** | Production breakdown per scene |
 
+## ขั้นออกแบบ (ทำก่อนทุก workflow)
+
+user ตัดสินตรงนี้ครั้งเดียว ส่วนที่เหลือ AI ทำเองจนถึงภาพนิ่ง **ห้ามเขียน prompt หรือเลือกเลนส์ก่อนจบขั้นนี้**
+
+1. **Scene design:** เลือก 3 แบบจากคนละแถวใน [แบบซีน](../../references/directing/scene-patterns.md) เขียนแบบละ 2 บรรทัด: จุดหัก และใครมีอำนาจตอนจบ บอกแบบที่แนะนำพร้อมเหตุผลและข้อเสีย
+2. **Shot design:** แตกแบบที่แนะนำเป็น [ใบช็อต](../../references/directing/shot-patterns.md) ช็อตละบรรทัด ส่งพร้อมข้อ 1 ในข้อความเดียว
+3. **user เลือก** คัดคำพูดจริงลง `designs` ถ้า user บอกให้เลือกแทน ให้คัดประโยคนั้น
+4. **หลายซีน** ใส่ `scene`, `design` และ `shots` (`size`, `seconds`, `reveals`, `cut`) ของทุกซีนก่อน แล้วรัน `production_gate.py project.json --board` ให้ user เห็นทั้งเรื่องหน้าเดียว แก้ซีนที่ซ้ำกันตรงนี้
+
+โปรเจกต์ที่มีเรื่องอยู่แล้ว ออกแบบวิธีเล่าได้ แต่ห้ามเปลี่ยนเหตุการณ์ ถ้าแบบที่เสนอต้องเปลี่ยน ให้บอกตรงๆ
+
+```json
+"designs": {"D1": {"pattern": "heard_first", "ok": "คำพูดจริงของ user"}}
+```
+
 ## Workflow: Full direction
 
 ### 1. Read the handoff
@@ -69,7 +89,9 @@ Director **ไม่ทำ**:
 
 ถ้าไม่มี handoff ให้ถามผู้ใช้ หรือสร้าง minimal structure จาก brief
 
-### 2. Add blocking per beat
+### 2. Design the scene, then add blocking per beat
+
+กรอก **ใบสั่งงานผู้กำกับ** ใน [scene design](../../references/directing/scene-design.md) ให้ครบก่อน ถ้าเขียน `turn` ไม่ได้ ให้กลับไปถาม screenwriter หรือ user ห้ามเติมท่าลอยๆ แทน
 
 เพิ่ม `blocking` field ในแต่ละ beat:
 
@@ -176,6 +198,8 @@ Sources: [MasterClass — How to Block a Scene](https://www.masterclass.com/arti
 
 ## Quality gate
 
+- [ ] เสนอแบบซีน 3 แบบที่จุดหักต่างกัน และ user เลือกแล้วก่อนเขียน prompt
+- [ ] ทุก beat ที่มีคนมี `turn`, ความต้องการ และงานในมือ
 - [ ] ทุก beat ที่มีตัวละคร 2+ คนมี `spatial_relationship`
 - [ ] ทุกตัวละครที่เคลื่อนที่มี start + end position
 - [ ] `facing` ไม่ขัดกับ `spatial_relationship`

@@ -53,9 +53,9 @@
 
 ## 5. การแปลงเป็น prompt
 
-เลือก sensor format เพื่อกำหนด FOV ร่วมกับเลนส์และระยะกล้อง ไม่เลือกจากจำนวน K หรือยี่ห้อเพียงอย่างเดียว ระบุคุณสมบัติที่มองเห็น 2–3 อย่างตามซีนก่อนเพิ่มชื่ออุปกรณ์ ถ้าเครื่องมือไม่มีการตั้งค่ากล้องจริง ให้ชื่อรุ่นเป็น optional stylistic cue
+เลือก sensor format เพื่อกำหนด FOV ร่วมกับเลนส์และระยะกล้อง ไม่เลือกจากจำนวน K หรือยี่ห้อเพียงอย่างเดียว ระบุคุณสมบัติที่มองเห็น 2–3 อย่างตามซีน ชื่อรุ่นใช้เลือกและจดในแผน ไม่ใส่ใน prompt
 
-ตัวอย่าง: "Eye-level intimate close-up, soft window highlights rolling into midtones, warm natural skin texture, moderate depth of field and softly separated background." ไม่ต้องใส่ ALEXA 35 ถ้าคุณสมบัติภาพข้างต้นอธิบายได้เพียงพอ
+ตัวอย่าง: "Eye-level intimate close-up, soft window highlights rolling into midtones, warm natural skin texture, moderate depth of field and softly separated background." งาน 2 คลิปขึ้นไปให้เลือกชุดกล้อง-เลนส์เดียวจาก [เมนู](../catalog.json) และใส่ประโยค `Look:` ที่ด่านกำหนดทุกคลิป เหตุผล: คู่มือภาพของ Meta แนะนำให้เลี่ยงรายการสเปกกล้อง แล้วบอกมุม ระยะ เฟรม แสง และผลที่เห็น ([Meta image guide](https://dev.meta.ai/docs/skills/image-generation), ตรวจ 2026-12-24)
 
 ## Quality gate
 

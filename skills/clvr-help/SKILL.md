@@ -41,7 +41,7 @@ clvr-screenwriter → clvr-director → clvr-cinematography
 | ขั้น | Skill | ทำอะไร |
 |---|---|---|
 | 1 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat sheet ส่ง YAML handoff |
-| 2 | **clvr-director** | วาง blocking, staging, performance direction, จังหวะ, เสียง |
+| 2 | **clvr-director** | เสนอแบบซีน 3 แบบกับใบช็อตให้เลือก แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
 | 3 | **clvr-cinematography** | วางมุมกล้อง แสง สี เขียน shot prompt เช็ก continuity |
 
 ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้:
@@ -56,6 +56,8 @@ clvr-screenwriter → clvr-director → clvr-cinematography
 /clvr-screenwriter    ← เขียนบท
 /clvr-director        ← กำกับ
 /clvr-cinematography  ← ถ่ายทำ
+/prompt-slop-check    ← ตรวจ prompt ก่อน gen (บังคับ)
+/video-slop-check     ← ตรวจคลิปก่อนตัดต่อ (บังคับ)
 /clvr-help            ← ถามวิธีใช้ (ตัวนี้)
 ```
 

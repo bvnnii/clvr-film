@@ -34,7 +34,7 @@ Prompt length: up to 25,000 characters in the Model Studio API; excess is trunca
 Use the general template for simple scenes; for longer sequences organize a plan by consecutive shot times. Give each asset a single role (or compatible explicit roles) where possible. Avoid describing unverified areas as established facts.
 
 ```text
-[One-line video goal and emotional register.]
+[One-line video goal: what changes by the end.]
 References: [actual asset labels → character / wardrobe / layout / motion / composition / color / voice; exclusions if necessary.]
 Scene lock: [fixed landmarks, character positions, wardrobe, props, time/weather, motivated lighting, palette, spatial relationship.]
 0–[end of first shot]s: [camera placement, framing, movement, focus, subjects' initial state → action → visible endpoint, sound.]
@@ -70,7 +70,7 @@ A quiet Bangkok romance scene in a rainy book café.
 Use @Image1 for Mali's identity and @Image2 for Fah's identity, not their reference backgrounds. Use @Image3 for the café's actual layout and furniture. Preserve their approved wardrobe.
 Mali sits north and Fah south, facing each other across a wooden table. Their hands rest separately. An open book sits beside Mali's left hand. Soft west-window daylight, muted cyan-green surroundings, warm-neutral skin, gentle shadow detail. The camera stays east of their conversation axis.
 
-0–5s: Locked eye-level medium close-up of Mali from the southeast aisle as she looks toward Fah and quietly says in Thai: "อยู่ต่ออีกหน่อยได้ไหม". Hold her gaze. Both hands still separate. Fah remains silent.
+0–5s: Locked eye-level medium close-up of Mali from the southeast aisle as she looks toward Fah and quietly says in Thai: "อยู่ต่ออีกหน่อยได้ไหม". She waits, blinks once and draws a small breath. Both hands still separate. Fah remains silent.
 5–10s: Cut to an angled tabletop insert from the east. Fah's right hand reaches from the south side and gently settles over Mali's left. Keep the book and table fixed. Natural finger contact. Hold the contact by 10s.
 10–15s: Cut to Fah's medium reaction shot from the northeast aisle. She looks toward Mali on the opposite side and smiles faintly. Fah's right hand stays on Mali's left below frame. Neither changes seat. Preserve the west window's spatial position and let screen light direction follow the new viewpoint.
 Throughout: realistic skin and fabric, restrained highlight roll-off, no extra dialogue, no subtitles or music; steady soft rain and room ambience.

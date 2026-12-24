@@ -32,7 +32,7 @@ There is no separate negative-prompt field. The duration setting overrides any l
 ```text
 Single continuous shot, no scene cuts. Eye-level medium shot from the east aisle of a small rainy book café. A woman in an ivory linen blouse sits at the north side of a wooden table with an open book. Overcast daylight from the west window, muted cyan-green room, natural warm-neutral skin.
 [0-4s] The camera holds while she reads and turns one page.
-[4-8s] She stops, lifts her gaze toward the empty chair opposite and holds it.
+[4-8s] She stops, lifts her gaze toward the empty chair opposite; her shoulders sink with a slow breath.
 Rain on glass, soft room tone, one page turn. No dialogue. No music.
 ```
 

@@ -62,7 +62,7 @@ No temporal sequencing (“then walks…”) in a single still. A moment of ongo
 
 ### B — Text-to-video, one continuous shot
 ```text
-[One continuous shot, duration if relevant]. Begin with [camera framing/viewpoint and subject's entry state at named landmark]. [Visible environment, light, look and focus]. [Primary camera path or locked-off decision, pace and framing endpoint]. [Subject action in chronological order, visible contact and reaction]. As it finishes, [exact exit state and hold/cut cue]. [Spoken line or sound only if specified and supported].
+[One continuous shot, duration if relevant]. Begin with [camera framing/viewpoint and subject's entry state at named landmark]. [Visible environment, light, look and focus]. [Primary camera path or locked-off decision, pace and framing endpoint]. [Subject action in chronological order, visible contact and reaction]. As it finishes, [exact exit state, and what is still moving at the cut]. [Spoken line or sound only if specified and supported].
 ```
 Order can change to suit target model. Choose actions readable in duration; don't force full movement and complicated spoken paragraph inside a few seconds. Repeat subject/scene/look anchors when generated independently.
 
@@ -161,7 +161,7 @@ Goal: 3 x 5 s independent clips, quiet rainy book café conversation; no new dia
 
 **A — Establish relationship (5s)**
 ```text
-5-second locked-off eye-level medium-wide two-shot from the east aisle. Mali sits at the north end of the wooden table facing Fah on the south end; an open book lies in front of Mali, her left hand resting beside it, Fah's right hand resting on her own side of the table. Mali lifts her gaze from the book toward Fah and holds it. Steady overcast daylight from the fixed west window, restrained room-side fill, muted cyan-green surroundings, natural warm-neutral individual skin tones, readable shadows, soft highlight transition. Both remain seated, the book and hands stay in their original positions.
+5-second locked-off eye-level medium-wide two-shot from the east aisle. Mali sits at the north end of the wooden table facing Fah on the south end; an open book lies in front of Mali, her left hand resting beside it, Fah's right hand resting on her own side of the table. Mali lifts her gaze from the book toward Fah; her fingertips slide off the page edge as she breathes in. Steady overcast daylight from the fixed west window, restrained room-side fill, muted cyan-green surroundings, natural warm-neutral individual skin tones, readable shadows, soft highlight transition. Both remain seated, the book and hands stay in their original positions.
 ```
 Exit: Mali looking at Fah; hands/book unchanged.
 

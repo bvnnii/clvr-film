@@ -70,7 +70,7 @@ Assume Veo 3.1 text-to-video or compatible first-frame mode (for first-frame, ad
 **A — dialogue, medium close-up**
 ```text
 Eye-level medium close-up from the southeast aisle of a quiet Bangkok book café. Mali in an ivory linen blouse sits on the north side of a wooden table facing Fah on the south side. An open book lies beside Mali's left hand; their hands are separate. Diffuse rainy daylight from the west window, muted blue-green surroundings, natural warm-neutral skin. Locked camera. Mali looks at Fah, hesitates, then says softly in Thai: อยู่ต่ออีกหน่อยได้ไหม
-She holds her gaze. Fah stays silent, hands separate. Rain on glass and faint room ambience.
+She waits for the answer, blinks once and swallows. Fah stays silent, hands separate. Rain on glass and faint room ambience.
 ```
 **B — tabletop insert, contact**
 ```text

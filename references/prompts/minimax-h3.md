@@ -33,7 +33,7 @@ Sound: [speaker and exact line, ambience, SFX, music or no music.]
 
 Example, first-frame mode:
 ```text
-The camera stays locked. The seated woman slowly closes the open book with her right hand, rests her palm on the cover, then looks toward the window. Rain moves down the glass and her sleeve settles after the movement. She holds the gaze to the end.
+The camera stays locked. The seated woman slowly closes the open book with her right hand, rests her palm on the cover, then looks toward the window. Rain moves down the glass and her sleeve settles after the movement. She blinks and her fingers shift on the cover as the shot ends.
 Sound: soft rain on glass, the book closing on wood, quiet room tone. No music, no speech.
 ```
 
