@@ -82,7 +82,7 @@ After routing, load only the references the workflow needs. The table below maps
 | Prompt templates, preflight | [core prompt templates](../../references/prompts/core.md) |
 | Slow motion, time-lapse, ramps, music-beat timing | [speed and time](../../references/camera/speed-and-time.md) |
 | Native audio vs post, sound wording, Thai dialogue | [sound design](../../references/sound/sound-design.md) |
-| Character, location or prop reference images | [reference sheets](../../references/prompts/reference-sheets.md) |
+| Character, location, prop or color-look reference images | [reference sheets](../../references/prompts/reference-sheets.md) |
 | Recurring place or hero prop facts | [location and prop bible](../../references/screenwriting/location-prop-bible.md) |
 | Generated clip to score or repair | [output review](../../references/continuity/output-review.md) |
 | Shot plan JSON validation | [shot plan validation](../../references/continuity/shot-plan-validation.md) |

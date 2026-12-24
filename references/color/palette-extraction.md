@@ -21,6 +21,7 @@
 - ใช้ rendered SDR frame ที่รู้ color space เพื่อวัด swatch. หากมี embedded ICC profile ให้แปลงเป็น sRGB สำหรับแสดงรหัส hex; ถ้าไม่มีให้ระบุสมมติฐาน sRGB พร้อมข้อจำกัด. อย่าป้อน log, raw, EXR scene-linear หรือ PQ/HLG HDR ตรง ๆ ให้ตัวอ่านสี SDR; ต้อง render ด้วย transform ที่ถูกต้องและรู้ input/output ก่อน. Rec.709 และ sRGB มี primaries/white point ที่สัมพันธ์กัน แต่ transfer/display pipeline ไม่เหมือนกัน; ไม่สลับฉลากโดยไม่ได้แปลง. เก็บ reference ต้นฉบับไม่เปลี่ยน.
 - RGB/hex เป็นค่าของสีใน encoding ที่ระบุ; #3C605C ไม่ได้เป็นค่าความยาวคลื่น/อุณหภูมิไฟ/reflectance. HSL/HSV เป็นการจัดพิกัด RGB ที่สะดวกสื่อสาร ไม่ perceptually uniform; CIELAB/OKLab/OKLCH ช่วยประเมิน lightness/chroma/hue และความต่างเชิงรับรู้ได้เมื่อ white point และ conversion ถูกต้อง. หากใช้ Delta E ให้ระบุวิธี (เช่น CIEDE2000 ใน CIELAB), color space/white point, ROI และเงื่อนไข; ไม่ใช้เกณฑ์เดียวตัดสินทุกภาพ.
 - Palette ไม่ใช่ 3D LUT, exposure mapping, IDT/ODT หรือ calibrated grade. ACES เป็นตัวอย่างกระบวนการแยก input/scene-referred และการ render ไป display target; ไม่สร้าง LUT จริงจาก swatch เพียง 5 สี. ต้องการ grading จริงให้ทราบ source encoding, transform, output, grade tools และดูภาพ/scopes.
+- สร้างหรือส่งภาพโทนสีเข้าโมเดลวิดีโอ ดู [reference sheets](../prompts/reference-sheets.md).
 
 ## 2. Extraction workflow
 

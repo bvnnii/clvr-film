@@ -1,4 +1,4 @@
-# Reference Sheets — ภาพอ้างอิงตัวละคร สถานที่ และพร็อพ
+# Reference Sheets — ภาพอ้างอิงตัวละคร สถานที่ พร็อพ และโทนสี
 
 ใช้สร้างภาพนิ่งชุดอ้างอิงก่อน gen วิดีโอ เพื่อให้หน้า ชุด ฉาก และของสำคัญตรงกันทุกช็อต ข้อมูลต้นทางมาจาก [character bible](../screenwriting/character-bible.md) และ [location & prop bible](../screenwriting/location-prop-bible.md)
 
@@ -11,7 +11,7 @@ Template ในไฟล์นี้เป็นรูปแบบที่เ�
 | ตัวละคร | หน้าตรง + turnaround 4 มุม | มีหลายชุด หรือมีช็อต close-up สำคัญ |
 | สถานที่ | ภาพกว้าง 1 + มุมกลับ 1 | ใช้หลายมุมหรือหลายซีน |
 | พร็อพ | 3–4 มุม พื้นหลังเรียบ | พร็อพเปลี่ยนสภาพ เช่น แก้วแตก |
-| Look | ภาพนิ่ง 1 ภาพจากฉากจริง | กลางวันกับกลางคืนใช้ look ต่างกัน |
+| Look (โทนสี) | ภาพนิ่ง 1 ภาพจากฉากจริง ดู [Look](#look-ภาพโทนสี) | กลางวันกับกลางคืนใช้ look ต่างกัน |
 
 ใช้ภาพน้อยแต่ตรงกัน ดีกว่าเยอะแล้วขัดกัน หนึ่งภาพมีหนึ่งหน้าที่
 
@@ -57,10 +57,42 @@ The same empty location as the supplied image, photographed from beside [opposit
 Reference photographs of one [prop]: front, three-quarter, side, and [detail or underside]. [Dimensions relative to a hand], [material], [color], [distinctive mark and its exact position]. Same object and scale in every view. Plain background, soft even light, no hands, no added text.
 ```
 
+### Look: ภาพโทนสี
+
+ใช้คุมสี contrast และความนุ่มของไฮไลต์ให้ตรงกันทุกช็อต **ไม่ใช้คุมหน้า ชุด หรือผังฉาก**
+
+เลือกที่มาอย่างใดอย่างหนึ่ง:
+
+1. **ช็อตของเราที่อนุมัติแล้ว** ดีที่สุด เพราะสีผิว ชุด และฉากเป็นของเรื่องจริง
+2. **สร้างใหม่** จากภาพสถานที่ ด้วย template ด้านล่าง
+3. **ภาพจากงานอื่น** ใช้วิเคราะห์สีตาม [palette extraction](../color/palette-extraction.md) แล้วสร้างภาพของเราเอง ไม่ส่งเข้าโมเดลตรงๆ เพราะหน้า ฉาก และองค์ประกอบอาจติดมา
+
+```text
+The same location as the supplied image, empty of people, same camera position. Light from [world-space source], [time and weather]. Shadows: [hue and depth, still readable]. Midtones: [environment color and saturation]. Highlights: [tint and softness]. Contrast: [low / moderate / high]. Preserve the original color of [locked props and materials]. No text, no color chart.
+```
+
+- เก็บค่าสีจากภาพที่อนุมัติไว้ใน color bible ด้วย `scripts/extract_palette.py` เพื่อใช้**ตรวจ**ช็อตถัดไป
+- **แถบสีหรือ swatch ไว้ให้คนดู ไม่ใช่ให้โมเดล** เพราะอาจถูกวาดลงในวิดีโอ
+- ฉากหรือเวลาเปลี่ยน ให้ทำ look ใหม่จากภาพเดิม ไม่เริ่มจากศูนย์
+
 ## 4. ส่งต่อให้โมเดลวิดีโอ
 
 - ใช้ label ตาม adapter ของโมเดล เช่น Kling `@Image1`, FLUX 3.1 `image 1`, Grok `<IMAGE_0>`
 - บอกสิ่งที่ห้ามติดมา เช่น พื้นหลังสีเทาและท่ายืนตรง
+- **แยกหน้าที่เป็น 4 ภาพ** เมื่อโมเดลรับได้:
+
+  | ภาพ | คุม | ห้ามคุม |
+  |---|---|---|
+  | หน้า (close-up) | ใบหน้า ผม จุดสังเกต | ชุด พื้นหลัง สีของช็อต |
+  | เต็มตัว | ชุด รูปร่าง สัดส่วน | ท่า พื้นหลัง |
+  | สถานที่ | ผัง landmark วัสดุ | ตัวละคร |
+  | Look | สี contrast ไฮไลต์ | คน ชุด ผังฉาก องค์ประกอบภาพ |
+
+  ```text
+  [Image 1] is her face and hair only. [Image 2] is her wardrobe and body proportions only. [Image 3] is the room layout and materials. [Image 4] is a color reference only: take its shadow tint, contrast and highlight softness, not its objects, layout or framing. Keep her natural skin tone and the original wardrobe colors.
+  ```
+- **ช่องไม่พอ (เสนอ):** ตัดภาพ look ก่อน แล้วเขียนสีเป็นข้อความแทน เก็บหน้าไว้หลังสุด
+- **ภาพขัดกัน:** ถ้าภาพสถานที่กับ look มีทิศแสงหรือเวลาต่างกัน ให้แก้ภาพก่อน ไม่ให้โมเดลเลือกเอง
 - **แผ่น storyboard:** อย่าใส่ timecode บนภาพ เพราะอาจติดมาในวิดีโอ ให้บอกเวลาใน prompt และบอกว่าแผ่นไหนคุมหน้า แผ่นไหนคุมลำดับกับท่า ([awesome-seedance](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/storyboard-grid-to-video.md), CC BY 4.0)
 - แผ่น turnaround คือตัวตนหลายมุม **ไม่ใช่ลำดับช็อต** ต้องบอกถ้าโมเดลอาจอ่านเป็น storyboard
 - โมเดลที่ไม่รับ reference เช่น LTX ให้สร้าง start frame ต่อช็อตจากชุดนี้แทน
@@ -74,9 +106,12 @@ Reference photographs of one [prop]: front, three-quarter, side, and [detail or 
 - [ ] มุมกลับของสถานที่รักษา landmark และทิศแสง
 - [ ] รายละเอียดที่แต่งเพิ่มติดป้าย `proposed`
 - [ ] หนึ่งภาพมีหนึ่งหน้าที่ และมีเวอร์ชัน
+- [ ] ภาพ look ไม่มีคน ข้อความ หรือแถบสี เว้นแต่ใช้ช็อตที่อนุมัติแล้ว และ prompt บอกว่าใช้เฉพาะสี
+- [ ] ผิวและสีชุดของตัวละครไม่ถูกย้อมตาม look
 
 ## Sources
 
 - [BFL — omni reference prompting](https://docs.bfl.ml/guides/prompting_video_omni_reference.md) — 4-panel turnaround, 3–4 มุมสำหรับสินค้า, หนึ่งคนต่อหนึ่งภาพ
 - [Kling 4.0 User Guide](https://kling.ai/quickstart/kling-4-model-user-guide) — กำหนดหน้าที่ให้ทุก asset
 - [Gemini API — Omni Flash](https://aistudio.google.com/docs/omni) — จำนวนภาพต่อหนึ่งตัวละคร
+- การแยกภาพหน้า เต็มตัว ฉาก และสี: แนวคิดจากโพสต์ภาษาเกาหลีที่ผู้ใช้ส่งมาเป็นข้อความ (ไม่มี URL); template และตารางเขียนใหม่ เป็นข้อเสนอที่ยังไม่ได้ทดสอบ
