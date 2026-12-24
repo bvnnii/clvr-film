@@ -48,7 +48,7 @@ Idea ★ → Brief → Screenwriter → scene design ★ → shot design ★ →
 บอกสิ่งที่ต้องการ แล้วระบบจะ route ไปยัง skill ที่ถูกต้อง:
 
 - brief ภาษาคนไม่ระบุขั้น / ต้องการครบ pipeline → [clvr-mode](skills/clvr-mode/SKILL.md) **(default)**
-- คิดไอเดียไม่ออก / หาคอนเซปต์ / มีแต่ lore → [clvr-idea](skills/clvr-idea/SKILL.md)
+- คิดไอเดียไม่ออก / หาคอนเซปต์ / มีแต่ lore / มี story แล้วแต่ซีนธรรมดา → [clvr-idea](skills/clvr-idea/SKILL.md)
 - เขียนบท / สร้างตัวละคร / แตก beat → [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md)
 - วาง blocking / กำกับฉาก / จัดจังหวะ → [clvr-director](skills/clvr-director/SKILL.md)
 - แตกช็อต / เขียน prompt / เช็กความต่อเนื่อง / look bible → [clvr-cinematography](skills/clvr-cinematography/SKILL.md)

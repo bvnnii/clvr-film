@@ -40,7 +40,7 @@ scripts/                            ← Shared tools (read-only)
   production_gate.py                ← Mandatory stage gate for 2+ clips (Pillow + numpy; ffmpeg for clips)
   idea_draw.py                      ← Random draw from idea-library.json or idea-deck.json; `index` rebuilds idea-index.md (stdlib only)
   slop_check.py                     ← Slop check for one prompt; frame sheet and motion hints for clips
-tests/                              ← test_production_gate.py
+tests/                              ← test_production_gate.py, test_idea_draw.py
 assets/                             ← SVG assets
 agents/openai.yaml                  ← OpenAI agent config
 .claude/skills/                     ← Symlinks to skills/ for Claude Code auto-discovery
@@ -66,6 +66,9 @@ python3 scripts/production_gate.py project.json --board    # whole film as scene
 python3 scripts/production_gate.py project.json --post     # exit 0 only when every clip may go to editing
 python3 scripts/slop_check.py prompt shot.txt --seconds 8 --proof proof.json   # exit 0=CLEAR 1=FAIL 3=HOLD
 python3 tests/test_production_gate.py                      # run after any change to the gate
+python3 scripts/idea_draw.py real --n 5 --mix --for mv      # candidate pairs; add --story "<scene>" --kind scene|shot when the story exists
+python3 scripts/idea_draw.py index                         # rebuild idea-index.md after editing the library
+python3 tests/test_idea_draw.py                            # run after any change to the library or the draw
 python3 scripts/extract_palette.py image.png --colors 6 --region "skin:100,200,300,400"  # JSON to stdout
 ```
 
