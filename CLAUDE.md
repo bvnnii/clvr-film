@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 SKILL.md                            ← Pack entry point (routes to skills below)
 skills/
   clvr-mode/SKILL.md                ← Orchestrator: รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default)
+  clvr-idea/SKILL.md                ← Idea: random card draw → three main ideas, before any script
   clvr-cinematography/SKILL.md      ← Main DP skill: routing, shot prompts, look bibles, continuity
   clvr-help/SKILL.md                ← Navigator: help, examples, troubleshooting
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff
@@ -30,13 +31,14 @@ references/                         ← Shared knowledge base (all skills read f
   color/                            ← palette-extraction.md, color-lock.md
   composition/                      ← coverage.md
   continuity/                       ← shot-plan-validation.md, output-review.md
-  screenwriting/                    ← story-structure.md, character-bible.md, location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
+  screenwriting/                    ← story-structure.md, character-bible.md, idea-deck.json (cards for idea_draw.py), location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
   directing/                        ← scene-patterns.md, shot-patterns.md, scene-design.md, blocking-staging.md, performance-direction.md, pacing-transitions.md
   sound/                            ← sound-design.md
 scripts/                            ← Shared tools (read-only)
   extract_palette.py                ← Palette extraction (requires Pillow + numpy)
   validate_shot_plan.py             ← Shot plan consistency checker (stdlib only)
   production_gate.py                ← Mandatory stage gate for 2+ clips (Pillow + numpy; ffmpeg for clips)
+  idea_draw.py                      ← Random idea cards from idea-deck.json (stdlib only)
   slop_check.py                     ← Slop check for one prompt; frame sheet and motion hints for clips
 tests/                              ← test_production_gate.py
 assets/                             ← SVG assets

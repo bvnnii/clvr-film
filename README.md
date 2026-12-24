@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-7-2DD4A8?style=flat-square" alt="Skills">
+  <img src="https://img.shields.io/badge/skills-8-2DD4A8?style=flat-square" alt="Skills">
   <img src="https://img.shields.io/badge/references-51-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2DD4A8?style=flat-square" alt="License: MIT"></a>
@@ -136,6 +136,7 @@ clvr-film/
 │   ├── clvr-mode/                    ← Orchestrator: วิ่ง pipeline อัตโนมัติ
 │   ├── clvr-cinematography/          ← DP: มุมกล้อง แสง สี shot prompts
 │   ├── clvr-director/                ← กำกับ: blocking performance pacing
+│   ├── clvr-idea/                    ← จั่วไพ่หาไอเดียหลักก่อนเขียนบท
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   ├── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
 │   ├── prompt-slop-check/            ← ด่านก่อน gen: ตรวจ prompt ทุกครั้ง
@@ -156,6 +157,7 @@ Skill ถูก discover อัตโนมัติผ่าน `.claude/skills
 
 ```
 /clvr-mode                ← orchestrator (default — รับ brief แล้วจัดการให้จบ)
+/clvr-idea                ← คิดไอเดียไม่ออก เริ่มที่นี่
 /clvr-screenwriter
 /clvr-director
 /clvr-cinematography
@@ -170,6 +172,9 @@ Skill ถูก discover อัตโนมัติผ่าน `.claude/skills
 ## Scripts
 
 ```bash
+# จั่วไพ่ไอเดีย
+python3 scripts/idea_draw.py --n 6
+
 # ตรวจ slop ใน prompt เดียว / เรียงภาพคลิปไว้ตรวจ
 python3 scripts/slop_check.py prompt shot.txt --seconds 8 --proof proof.json
 python3 scripts/slop_check.py video S01.mp4 S02.mp4 --sheet sheet.png
