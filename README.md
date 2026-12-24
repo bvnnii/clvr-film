@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-8-2DD4A8?style=flat-square" alt="Skills">
-  <img src="https://img.shields.io/badge/references-51-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/references-52-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2DD4A8?style=flat-square" alt="License: MIT"></a>
 </p>
@@ -83,7 +83,7 @@ Mali นั่งฝั่งหน้าต่าง Fah นั่งตรง�
 
 ## Knowledge Base
 
-Skill pack มี reference files 51 ไฟล์ ครอบคลุม:
+Skill pack มี reference files 52 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
@@ -142,7 +142,7 @@ clvr-film/
 │   ├── prompt-slop-check/            ← ด่านก่อน gen: ตรวจ prompt ทุกครั้ง
 │   └── video-slop-check/             ← ด่านก่อนตัดต่อ: ตรวจคลิปทุกคลิป
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
-├── references/                       ← ฐานความรู้ 51 ไฟล์
+├── references/                       ← ฐานความรู้ 52 ไฟล์
 ├── scripts/                          ← เครื่องมือ (palette extraction, plan validation, production gate, slop check)
 ├── assets/                           ← SVG assets
 ├── agents/openai.yaml                ← OpenAI agent config
