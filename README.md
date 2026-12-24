@@ -136,7 +136,7 @@ clvr-film/
 │   ├── clvr-mode/                    ← Orchestrator: วิ่ง pipeline อัตโนมัติ
 │   ├── clvr-cinematography/          ← DP: มุมกล้อง แสง สี shot prompts
 │   ├── clvr-director/                ← กำกับ: blocking performance pacing
-│   ├── clvr-idea/                    ← จั่วไพ่หาไอเดียหลักก่อนเขียนบท
+│   ├── clvr-idea/                    ← ไอเดียเรื่อง ซีน ช็อต สุ่มจากคลังก่อนเขียนบท
 │   ├── clvr-help/                    ← ถามวิธีใช้ ขอตัวอย่าง
 │   ├── clvr-screenwriter/            ← เขียนบท: beats characters dialogue
 │   ├── prompt-slop-check/            ← ด่านก่อน gen: ตรวจ prompt ทุกครั้ง
@@ -173,7 +173,8 @@ Skill ถูก discover อัตโนมัติผ่าน `.claude/skills
 
 ```bash
 # จั่วไพ่ไอเดีย
-python3 scripts/idea_draw.py --n 6
+python3 scripts/idea_draw.py real --n 3 --mix --for mv
+python3 scripts/idea_draw.py real --tags          # แนว ประเทศ ยุค ที่กรองได้
 
 # ตรวจ slop ใน prompt เดียว / เรียงภาพคลิปไว้ตรวจ
 python3 scripts/slop_check.py prompt shot.txt --seconds 8 --proof proof.json
