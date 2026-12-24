@@ -5,7 +5,8 @@
   python3 scripts/idea_draw.py real --region jp,kr --genre gho,det       # กรองประเทศและแนว
   python3 scripts/idea_draw.py real --for ser --like gho,imp --less war   # รสนิยม: ออกบ่อยขึ้นหรือน้อยลง
   python3 scripts/idea_draw.py real --tags                               # ดูป้ายทั้งหมด
-  python3 scripts/idea_draw.py real --mix                                # แถมเรื่องที่สองจากคนละแนว คนละประเทศ
+  python3 scripts/idea_draw.py real --mix                                # แถมตัวเลือกเรื่องที่สอง 6 เรื่อง วิธีเล่า 3 แบบ ให้เลือกคู่ที่มีเหตุผล
+  python3 scripts/idea_draw.py real --mix --story <id หรือเรื่องของ user>   # ล็อกเรื่องตั้งต้น แล้วหาคู่
   python3 scripts/idea_draw.py index                                     # สร้างสารบัญ idea-index.md ใหม่
   python3 scripts/idea_draw.py cards --n 6                               # ไพ่สี่ช่อง ใคร ที่ไหน ต้องการ ติด
 """
@@ -58,21 +59,31 @@ def can_mix(a, b):
     return not any(LOVE & set(x["g"]) and YOUNG.search(y["t"]) for x, y in ((a, b), (b, a)))
 
 
-def real(lib, n, rng, region, era, genre, fmt, like, less, mix=False):
+def own_story(text):
+    """เรื่องที่ user เล่าเอง ถ้าพูดถึงความรัก ให้ถือเป็นเรื่องรัก กันไปชนกับเรื่องที่มีเด็ก"""
+    return {"id": "user", "t": text, "r": "", "e": "", "s": "", "src": "", "g": ["lov"] if re.search("รัก|จูบ|แฟน|จีบ", text) else []}
+
+
+def real(lib, n, rng, region, era, genre, fmt, like, less, mix=False, kind=None, story=None):
     pool = [s for s in lib["stories"] if (not region or s["r"] in region) and (not era or s["e"] in era)
             and (not genre or set(genre) & set(s["g"]))]
-    devices = [d for d in lib["devices"] if not fmt or fmt in d["f"]]
+    devices = [d for d in lib["devices"] if (not fmt or fmt in d["f"]) and (not kind or d["k"] == kind)]
+    if story:
+        pool, n = [next((s for s in lib["stories"] if s["id"] == story), None) or own_story(story)], 1
     if len(pool) < n:
         raise SystemExit(f"กรองแล้วเหลือ {len(pool)} เรื่อง ไม่พอ {n} ลองเอาตัวกรองออกบ้าง")
+    if not mix and len(devices) < n:
+        raise SystemExit(f"วิธีเล่าที่ตรงเงื่อนไขมี {len(devices)} แบบ ไม่พอ {n}")
     out = []
     for i in range(n):
         wild = i % 4 == 3                       # ทุกใบที่ 4 ไม่สนรสนิยม กันวนอยู่ที่เดิม
         s = rng.choices(pool, [1 if wild else weight(x, like, less) for x in pool])[0]
-        d = rng.choice(devices)
-        pool.remove(s); devices.remove(d)
-        out.append({"story": s, "device": d})
-        if mix:
-            out[-1]["second"] = rng.choice([x for x in lib["stories"] if can_mix(s, x)])
+        pool.remove(s)
+        if mix:                                 # ให้ตัวเลือก ไม่ใช่คำตอบ คนหรือ AI ต้องหาเหตุผลก่อนจับคู่
+            out.append({"story": s, "seconds": rng.sample([x for x in lib["stories"] if can_mix(s, x)], 6), "devices": rng.sample(devices, 3)})
+        else:
+            d = rng.choice(devices); devices.remove(d)
+            out.append({"story": s, "device": d})
     return out
 
 
@@ -84,6 +95,8 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--tags", action="store_true")
     ap.add_argument("--mix", action="store_true")
+    ap.add_argument("--kind", choices=("scene", "shot"))
+    ap.add_argument("--story", default="")
     for p in PARTS + ("region", "era", "genre", "like", "less"):
         ap.add_argument("--" + p, default="")
     ap.add_argument("--for", dest="fmt", choices=("mv", "ser", "cin"))
@@ -114,13 +127,20 @@ def main():
             for x in want[k]:
                 if x not in known:
                     ap.error(f"--{k} ไม่รู้จัก {x} ดูป้ายด้วย --tags")
-        hands = real(lib, n, rng, want["region"], want["era"], want["genre"], a.fmt, want["like"], want["less"], a.mix)
+        hands = real(lib, n, rng, want["region"], want["era"], want["genre"], a.fmt, want["like"], want["less"], a.mix, a.kind, a.story)
         show = []
+        kind = {"scene": "ไอเดียซีน", "shot": "ไอเดียช็อต"}
         for h in hands:
-            s, d = h["story"], h["device"]
-            show.append(f"{s['t']}\n   {lib['status'][s['s']]} / {lib['regions'][s['r']]} / {lib['eras'][s['e']]} / {', '.join(lib['genres'][g] for g in s['g'])} / {lib['sources'][s['src']][1] or lib['sources'][s['src']][0]}"
-                        f"\n   วิธีเล่า ({'ไอเดียซีน' if d['k'] == 'scene' else 'ไอเดียช็อต'}): {d['t']}"
-                        + (f"\n   เรื่องที่สอง: {h['second']['t']} ({lib['regions'][h['second']['r']]})" if "second" in h else ""))
+            s = h["story"]
+            line = f"[{s['id']}] {s['t']}"
+            if s["r"]:
+                line += (f"\n   {lib['status'][s['s']]} / {lib['regions'][s['r']]} / {lib['eras'][s['e']]} / {', '.join(lib['genres'][g] for g in s['g'])}"
+                         f" / {lib['sources'][s['src']][1] or lib['sources'][s['src']][0]}")
+            for d in h.get("devices") or [h["device"]]:
+                line += f"\n   วิธีเล่า ({kind[d['k']]}): {d['t']}"
+            for x in h.get("seconds", []):
+                line += f"\n   ตัวเลือกคู่ [{x['id']}] {x['t']} ({lib['status'][x['s']]}, {lib['regions'][x['r']]})"
+            show.append(line)
     if a.json:
         return print(json.dumps({"seed": seed, "hands": hands}, ensure_ascii=False, indent=1))
     print(f"DRAW seed {seed}")

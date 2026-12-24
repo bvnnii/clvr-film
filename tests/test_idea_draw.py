@@ -43,8 +43,20 @@ class Draw(unittest.TestCase):
 
     def test_mix_is_far_apart(self):
         for h in hands("real", "--n", "10", "--mix"):
-            self.assertNotEqual(h["story"]["r"], h["second"]["r"])
-            self.assertFalse(set(h["story"]["g"]) & set(h["second"]["g"]))
+            self.assertEqual((len({x["id"] for x in h["seconds"]}), len(h["devices"])), (6, 3))
+            for x in h["seconds"]:
+                self.assertNotEqual(h["story"]["r"], x["r"])
+                self.assertFalse(set(h["story"]["g"]) & set(x["g"]))
+
+    def test_fixed_story_and_kind(self):
+        s = LIB["stories"][5]
+        h = hands("real", "--mix", "--story", s["id"], "--kind", "shot")
+        self.assertEqual([x["story"]["t"] for x in h], [s["t"]])
+        self.assertEqual({d["k"] for d in h[0]["devices"]}, {"shot"})
+        import idea_draw as d
+        for seed in range(15):
+            h = hands("real", "--mix", "--story", "แอบรักลูกค้าที่จองคิวแล้วไม่มา", "--seed", str(seed))[0]
+            self.assertFalse([x["t"] for x in h["seconds"] if d.YOUNG.search(x["t"])])
 
     def test_love_never_meets_children(self):
         import idea_draw as d
