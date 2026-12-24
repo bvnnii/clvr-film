@@ -34,17 +34,19 @@ Clover Film เป็น skill pack สำหรับ AI cinematic production �
 ### Pipeline
 
 ```
-clvr-screenwriter → clvr-director → clvr-cinematography
-     [what]            [how]            [shoot]
+clvr-idea → clvr-screenwriter → clvr-director → clvr-cinematography → prompt-slop-check → gen → video-slop-check → ตัดต่อ
 ```
 
 | ขั้น | Skill | ทำอะไร |
 |---|---|---|
+| 0 | **clvr-idea** | หาไอเดียเรื่อง ซีน หรือช็อต ข้ามได้ถ้ามีเรื่องที่พอใจแล้ว |
 | 1 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat sheet ส่ง YAML handoff |
 | 2 | **clvr-director** | เสนอแบบซีน 3 แบบกับใบช็อตให้เลือก แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
 | 3 | **clvr-cinematography** | วางมุมกล้อง แสง สี เขียน shot prompt เช็ก continuity |
 
 ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้:
+- ไม่มี idea → เริ่มขั้น 0
+- มี story แล้วแต่ซีนธรรมดา → ขั้น 0 ทาง "มี story แล้ว" (ไม่แก้ story)
 - มี idea → เริ่มขั้น 1
 - มี script/beat sheet แล้ว → เริ่มขั้น 2
 - มี blocking แล้ว → เริ่มขั้น 3
@@ -53,6 +55,7 @@ clvr-screenwriter → clvr-director → clvr-cinematography
 ### เรียกใช้ skill ตรง
 
 ```
+/clvr-idea            ← หาไอเดียเรื่อง ซีน ช็อต
 /clvr-screenwriter    ← เขียนบท
 /clvr-director        ← กำกับ
 /clvr-cinematography  ← ถ่ายทำ
@@ -77,6 +80,14 @@ clvr-screenwriter → clvr-director → clvr-cinematography
 |---|---|
 | ทำทุกอย่างจาก idea สู่ shot prompt | `อยากได้คลิปโฆษณากาแฟ 30 วิ ผู้หญิงนั่งในร้านตอนฝนตก` |
 | ทำทุกอย่าง + ระบุ model | `อยากได้ MV 60 วิ เรื่องรักในร้านกาแฟ ใช้ Seedance 2.5` |
+
+### Idea (ขั้น 0)
+
+| ต้องการ | Prompt ตัวอย่าง |
+|---|---|
+| คิดเรื่องใหม่ | `คิดไอเดีย MV แนวอวกาศ เพลงเกี่ยวกับคนที่ไม่มีที่ให้กลับ` |
+| มี story แล้ว หาไอเดียซีน | `ใช้ clvr-idea ทาง "มี story แล้ว" เสนอครบทุกซีนในหน้าเดียว ห้ามเปลี่ยน story [วางบท]` |
+| หาภาพจำของซีนสำคัญ | `หาไอเดียช็อตให้ซีน 3 กับ 7 ซีนละ 1 ภาพจำ [วางซีน]` |
 
 ### Screenwriter (ขั้น 1)
 
@@ -158,6 +169,7 @@ beat 3: reaction Mali ยิ้มเบาๆ
 
 | ปัญหา | วิธีแก้ |
 |---|---|
+| คิดไอเดียไม่ออก | ใช้ `/clvr-idea` บอกว่าเพลงหรือเรื่องเกี่ยวกับอะไร |
 | ไม่รู้จะเริ่มยังไง | ใช้ `/clvr-mode` แล้วบอก brief ภาษาคน — ระบบจัดการให้ |
 | อยากข้ามขั้น | บอกตรงๆ: "ไม่ต้องเขียนบท มี script แล้ว" หรือ "แตกช็อตเลย" |
 | Pipeline ยาวเกินไป | brief สั้น ≤ 30 วิ ที่ไม่ต้องตัวละครซับซ้อน → clvr-mode จะส่งตรง cinematography |
