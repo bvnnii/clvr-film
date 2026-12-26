@@ -365,7 +365,7 @@ class Gate:
             self.fail(where, 4, "ไม่มี look_approved: user ต้องเป็นคนเลือกโทนหลัก")
 
     def kit_line(self, kit):
-        """The one look sentence every prompt must contain: what the kit does, never its model names."""
+        """The one look sentence every prompt must contain: the kit by name, then what it does."""
         kit = kit if isinstance(kit, dict) else {}
         picked = {}
         for part in ("camera", "lens", "filter"):
@@ -378,15 +378,16 @@ class Gate:
         if glass == "S35" and body in ("LF", "FF", "65"):
             self.fail("project", 13, f"{kit['lens']} เป็นเลนส์ S35 ไม่ครอบเซนเซอร์ของ {kit['camera']}")
         cues = [picked[part]["cue"] for part in ("camera", "lens", "filter") if picked[part]["cue"]]
-        return f"Look: {'; '.join(cues)}."
+        gear = f"shot on {kit['camera']}, {kit['lens']} lens" + (f", {kit['filter']} filter" if kit["filter"] != "none" else "")
+        return f"Look: {'; '.join([gear, *cues])}."
 
     def shots(self, i, clip, cid):
         """Every planned shot picks from the menu, and its wording is really in the prompt."""
         shots, prompt = clip.get("shots"), text(clip.get("prompt"))
         for part in ("camera", "lens", "filter"):
             for name in MENU[part]["items"]:
-                if name != "none" and name.lower() in prompt.lower():
-                    self.fail(cid, 13, f"เอาชื่ออุปกรณ์ออกจาก prompt: {name} ใช้ประโยค Look แทน")
+                if name not in ("none", (self.data.get("kit") or {}).get(part)) and name.lower() in prompt.lower():
+                    self.fail(cid, 13, f"prompt มีอุปกรณ์คนละชุดกับ kit: {name}")
         if self.kit and self.kit not in prompt:
             self.fail(cid, 13, f"ไม่มีประโยคกล้อง-เลนส์ใน prompt: \"{self.kit}\"")
         key = text((self.data.get("lighting") or {}).get(clip.get("scene")))

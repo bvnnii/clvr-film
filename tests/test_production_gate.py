@@ -16,7 +16,7 @@ from PIL import Image
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "production_gate.py"
 LOCK = ("Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. "
         "Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure. Skin stays natural.")
-KIT = ("Look: gentle highlight roll-off with readable tonal detail in the shadows; "
+KIT = ("Look: shot on ARRI ALEXA 35, Cooke S4/i S35 lens; gentle highlight roll-off with readable tonal detail in the shadows; "
        "natural facial detail and gentle tonal transitions.")
 MALI = "Mali wears an ivory silk dress and a small jade hairpin."
 SKIN, DRESS, WALL = (150, 110, 85), (170, 155, 125), (70, 52, 38)
@@ -655,7 +655,11 @@ class GateTest(unittest.TestCase):
             with self.subTest(f.name):
                 self.assertIsNone(re.search(production_gate.FROZEN, f.read_text(encoding="utf-8"), re.I))
 
-    def test_gear_names_stay_out_of_the_prompt(self): self.blocked(lambda: self.add(0, "Shot on ARRI ALEXA 35."))
+    def test_other_gear_stays_out_of_the_prompt(self): self.blocked(lambda: self.add(0, "Shot on Sony VENICE 2."))
+
+    def test_gear_must_be_named(self):
+        c = self.p["clips"][0]
+        self.blocked(lambda: c.update(prompt=c["prompt"].replace("shot on ARRI ALEXA 35, Cooke S4/i S35 lens; ", "")))
     def test_words_that_make_mannequins(self): self.blocked(lambda: self.add(0, "Not like a mannequin."))
     def test_viewpoint_missing(self): self.blocked(lambda: self.p["clips"][0]["shots"][0].pop("viewpoint"))
 

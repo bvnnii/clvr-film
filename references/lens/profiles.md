@@ -83,6 +83,6 @@
 
 - แยก manufacturer claim, independent test, และ proposed cue ชัดเจน
 - เลนส์วินเทจ: swirl อยู่เฉพาะฉากหลังนอกโฟกัส ไม่บิดหน้าและ geometry
-- Prompt cue อธิบาย visible behavior (bokeh shape, flare character, transition quality) ไม่ใช่ชื่อยี่ห้อเพียงอย่างเดียว
+- Prompt ใส่ชื่อเลนส์คู่กับ cue ที่อธิบาย visible behavior (bokeh shape, flare character, transition quality) ไม่ใช่ชื่อยี่ห้อเพียงอย่างเดียว
 - ไม่อ้างว่าเลนส์รุ่นหนึ่งให้ผลเหมือนกันทุก sensor format โดยไม่ระบุ
 - Rights: ไม่ใช้ภาพทดสอบที่ไม่มีสิทธิ์
