@@ -75,7 +75,7 @@ The same place as the supplied image, empty of people, photographed from a diffe
 ```text
 [Photographic genre, e.g. film still of a night scene]. [Viewpoint: where the camera stands and how far], [shot size], [angle].
 [Setting and landmarks]. [Who is where, caught halfway through what, what each hand is touching, where each person looks].
-[Each face: the one thing it fails to hide]. [Each body: which foot, hip or hand carries the weight].
+[Each body first: which foot, hip or hand carries the weight, what it is pulling toward or away from]. [Only then, if needed, what the face does because of it].
 Take only face, hair and clothes from the character sheets, not their upright studio pose or blank expression.
 [One named light source, what it hits, what stays dark, where highlights lose detail].
 [Material and skin texture visible at this distance only].
@@ -86,7 +86,7 @@ Take only face, hair and clothes from the character sheets, not their upright st
 - [ ] **วางทุกภาพของซีนเรียงกันในแผ่นเดียว** ฉากหลังต่างกันตามมุมที่สั่ง ดูพระจันทร์ โคม และเสา ถ้าอยู่จุดเดิมแปลว่ามุมไม่เปลี่ยน
 - [ ] ปิดชื่อซีนแล้วยังบอกได้ว่ากำลังเกิดอะไร
 - [ ] ปิดภาพแล้วยังนึกออกหนึ่งอย่าง
-- [ ] หน้าของแต่ละคนต่างกัน และบอกอะไรที่ท่าทางไม่ได้บอก ไม่ใช่หน้าว่างปากเผยอ
+- [ ] หน้าของแต่ละคนต่างกัน และมาจากสิ่งที่ร่างกายกำลังทำ ไม่ใช่หน้าว่างปากเผยอ
 - [ ] ทุกคนกำลังทำอะไรอยู่ มือแตะของจริง น้ำหนักตัวลงที่เท้าหรือสิ่งที่พิง ไม่ใช่สองเท้าเท่ากันแขนห้อย
 - [ ] ไม่ยืนเรียงแถวหันเข้ากล้อง และไม่มีใครมองเลนส์โดยไม่ตั้งใจ
 - [ ] ชี้ได้ว่าแสงมาจากไหน และมีส่วนที่มืดจริง

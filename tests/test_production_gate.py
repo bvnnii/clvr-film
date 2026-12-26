@@ -236,7 +236,7 @@ class GateTest(unittest.TestCase):
         one = dict(face="her jaw tightens", weight="her weight on the back heel", wants="ก")
         two = dict(face="one eyebrow lifts", weight="her hip against the wall", wants="ข")
         self.p["clips"][0]["staging"] = {"MALI": {**one, **a}, "FAH": {**two, **b}}
-        self.add(0, words + " One eyebrow lifts, her hip against the wall.")
+        self.add(0, words + " Her hip against the wall, one eyebrow lifts.")
 
     def test_two_people_in_depth_pass(self):
         self.pair(dict(depth="foreground", facing="over her shoulder", doing="holds the gate bar"),
@@ -279,10 +279,18 @@ class GateTest(unittest.TestCase):
         self.p["clips"][0]["staging"]["MALI"]["face"] = "lips slightly parted"
         self.blocked(lambda: self.add(0, "Lips slightly parted."))
 
-    def test_face_missing(self): self.blocked(lambda: self.p["clips"][0]["staging"]["MALI"].pop("face"))
+    def test_face_may_be_left_to_the_body(self):
+        self.p["clips"][0]["staging"]["MALI"].pop("face")
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_face_before_body(self):
+        self.p["clips"][0]["prompt"] = self.p["clips"][0]["prompt"].replace("Turned toward the gate", "Her jaw tightens. Turned toward the gate")
+        self.assertEqual(self.gate(), 1, self.out)
+        self.assertIn("สั่งหน้าก่อนร่างกาย", self.out)
+
     def test_weight_missing(self): self.blocked(lambda: self.p["clips"][0]["staging"]["MALI"].pop("weight"))
-    def test_face_not_in_shot(self):
-        self.p["clips"][0]["staging"]["MALI"]["face"] = "unseen"
+    def test_body_not_in_shot(self):
+        self.p["clips"][0]["staging"]["MALI"]["weight"] = "unseen"
         self.assertEqual(self.gate(), 0, self.out)
 
     def test_two_people_one_face(self):

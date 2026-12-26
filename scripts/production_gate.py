@@ -84,8 +84,6 @@ HEDGE = (r"soft(?:ly|ened)?|gent(?:le|ly)|subt(?:le|ly)|delicate(?:ly)?|faint(?:
          r"quiet(?:ly)?|calm(?:ly)?|slow(?:ly)?|restrained|unhurried")
 MAX_HEDGE = 1.0   # softening words per second of clip (proposed)
 EVEN = r"smooth(?:ly)?|clean(?:ly)?|calm(?:ly)?|stead(?:y|ily)|even(?:ly)|graceful(?:ly)?|mechanically"
-FACE = (r"brows?|eyebrows?|eyelids?|eyes?|gaze|glances?|lips?|mouth|jaw|cheeks?|nose|nostrils|teeth|smiles?|grins?|frowns?|winces?|"
-        r"grimaces?|blinks?|squints?|swallows?|throat|breath|laughs?|sobs?")
 BODY = (r"weight|hips?|knees?|heels?|toes|feet|foot|spine|back|shoulders?|torso|ribs|leans?|leaning|slumps?|crouch(?:es|ed)?|kneels?|"
         r"twists?|recoils?|stumbles?|sits?|sitting|mid-?step|elbows?|bends?|bent|braced?|sways?|lunges?")
 BLANK = (r"neutral|blank|expressionless|emotionless|composed|impassive|calm|"
@@ -443,10 +441,9 @@ class Gate:
         for word in [w for _, w in slop_words(still)] + re.findall(rf"\b(?:{PLASTIC}|{EMPTY})\b", still, re.I):
             self.fail(cid, 15, f"ช็อต {n}: slop ใน keyframe_prompt: \"{word}\"")
         seen = [p for p in (clip.get("staging") or {}).values() if isinstance(p, dict)]
-        for key, words, what in (("face", FACE, "หน้ากำลังทำอะไร"), ("weight", BODY, "น้ำหนักตัวอยู่ตรงไหน")):
-            if still and still != "user supplied" and any(text(p.get(key)) not in ("", "unseen") for p in seen) \
-                    and pick(shot, "size") not in ("ECU", "INSERT") and not re.search(rf"\b(?:{words})\b", still, re.I):
-                self.fail(cid, 14, f"ช็อต {n}: keyframe_prompt ไม่ได้บอกว่า{what} จะได้ท่ายืนของภาพอ้างอิงแทน")
+        if still and still != "user supplied" and any(text(p.get("weight")) not in ("", "unseen") for p in seen) \
+                and pick(shot, "size") not in ("ECU", "INSERT") and not re.search(rf"\b(?:{BODY})\b", still, re.I):
+            self.fail(cid, 14, f"ช็อต {n}: keyframe_prompt ไม่ได้บอกว่าน้ำหนักตัวอยู่ตรงไหน จะได้ท่ายืนของภาพอ้างอิงแทน")
         tag = next((t for t, f in (clip.get("labels") or {}).items() if f == name), None)
         if not tag or tag not in prompt:
             self.fail(cid, 14, f"ช็อต {n}: {name} ไม่ได้แนบใน labels หรือไม่ได้อ้างใน prompt")
@@ -631,14 +628,15 @@ class Gate:
             for key in ("facing", "doing"):
                 if not text(p.get(key)) or text(p[key]).lower() not in prompt:
                     self.fail(cid, 12, f"{name}: {key} ว่าง หรือไม่ได้อยู่ใน prompt")
-            for key, words, what in (("face", FACE, "หน้ากำลังทำอะไร"), ("weight", BODY, "น้ำหนักตัวอยู่ตรงไหน")):
-                said = text(p.get(key)).lower()
-                if said == "unseen":
-                    continue
-                if not said or said not in prompt or not re.search(rf"\b(?:{words})\b", said):
-                    self.fail(cid, 12, f"{name}: {key} ต้องบอกว่า{what} และอยู่ใน prompt (ไม่เห็นในช็อตใส่ unseen)")
-                elif key == "face" and re.search(rf"\b(?:{BLANK})\b", said):
-                    self.fail(cid, 12, f"{name}: \"{p[key]}\" คือหน้าว่าง บอกสิ่งที่หน้าเผลอแสดง")
+            weight, face = text(p.get("weight")).lower(), text(p.get("face")).lower()
+            if weight != "unseen" and (not weight or weight not in prompt or not re.search(rf"\b(?:{BODY})\b", weight)):
+                self.fail(cid, 12, f"{name}: weight ต้องบอกว่าน้ำหนักตัวอยู่ตรงไหน และอยู่ใน prompt (ไม่เห็นตัวใส่ unseen)")
+            if face and face not in prompt:
+                self.fail(cid, 12, f"{name}: face ไม่ได้อยู่ใน prompt")
+            elif face and re.search(rf"\b(?:{BLANK})\b", face):
+                self.fail(cid, 12, f"{name}: \"{p['face']}\" คือหน้าว่าง ลบออก แล้วให้ร่างกายพาไป")
+            elif face and weight in prompt and prompt.index(face) < prompt.index(weight):
+                self.fail(cid, 12, f"{name}: สั่งหน้าก่อนร่างกาย ให้ร่างกายขยับก่อน แล้วหน้าตามทีหลัง")
             if not text(p.get("wants")):
                 self.fail(cid, 12, f"{name}: ไม่มี wants ว่าต้องการอะไรในช็อตนี้")
             if re.fullmatch(IDLE, text(p.get("doing")), re.I) and not self.calm(clip):
@@ -665,7 +663,7 @@ class Gate:
         if len(people) > 1:
             for key, label in (("facing", "หันทางเดียวกัน"), ("doing", "ทำอย่างเดียวกัน"), ("face", "ทำหน้าเดียวกัน")):
                 same = {text(p.get(key)).lower() for p in people.values()}
-                if len(same) == 1 and same != {"unseen"} and same != {""} and (key != "facing" or len({p.get("depth") for p in people.values()}) == 1):
+                if len(same) == 1 and same != {""} and (key != "facing" or len({p.get("depth") for p in people.values()}) == 1):
                     self.fail(cid, 12, f"ทุกคน{label}" + ("และอยู่ความลึกเดียวกัน" if key == "facing" else ""))
 
     def output(self, clip, cid):

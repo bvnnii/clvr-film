@@ -135,7 +135,7 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 | `references[].shows` | สภาพที่เห็นในภาพ เช่น `{"hood": "hood down"}` ต้องตรงกับ `start` ของคลิปที่แนบ |
 | `link` | `new` คลิปแรกเท่านั้น / `previous` / `color_frame` |
 | `actions` | เหตุการณ์หลักทุกอย่างในช็อต ไม่นับลมหายใจหรือผมปลิว |
-| `staging` | ทุกคนในเฟรม: `depth` (foreground / midground / background), `facing`, `doing`, `face`, `weight`, `wants` ทุกวลียกเว้น `wants` ต้องอยู่ใน prompt `face` คือสิ่งที่หน้าเผลอแสดง ห้าม neutral, calm หรือ lips parted `weight` คือน้ำหนักลงที่ไหน ไม่เห็นหน้าหรือตัวในคลิปใส่ `unseen` ไม่มีคนใส่ `{}` |
+| `staging` | ทุกคนในเฟรม: `depth` (foreground / midground / background), `facing`, `doing`, `face`, `weight`, `wants` ทุกวลียกเว้น `wants` ต้องอยู่ใน prompt `weight` คือน้ำหนักลงที่ไหน ไม่เห็นตัวในคลิปใส่ `unseen` `face` ไม่บังคับ ถ้าใส่ต้องมาหลัง `weight` ใน prompt และห้าม neutral, calm หรือ lips parted ไม่มีคนใส่ `{}` |
 | `turn` | สิ่งที่เปลี่ยนให้เห็นในช็อต วลีนี้ต้องอยู่ใน prompt ส่วน `wants` ห้ามอยู่ ([scene design](../directing/scene-design.md)) |
 | `tail` | สิ่งที่ยังขยับในวินาทีสุดท้าย วลีนี้ต้องอยู่ใน prompt |
 | `lineup_ok` | user ต้องการให้ยืนเรียงแถวจริง ใส่คำพูดของ user |
