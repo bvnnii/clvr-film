@@ -21,9 +21,9 @@ MV ฉากสวนกลางคืน gen แยกสองคลิปด
 ## 2. ขั้นตอน
 
 1. **วัดภาพอ้างอิงทุกภาพ** ด่านจะวัดภาพสถานที่และภาพ look ให้ จดว่าภาพไหนอุ่น เย็น หรือมืดกว่าเพื่อน
-2. **ให้ user เลือกโทนหลักหนึ่งโทน** ถามครั้งเดียว มีภาพให้เทียบ
-3. **แก้ภาพที่สวนโทน** ปรับสีภาพสถานที่ให้เข้าโทนหลักก่อนใช้ ถูกกว่าแก้ทุกคลิป
-4. **เขียนประโยค color lock หนึ่งประโยค** ใช้คำต่อคำทุกคลิป
+2. **ให้ user เลือกโทนของแต่ละสถานที่** ถามครั้งเดียว มีภาพให้เทียบ ถ้าทั้งเรื่องโทนเดียวก็ใช้โทนเดียว
+3. **แก้ภาพที่สวนโทน** ปรับสีภาพสถานที่ให้เข้าโทนหลักที่ภาพนั้นใช้ก่อน ถูกกว่าแก้ทุกคลิป แต่**อย่าปรับสถานที่ที่ตั้งใจให้ต่าง**
+4. **เขียนประโยค color lock หนึ่งประโยคต่อโทน** ใช้คำต่อคำทุกคลิปในสถานที่นั้น
 5. **ลบคำสีและแสงที่สวนกัน** ออกจากเนื้อช็อต
 6. **gen คลิปแรกคลิปเดียว** user อนุมัติแล้วใช้เฟรมจากคลิปนี้เป็นเฟรมล็อกสี ([Look](../prompts/reference-sheets.md))
 7. **gen คลิปที่สองคลิปเดียว** ผ่านทั้งสีและ user จึงทำที่เหลือ
@@ -47,7 +47,22 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 |---|---|
 | `bare shoulder catching cool moonlight` | `bare shoulder catching the lantern glow, a pale moon small in the dark sky` |
 
-แต่ละสถานที่ต่างกันได้ที่ **วัสดุ ต้นไม้ รูปทรง และจำนวนโคม** ไม่ใช่เปลี่ยนประโยคสี ถ้าเรื่องต้องเปลี่ยนโทนจริง เช่น ความทรงจำ ให้ user ยืนยันก่อน แล้วใส่ `look_exception`
+### เรื่องที่มีหลายสถานที่
+
+ถ้า MV เปลี่ยนโลกตามฉาก ให้แต่ละที่มีโทนของตัวเอง ใส่ใน `looks` ชื่อตรงกับ `scene` ของคลิป ที่ไหนไม่ใส่จะใช้โทนกลางของเรื่อง
+
+```json
+"looks": {
+  "fire_garden": {"dominant": "warm", "look_approved": "คำพูดของ user", "color_lock": "Color lock: warm deep red image. ..."},
+  "mirror_pond": {"dominant": "cool", "look_approved": "คำพูดของ user", "color_lock": "Color lock: cool violet image. ..."}
+}
+```
+
+- ภาพสถานที่ใน `references` ใส่ `"place": "mirror_pond"` ด่านจะเทียบกับโทนของที่นั้น
+- ผิวและหน้าตัวละครยังต้องเป็นคนเดิมทุกโทน
+- โทนเปลี่ยนตรงที่เปลี่ยนสถานที่ ไม่ใช่กลางฉาก ถ้าเปลี่ยนกลางฉาก เช่น ความทรงจำ ให้ user ยืนยัน แล้วใส่ `look_exception`
+
+**เคสจริง (2026-12-26):** MV 54 ช็อตมีสวนแดง สวนทอง และสวนม่วงในภาพอ้างอิง แต่กฎโทนเดียวทั้งเรื่องทำให้ผลตรวจนับแสงจันทร์สีฟ้าเป็นข้อเสีย ภาพส่วนใหญ่จึงออกมาเป็นกลางคืนสีส้มคล้ายกัน
 
 ## 4. เลือกวิธีต่อคลิป
 
@@ -89,7 +104,7 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
   "clips": [
     {"id": "S01", "scene": "garden", "link": "new", "seconds": 10, "actions": ["walks to the gate"], "shots": ["..."],
      "start": {"hood": "hood down", "gate": "gate closed"}, "end": {"hood": "hood down", "gate": "gate closed"},
-     "staging": {"MALI": {"depth": "midground", "facing": "toward the gate", "doing": "runs her hand along the rail", "wants": "ให้ประตูเปิดก่อนมีคนเห็น"}},
+     "staging": {"MALI": {"depth": "midground", "facing": "toward the gate", "doing": "runs her hand along the rail", "face": "her jaw tightens", "weight": "her weight on the back heel", "wants": "ให้ประตูเปิดก่อนมีคนเห็น"}},
      "turn": "her hand stops on the rail", "tail": "her breath still uneven",
      "uses": ["MALI"], "labels": {"@Image1": "mali_face.png", "@Image2": "garden.png"}, "prompt": "...",
      "output": "S01.mp4", "attempts": 1, "made_from": "ab12cd34", "approved": "คำพูดจริงของ user",
@@ -97,7 +112,7 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
                  {"at": 8.0, "seen": {"size": "MCU", "angle": "low", "move": "Dolly in"}, "regions": {"skin": [0.42, 0.20, 0.50, 0.32], "dress": [0.40, 0.55, 0.52, 0.75]}}]},
     {"id": "S02", "scene": "garden", "link": "previous", "from": "S01", "seconds": 7, "actions": ["turns to the moon"], "shots": ["..."],
      "start": {"hood": "hood down", "gate": "gate closed"}, "end": {"hood": "hood down", "gate": "gate closed"},
-     "staging": {"MALI": {"depth": "foreground", "facing": "over her shoulder", "doing": "holds the gate bar", "wants": "ไม่ให้แขกเปลี่ยนใจ"}},
+     "staging": {"MALI": {"depth": "foreground", "facing": "over her shoulder", "doing": "holds the gate bar", "face": "her smile slips", "weight": "her hip against the gate", "wants": "ไม่ให้แขกเปลี่ยนใจ"}},
      "turn": "her smile slips", "tail": "her thumb still moving along the bar",
      "uses": ["MALI"], "labels": {"@Image1": "mali_face.png"}, "prompt": "..."}
   ]
@@ -115,11 +130,12 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 | `locks` / `uses` | ข้อความที่ต้องเหมือนเดิมคำต่อคำ / อันไหนอยู่ในช็อตนี้ |
 | `marks` | จุดจำเฉพาะตัวของตัวละครแต่ละคน วลีต้องอยู่ใน `locks` และไม่ซ้ำกัน เช่น `{"MALI": "small mole beneath her left eye"}` |
 | `shots[].cut` | `{pick, why}` ช็อตนี้ต่อจากช็อตก่อนด้วยอะไร ทุกช็อตยกเว้นช็อตแรกของเรื่อง เหตุผลห้ามซ้ำ ([AI slop ข้อ 10](../ai-slop.md)) |
+| `looks` | โทนของแต่ละสถานที่ ดูหัวข้อ 3 |
 | `labels` | ไฟล์ที่แนบกับคลิปนี้จริง ใช้ได้ทั้ง `@Image1` และ `@ชื่อไฟล์.png` หนึ่งภาพมีหนึ่งหน้าที่ |
 | `references[].shows` | สภาพที่เห็นในภาพ เช่น `{"hood": "hood down"}` ต้องตรงกับ `start` ของคลิปที่แนบ |
 | `link` | `new` คลิปแรกเท่านั้น / `previous` / `color_frame` |
 | `actions` | เหตุการณ์หลักทุกอย่างในช็อต ไม่นับลมหายใจหรือผมปลิว |
-| `staging` | ทุกคนในเฟรม: `depth` (foreground / midground / background), `facing`, `doing`, `wants` วลี `facing` และ `doing` ต้องอยู่ใน prompt ไม่มีคนใส่ `{}` |
+| `staging` | ทุกคนในเฟรม: `depth` (foreground / midground / background), `facing`, `doing`, `face`, `weight`, `wants` ทุกวลียกเว้น `wants` ต้องอยู่ใน prompt `face` คือสิ่งที่หน้าเผลอแสดง ห้าม neutral, calm หรือ lips parted `weight` คือน้ำหนักลงที่ไหน ไม่เห็นหน้าหรือตัวในคลิปใส่ `unseen` ไม่มีคนใส่ `{}` |
 | `turn` | สิ่งที่เปลี่ยนให้เห็นในช็อต วลีนี้ต้องอยู่ใน prompt ส่วน `wants` ห้ามอยู่ ([scene design](../directing/scene-design.md)) |
 | `tail` | สิ่งที่ยังขยับในวินาทีสุดท้าย วลีนี้ต้องอยู่ใน prompt |
 | `lineup_ok` | user ต้องการให้ยืนเรียงแถวจริง ใส่คำพูดของ user |
@@ -141,7 +157,7 @@ python3 scripts/production_gate.py project.json
 
 ## 6. เกณฑ์สี
 
-เทียบ **จุดเดียวกัน** ระหว่างคลิปกับคลิปแรก ไม่เทียบทั้งเฟรม
+เทียบ **จุดเดียวกัน** ระหว่างคลิปกับคลิปแรกของโทนเดียวกัน ไม่เทียบทั้งเฟรม
 
 **เลือกจุด:** อย่างน้อย 2 จุดที่มีในทุกคลิป เช่น แก้มของตัวละครคนเดิมและชุดเดิม เลือกพื้นที่เรียบ เลี่ยงเงาแข็ง ไฮไลต์จ้า และขอบวัตถุ เปิดเฟรมดูก่อนใส่พิกัด ห้ามเดา
 
@@ -176,8 +192,8 @@ python3 scripts/production_gate.py project.json
 
 - [ ] `production_gate.py` ได้ PASS ก่อน gen
 - [ ] วัดภาพอ้างอิงก่อนเขียน prompt
-- [ ] user เลือกโทนหลักแล้ว
-- [ ] ประโยค color lock เหมือนกันคำต่อคำทุกคลิป
+- [ ] user เลือกโทนของทุกสถานที่แล้ว และสถานที่ที่ตั้งใจให้ต่างยังดูต่าง
+- [ ] ประโยค color lock เหมือนกันคำต่อคำทุกคลิปในสถานที่เดียวกัน
 - [ ] ไม่มีคำแสงในช็อตที่สวนโทน
 - [ ] ทุกคลิปมีวิธีต่อ และตรงกับข้อห้ามของโมเดล
 - [ ] gen เฉพาะคลิปในบรรทัด READY

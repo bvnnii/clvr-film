@@ -33,6 +33,8 @@ except ImportError as e:
 # Proposed limits. Change only when the repo owner asks, with new evidence.
 MAX_WARMTH_DIFF, MAX_BRIGHTNESS_RATIO = 0.10, 1.25
 MAX_EFFECTS, MAX_ATTEMPTS, MIN_SHARED_REGIONS, MIN_REGION = 3, 3, 2, 0.03
+SAME_BACKDROP, MAX_SAME_SETUP = 0.08, 3   # share of picture tiles that match; stills per camera position
+MAX_EVEN = 1       # words like smoothly and calmly per clip (proposed)
 SCENE_CUT = 0.25   # ffmpeg scene score that counts as a cut
 ACTIONS = ((5, 1), (10, 2), (15, 3), (30, 6))   # seconds up to -> main actions allowed
 
@@ -81,6 +83,13 @@ SLOP = {
 HEDGE = (r"soft(?:ly|ened)?|gent(?:le|ly)|subt(?:le|ly)|delicate(?:ly)?|faint(?:ly)?|slight(?:ly)?|mild(?:ly)?|"
          r"quiet(?:ly)?|calm(?:ly)?|slow(?:ly)?|restrained|unhurried")
 MAX_HEDGE = 1.0   # softening words per second of clip (proposed)
+EVEN = r"smooth(?:ly)?|clean(?:ly)?|calm(?:ly)?|stead(?:y|ily)|even(?:ly)|graceful(?:ly)?|mechanically"
+FACE = (r"brows?|eyebrows?|eyelids?|eyes?|gaze|glances?|lips?|mouth|jaw|cheeks?|nose|nostrils|teeth|smiles?|grins?|frowns?|winces?|"
+        r"grimaces?|blinks?|squints?|swallows?|throat|breath|laughs?|sobs?")
+BODY = (r"weight|hips?|knees?|heels?|toes|feet|foot|spine|back|shoulders?|torso|ribs|leans?|leaning|slumps?|crouch(?:es|ed)?|kneels?|"
+        r"twists?|recoils?|stumbles?|sits?|sitting|mid-?step|elbows?|bends?|bent|braced?|sways?|lunges?")
+BLANK = (r"neutral|blank|expressionless|emotionless|composed|impassive|calm|"
+         r"(?:slightly |softly |gently )?parted lips|lips (?:slightly |softly |gently |just )?(?:ap)?part(?:ed)?")
 SLOP_CHECKS = ("empty_shot", "camera_drift", "sourceless_light", "anywhere_place",
                "dead_people", "plastic", "morph", "sameness", "stock_face", "dead_cut", "flat_space", "vacuum_sound")
 STILL_CHECKS = ("empty_shot", "sourceless_light", "anywhere_place", "dead_people", "plastic", "stock_face", "flat_space")
@@ -128,6 +137,27 @@ def slop_words(prompt):
             for m in sorted({m.lower() for m in re.findall(rf"\b(?:{pat})\b", prompt, re.I)})]
 
 
+def even_words(prompt):
+    """Movement with no effort in it, the wording that makes people move like puppets."""
+    return [m.lower() for m in re.findall(rf"\b(?:{EVEN})\b", prompt, re.I)]
+
+
+def tiles(im, side=20):
+    """Small patches of a still, flattened and with their own brightness removed."""
+    a = np.asarray(im.convert("L").resize((320, 180), Image.BILINEAR), dtype=float)
+    a = a.reshape(180 // side, side, 320 // side, side).swapaxes(1, 2).reshape(-1, side * side)
+    a = a - a.mean(axis=1, keepdims=True)
+    return a, a.std(axis=1)
+
+
+def same_backdrop(one, two):
+    """Share of detailed patches that are the same picture in the same place."""
+    (a, sa), (b, sb) = one, two
+    rich, both = (sa > 6) | (sb > 6), (sa > 6) & (sb > 6)
+    match = (a * b).mean(axis=1) / np.maximum(sa * sb, 1e-6) > 0.9
+    return (match & both).sum() / max(rich.sum(), 1)
+
+
 def slop_in(prompt, seconds=None):
     """Every banned phrase in a prompt, dialogue left out. Used by scripts/slop_check.py."""
     prompt = re.sub(r"\"[^\"]*\"|“[^”]*”", " ", prompt)
@@ -135,6 +165,8 @@ def slop_in(prompt, seconds=None):
     for kind, pat in (("คำลอย", rf"\b(?:{EMPTY})\b"), ("ผิวพลาสติก", PLASTIC), ("สั่งให้คนค้าง", FROZEN),
                       ("ยืนเหมือนหุ่น", LINEUP)):
         out += [f"{kind}: \"{m}\"" for m in sorted({m.group(0).lower() for m in re.finditer(pat, prompt, re.I)})]
+    if len(even := even_words(prompt)) > MAX_EVEN:
+        out.append(f"เรียบเหมือนเครื่อง: {', '.join(even)}")
     hedges = len(re.findall(rf"\b(?:{HEDGE})\b", prompt, re.I))
     if hedges > max(4, (seconds or 0) * MAX_HEDGE):
         out.append(f"เบาไปหมดทุกอย่าง: คำอย่าง soft, gentle, slow {hedges} คำ")
@@ -249,6 +281,17 @@ class Gate:
         self.fails, self.holds, self.claims, self.states = [], [], [], {}
         self.patches, self.hashes, self.kit, self.plan = {}, {}, "", []
         self.stills, self.cuts, self.undesigned = [], [], []
+        self.pictures, self.setups = [], {}
+
+    def look(self, clip):
+        """Color rule of this place, or the one for the whole film."""
+        looks = self.data.get("looks")
+        own = looks.get(text(clip.get("scene"))) if isinstance(looks, dict) else None
+        return own if isinstance(own, dict) else self.data
+
+    def first_of(self, clip):
+        """The clip that sets the color of this look."""
+        return next(c for c in self.clips if self.look(c) is self.look(clip))
 
     def fail(self, where, rule, message):
         self.fails.append((where, rule, message))
@@ -257,7 +300,7 @@ class Gate:
         self.claims.append((where, what, words))
 
     def project(self):
-        d, dominant, lock = self.data, self.data.get("dominant"), text(self.data.get("color_lock"))
+        d = self.data
         for key, ok, need in (
                 ("model", bool(text(d.get("model"))), "ชื่อโมเดล"),
                 ("can_continue", isinstance(d.get("can_continue"), bool), "true/false จาก adapter ของโมเดล"),
@@ -265,17 +308,15 @@ class Gate:
                  "ตัวเลข หรือ null ถ้าเอกสารไม่ระบุ")):
             if not ok:
                 self.fail("project", 9, f"ขาด {key}: {need}")
-        if dominant not in ("warm", "neutral", "cool"):
-            self.fail("project", 5, "dominant ต้องเป็น warm, neutral หรือ cool")
-        missing = [w for w in ("shadow", "highlight", "exposure", "skin") if w not in lock.lower()]
-        if missing or not re.search(rf"\b{dominant}\b", lock, re.I):
-            self.fail("project", 4, f"color_lock ต้องระบุโทน {dominant}, shadows, highlights, exposure และ skin")
-        for phrase in clash(lock, dominant) if dominant != "neutral" else []:
-            self.fail("project", 5, f"color_lock ขัดกับโทน {dominant} เอง: \"{phrase}\"")
-        if quote(d.get("look_approved")):
-            self.claim("project", "เลือกโทน", d["look_approved"])
-        else:
-            self.fail("project", 4, "ไม่มี look_approved: user ต้องเป็นคนเลือกโทนหลัก")
+        looks = d.get("looks") or {}
+        if not isinstance(looks, dict) or not all(isinstance(v, dict) for v in looks.values()):
+            raise ValueError("looks ต้องเป็น object ของแต่ละสถานที่")
+        places = {text(c.get("scene")) for c in self.clips}
+        for name in looks:
+            if name not in places:
+                self.fail(name, 4, "looks มีสถานที่ที่ไม่มีคลิปไหนใช้: ชื่อต้องตรงกับ scene ของคลิป")
+        for where, own in [*looks.items(), *([] if places <= set(looks) else [("project", d)])]:
+            self.tone(where, own)
         self.kit = self.kit_line(d.get("kit"))
         if not isinstance(d.get("lighting"), dict):
             self.fail("project", 5, "ไม่มี lighting: ระบุแหล่งแสงหลักของแต่ละฉาก")
@@ -286,6 +327,7 @@ class Gate:
             self.fail("project", 3, "ไม่มี references: ใส่ภาพที่ใช้ทุกภาพ หรือ [] ถ้าไม่ใช้")
         for ref in d.get("references") or []:
             name, role = text(ref.get("file")) or "?", ref.get("role")
+            dominant = looks.get(ref.get("place"), d).get("dominant")
             if role not in ROLES:
                 self.fail(name, 3, f"role ต้องเป็นหนึ่งใน {', '.join(ROLES)}")
             try:
@@ -301,6 +343,21 @@ class Gate:
                 else:
                     self.holds.append(f"{name}: warmth {warmth:+.2f} ดูสวนกับโทน {dominant} "
                                       "ให้ปรับสีภาพ หรือให้ user ดูแล้วยืนยัน")
+
+    def tone(self, where, own):
+        """One place, one color sentence, chosen by the user."""
+        dominant, lock = own.get("dominant"), text(own.get("color_lock"))
+        if dominant not in ("warm", "neutral", "cool"):
+            self.fail(where, 5, "dominant ต้องเป็น warm, neutral หรือ cool")
+        missing = [w for w in ("shadow", "highlight", "exposure", "skin") if w not in lock.lower()]
+        if missing or not re.search(rf"\b{dominant}\b", lock, re.I):
+            self.fail(where, 4, f"color_lock ต้องระบุโทน {dominant}, shadows, highlights, exposure และ skin")
+        for phrase in clash(lock, dominant) if dominant != "neutral" else []:
+            self.fail(where, 5, f"color_lock ขัดกับโทน {dominant} เอง: \"{phrase}\"")
+        if quote(own.get("look_approved")):
+            self.claim(where, "เลือกโทน", own["look_approved"])
+        else:
+            self.fail(where, 4, "ไม่มี look_approved: user ต้องเป็นคนเลือกโทนหลัก")
 
     def kit_line(self, kit):
         """The one look sentence every prompt must contain: what the kit does, never its model names."""
@@ -377,7 +434,7 @@ class Gate:
             return self.stills.append(f"{cid} ช็อต {n}: ยังไม่มี keyframe")
         try:
             with Image.open(self.folder / name) as im:
-                im.verify()
+                self.pictures.append((f"{cid}/{n}", cid, n, shot, tiles(im)))
         except (OSError, ValueError, SyntaxError):
             return self.fail(cid, 14, f"ช็อต {n}: เปิด keyframe ไม่ได้: {name}")
         still = text(shot.get("keyframe_prompt"))
@@ -385,6 +442,11 @@ class Gate:
             self.fail(cid, 14, f"ช็อต {n}: ไม่มี keyframe_prompt ภาพที่ user ให้มาเองใส่ user supplied")
         for word in [w for _, w in slop_words(still)] + re.findall(rf"\b(?:{PLASTIC}|{EMPTY})\b", still, re.I):
             self.fail(cid, 15, f"ช็อต {n}: slop ใน keyframe_prompt: \"{word}\"")
+        seen = [p for p in (clip.get("staging") or {}).values() if isinstance(p, dict)]
+        for key, words, what in (("face", FACE, "หน้ากำลังทำอะไร"), ("weight", BODY, "น้ำหนักตัวอยู่ตรงไหน")):
+            if still and still != "user supplied" and any(text(p.get(key)) not in ("", "unseen") for p in seen) \
+                    and pick(shot, "size") not in ("ECU", "INSERT") and not re.search(rf"\b(?:{words})\b", still, re.I):
+                self.fail(cid, 14, f"ช็อต {n}: keyframe_prompt ไม่ได้บอกว่า{what} จะได้ท่ายืนของภาพอ้างอิงแทน")
         tag = next((t for t, f in (clip.get("labels") or {}).items() if f == name), None)
         if not tag or tag not in prompt:
             self.fail(cid, 14, f"ช็อต {n}: {name} ไม่ได้แนบใน labels หรือไม่ได้อ้างใน prompt")
@@ -392,6 +454,20 @@ class Gate:
             self.claim(cid, f"อนุมัติ keyframe ช็อต {n}", shot["keyframe_ok"])
         else:
             self.stills.append(f"{cid} ช็อต {n}: รอ user อนุมัติ {name}")
+
+    def backdrops(self):
+        """Two camera positions cannot see the same picture behind the people."""
+        for i, (name, cid, n, shot, now) in enumerate(self.pictures):
+            twin = next((p for p in self.pictures[:i] if same_backdrop(p[4], now) > SAME_BACKDROP), None)
+            if not twin:
+                continue
+            home = self.setups[name] = self.setups.get(twin[0], twin[0])
+            plan = [tuple([pick(s, "size"), pick(s, "angle"), s.get("mm"), text(s.get("viewpoint"))]) for s in (twin[3], shot)]
+            if plan[0] != plan[1]:
+                self.fail(cid, 14, f"ช็อต {n}: ฉากหลังเป็นภาพเดียวกับ {twin[0]} ทั้งที่แผนบอกคนละมุม "
+                                   "ทำภาพฉากเปล่าของมุมนี้ก่อน แล้วค่อยใส่คน")
+            elif list(self.setups.values()).count(home) >= MAX_SAME_SETUP:
+                self.fail(cid, 14, f"ช็อต {n}: ใช้มุมเดียวกับ {home} เกิน {MAX_SAME_SETUP} ช็อต")
 
     def variety(self):
         for a, b, c in zip(self.plan, self.plan[1:], self.plan[2:]):
@@ -414,7 +490,8 @@ class Gate:
 
     def prompt(self, i, clip, cid, seen):
         d, prompt = self.data, text(clip.get("prompt"))
-        lock, dominant, link = text(d.get("color_lock")), d.get("dominant"), clip.get("link")
+        own, link = self.look(clip), clip.get("link")
+        lock, dominant = text(own.get("color_lock")), own.get("dominant")
         if not prompt:
             return self.fail(cid, 7, "ไม่มี prompt")
         if not text(clip.get("scene")):
@@ -484,6 +561,8 @@ class Gate:
             bare = bare.replace(fixed, " ") if fixed else bare
         for kind, word in slop_words(bare):
             self.fail(cid, 15, f"slop ({kind}): \"{word}\" เขียนสิ่งที่กล้องเห็นแทน")
+        if len(even := even_words(bare)) > MAX_EVEN:
+            self.fail(cid, 12, f"ขยับเรียบเหมือนเครื่อง: {', '.join(even)} เกิน {MAX_EVEN} คำ บอกแรงหรือจุดสะดุดแทน")
         hedges = len(re.findall(rf"\b(?:{HEDGE})\b", bare, re.I))
         if type(secs) in (int, float) and secs > 0 and hedges > max(4, secs * MAX_HEDGE):
             self.fail(cid, 15, f"slop (เบาไปหมดทุกอย่าง): คำอย่าง soft, gentle, slow {hedges} คำใน {secs:g} วินาที")
@@ -552,6 +631,14 @@ class Gate:
             for key in ("facing", "doing"):
                 if not text(p.get(key)) or text(p[key]).lower() not in prompt:
                     self.fail(cid, 12, f"{name}: {key} ว่าง หรือไม่ได้อยู่ใน prompt")
+            for key, words, what in (("face", FACE, "หน้ากำลังทำอะไร"), ("weight", BODY, "น้ำหนักตัวอยู่ตรงไหน")):
+                said = text(p.get(key)).lower()
+                if said == "unseen":
+                    continue
+                if not said or said not in prompt or not re.search(rf"\b(?:{words})\b", said):
+                    self.fail(cid, 12, f"{name}: {key} ต้องบอกว่า{what} และอยู่ใน prompt (ไม่เห็นในช็อตใส่ unseen)")
+                elif key == "face" and re.search(rf"\b(?:{BLANK})\b", said):
+                    self.fail(cid, 12, f"{name}: \"{p[key]}\" คือหน้าว่าง บอกสิ่งที่หน้าเผลอแสดง")
             if not text(p.get("wants")):
                 self.fail(cid, 12, f"{name}: ไม่มี wants ว่าต้องการอะไรในช็อตนี้")
             if re.fullmatch(IDLE, text(p.get("doing")), re.I) and not self.calm(clip):
@@ -576,9 +663,9 @@ class Gate:
         for m in sorted({m.group(0).lower() for m in re.finditer(LINEUP, prompt, re.I)}):
             self.fail(cid, 12, f"คำที่ทำให้ยืนเหมือนหุ่น: \"{m}\"")
         if len(people) > 1:
-            for key, label in (("facing", "หันทางเดียวกัน"), ("doing", "ทำอย่างเดียวกัน")):
-                same = len({text(p.get(key)).lower() for p in people.values()}) == 1
-                if same and (key == "doing" or len({p.get("depth") for p in people.values()}) == 1):
+            for key, label in (("facing", "หันทางเดียวกัน"), ("doing", "ทำอย่างเดียวกัน"), ("face", "ทำหน้าเดียวกัน")):
+                same = {text(p.get(key)).lower() for p in people.values()}
+                if len(same) == 1 and same != {"unseen"} and same != {""} and (key != "facing" or len({p.get("depth") for p in people.values()}) == 1):
                     self.fail(cid, 12, f"ทุกคน{label}" + ("และอยู่ความลึกเดียวกัน" if key == "facing" else ""))
 
     def output(self, clip, cid):
@@ -640,11 +727,11 @@ class Gate:
         self.hashes[digest] = cid
         if type(clip.get("seconds")) in (int, float) and abs(length - clip["seconds"]) > 1:
             self.fail(cid, 11, f"ยาวจริง {length:.1f} วินาที แต่สั่ง {clip['seconds']:g}")
-        first = text(self.clips[0].get("id"))
+        first = text(self.first_of(clip).get("id"))
         if cid != first and not quote(clip.get("look_exception")):
             self.compare(clip, cid, first)
         elif cid == first and len({n for _, got in self.patches[cid] for n in got}) < MIN_SHARED_REGIONS:
-            self.fail(cid, 4, f"คลิปแรกต้องมี regions อย่างน้อย {MIN_SHARED_REGIONS} จุด เช่น ผิวและชุด")
+            self.fail(cid, 4, f"คลิปแรกของโทนนี้ต้องมี regions อย่างน้อย {MIN_SHARED_REGIONS} จุด เช่น ผิวและชุด")
         if quote(clip.get("camera_waiver")):
             self.claim(cid, "รับกล้องที่ไม่ตรงแผน", clip["camera_waiver"])
         if len(self.fails) > before:
@@ -691,11 +778,14 @@ class Gate:
             self.shots(i, clip, cid)
             seen.append(cid)
         self.variety()
+        self.backdrops()
         for clip, cid in zip(self.clips, seen):
             self.states[cid] = self.output(clip, cid) if text(clip.get("output")) else "todo"
         for i, (clip, cid) in enumerate(zip(self.clips, seen)):
             opened = all(self.states[c] == "ok" for c in seen[:min(i, 2)])
             opened = opened and cid not in self.undesigned and not any(s.startswith(f"{cid} ") for s in self.stills)
+            lead = text(self.first_of(clip).get("id"))
+            opened = opened and (lead == cid or self.states.get(lead) == "ok")
             if clip.get("link") == "previous":
                 opened = opened and self.states.get(clip.get("from")) == "ok"
             if self.states[cid] == "todo":

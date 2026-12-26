@@ -77,7 +77,7 @@ class GateTest(unittest.TestCase):
             return dict(seconds=8, mm=50, reveals="ใครอยู่หลังประตู", viewpoint="three steps below the gate",
                         cut=dict(pick="look", why=f"เธอมองไปที่ประตู แล้วตัดไป {size}"),
                         keyframe="key.png", keyframe_ok="เอาภาพนี้",
-                        keyframe_prompt="Film still. Mali works the latch, one lantern on her hands.",
+                        keyframe_prompt="Film still. Mali works the latch, jaw set, weight on her front knee, one lantern on her hands.",
                         size=dict(pick=size, cue=words), angle=dict(pick="eye", cue="eye-level"),
                         move=dict(pick=move, cue=how), rig=dict(pick="Dolly", cue="eases to a stop"),
                         light=dict(pick="Practical", cue="iron lanterns beside the gate"))
@@ -89,11 +89,12 @@ class GateTest(unittest.TestCase):
             size, words, move, how = looks[cid]
             return dict(id=cid, scene=scene, link=link, uses=["MALI"], seconds=8, actions=["one"], prompt_slop=dict(PROOF), design="D1",
                         staging={"MALI": dict(depth="midground", facing="toward the gate", doing="trails a hand on the rail",
+                                              face="her jaw tightens", weight="her weight on the back heel",
                                               wants="เข้าไปก่อนมีคนเห็น")}, turn="her hand stops", tail="her sleeve still swaying",
                         start=dict(STATE), end=dict(STATE),
                         shots=[shot(size, words, move, how)], labels={"@Image1": "key.png"},
                         prompt=f"{LOCK} {KIT} {MALI} Opens on @Image1. An eye-level {words} from three steps below the gate; the camera {how} and eases to a stop. "
-                               f"Light comes from the iron lanterns beside the gate. Hood down, gate closed. Turned toward the gate she trails a hand on the rail until her hand stops, her sleeve still swaying. A wet rail in the foreground is out of focus; her heel scrapes stone. {extra}", **more)
+                               f"Light comes from the iron lanterns beside the gate. Hood down, gate closed. Turned toward the gate she trails a hand on the rail, her weight on the back heel, until her hand stops and her jaw tightens, her sleeve still swaying. A wet rail in the foreground is out of focus; her heel scrapes stone. {extra}", **more)
         self.p = dict(
             model="muse-video-2.0", can_continue=True, max_chars=10000, dominant="warm",
             look_approved="เอาโทนอุ่น", designs={"D1": dict(pattern="heard_first", ok="เอาแบบนี้")}, color_lock=LOCK, locks={"MALI": MALI}, marks={"MALI": "small jade hairpin"},
@@ -232,13 +233,95 @@ class GateTest(unittest.TestCase):
         self.blocked(lambda: self.add(1, "Copy the audio from @Audio1 as is."))
 
     def pair(self, a, b, words):
-        self.p["clips"][0]["staging"] = {"MALI": dict(a, wants="ก"), "FAH": dict(b, wants="ข")}
-        self.add(0, words)
+        one = dict(face="her jaw tightens", weight="her weight on the back heel", wants="ก")
+        two = dict(face="one eyebrow lifts", weight="her hip against the wall", wants="ข")
+        self.p["clips"][0]["staging"] = {"MALI": {**one, **a}, "FAH": {**two, **b}}
+        self.add(0, words + " One eyebrow lifts, her hip against the wall.")
 
     def test_two_people_in_depth_pass(self):
         self.pair(dict(depth="foreground", facing="over her shoulder", doing="holds the gate bar"),
                   dict(depth="background", facing="toward Mali", doing="stops mid-stride"),
                   "Mali holds the gate bar, looking over her shoulder. Fah stops mid-stride, turned toward Mali.")
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def garden(self, name, seed):
+        """A detailed backdrop: every seed is a different camera position."""
+        rng = np.random.default_rng(seed)
+        small = rng.integers(0, 255, (18, 32, 3)).astype("uint8")
+        im = Image.fromarray(small).resize((640, 360), Image.BICUBIC)
+        im.paste((150, 110, 85), (40 + 50 * len(name), 120, 160 + 50 * len(name), 360))     # someone, in a new spot
+        im.save(self.dir / name)
+        self.p["references"].append(dict(file=name, role="keyframe"))
+        return name
+
+    def stills(self, *names):
+        for clip, name in zip(self.p["clips"], names):
+            clip["shots"][0]["keyframe"], clip["labels"] = name, {"@Image1": name}
+
+    def test_same_backdrop_from_another_angle(self):
+        self.stills(self.garden("k1.png", 1), self.garden("k22.png", 1), self.garden("k333.png", 3), self.garden("k4444.png", 4))
+        self.assertEqual(self.gate(), 1, self.out)
+        self.assertIn("S02  กฎ 14  ช็อต 1: ฉากหลังเป็นภาพเดียวกับ S01/1", self.out)
+        self.assertNotIn("S03  กฎ 14", self.out)
+
+    def test_new_backdrop_for_each_angle(self):
+        self.stills(*(self.garden(f"n{'x' * i}.png", 10 + i) for i in range(4)))
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_returning_to_the_same_camera_is_allowed(self):
+        self.stills(self.garden("a1.png", 5), self.garden("a22.png", 6), self.garden("a333.png", 5), self.garden("a4444.png", 7))
+        one, three = self.p["clips"][0], self.p["clips"][2]
+        three["shots"][0]["size"] = copy.deepcopy(one["shots"][0]["size"])
+        three["prompt"] = three["prompt"].replace("medium shot", "wide shot")
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_blank_face(self):
+        self.p["clips"][0]["staging"]["MALI"]["face"] = "lips slightly parted"
+        self.blocked(lambda: self.add(0, "Lips slightly parted."))
+
+    def test_face_missing(self): self.blocked(lambda: self.p["clips"][0]["staging"]["MALI"].pop("face"))
+    def test_weight_missing(self): self.blocked(lambda: self.p["clips"][0]["staging"]["MALI"].pop("weight"))
+    def test_face_not_in_shot(self):
+        self.p["clips"][0]["staging"]["MALI"]["face"] = "unseen"
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_two_people_one_face(self):
+        self.pair(dict(depth="foreground", facing="over her shoulder", doing="holds the gate bar"),
+                  dict(depth="background", facing="toward Mali", doing="stops mid-stride", face="her jaw tightens"),
+                  "Mali holds the gate bar, looking over her shoulder. Fah stops mid-stride, turned toward Mali.")
+        self.assertEqual(self.gate(), 1, self.out)
+        self.assertIn("ทำหน้าเดียวกัน", self.out)
+
+    def test_even_movement(self): self.blocked(lambda: self.add(0, "She turns smoothly and calmly."))
+    def test_still_prompt_without_a_body(self):
+        self.gate_fails(14, lambda: self.p["clips"][0]["shots"][0].update(keyframe_prompt="Film still. Mali works the latch."))
+
+    def cool_gate(self):
+        lock = LOCK.replace("warm", "cool").replace("gentle amber", "pale violet")
+        self.p["looks"] = {"gate": dict(dominant="cool", color_lock=lock, look_approved="สวนนี้เอาม่วงเย็น")}
+        self.p["clips"][3]["prompt"] = self.p["clips"][3]["prompt"].replace(LOCK, lock)
+
+    def test_each_place_has_its_own_color(self):
+        self.cool_gate()
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_place_color_needs_the_user(self):
+        self.cool_gate()
+        self.p["looks"]["gate"]["look_approved"] = ""
+        self.assertEqual(self.gate(), 1, self.out)
+
+    def test_wrong_place_color(self):
+        self.cool_gate()
+        self.blocked(lambda: self.p["clips"][3].update(prompt=self.p["clips"][0]["prompt"]))
+
+    def test_look_for_a_place_nobody_uses(self):
+        self.p["looks"] = {"roof": dict(dominant="warm", color_lock=LOCK, look_approved="ได้")}
+        self.assertEqual(self.gate(), 1, self.out)
+
+    def test_cool_place_is_measured_against_its_own_first_clip(self):
+        self.cool_gate()
+        for i, name in enumerate(("a.mp4", "b.mp4", "c.mp4", "cold.mp4")):
+            self.made(i, name)
         self.assertEqual(self.gate(), 0, self.out)
 
     def test_lineup_wording(self): self.blocked(lambda: self.add(0, "They stand side by side facing the camera."))

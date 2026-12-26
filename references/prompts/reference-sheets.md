@@ -59,18 +59,35 @@ Reference photographs of one [prop]: front, three-quarter, side, and [detail or 
 
 ### Keyframe ภาพนิ่งของช็อต
 
-หนึ่งภาพต่อหนึ่งช็อต เป็นวินาทีแรกของช็อต ทำ 3–5 แบบจากภาพตัวละครและสถานที่ที่อนุมัติแล้ว ให้ user เลือกหนึ่ง
+หนึ่งภาพต่อหนึ่งช็อต เป็น**วินาทีที่กำลังเกิดเรื่อง** ไม่ใช่ท่าก่อนเริ่ม ทำ 3–5 แบบ ให้ user เลือกหนึ่ง
+
+**1. ทำฉากเปล่าของมุมนั้นก่อน** เปลี่ยนตำแหน่งกล้องเมื่อไร ทำใหม่ทุกครั้ง
+
+```text
+The same place as the supplied image, empty of people, photographed from a different position: [where the camera stands, height, which way it points]. From here [landmark A] is close and cut by the frame edge, [landmark B] is behind it, and [what the first image showed] is out of frame. Keep the materials and layout. Do not reuse the framing of the supplied image.
+```
+
+ถ้าแนบภาพสถานที่ภาพเดิมกับทุกช็อต โมเดลมักลอกมาเป็นฉากหลังทั้งแผ่นแล้ววางคนทับ คนจะลอย และมุมกล้องไม่เปลี่ยนเลย (**เคสจริง 2026-12-26:** 21 จาก 54 ช็อตใช้ฉากหลังแค่ 5 ภาพ) ช็อตใกล้ที่เห็นฉากน้อย ใช้พื้นหลังเบลอหรือผิววัสดุของที่นั้นแทนได้
+
+**2. ใส่คนลงในฉากเปล่าของมุมนั้น** แผ่นตัวละครคุมหน้าและชุดเท่านั้น
+
 
 ```text
 [Photographic genre, e.g. film still of a night scene]. [Viewpoint: where the camera stands and how far], [shot size], [angle].
-[Setting and landmarks]. [Who is where, what each hand is touching, where each person looks].
+[Setting and landmarks]. [Who is where, caught halfway through what, what each hand is touching, where each person looks].
+[Each face: the one thing it fails to hide]. [Each body: which foot, hip or hand carries the weight].
+Take only face, hair and clothes from the character sheets, not their upright studio pose or blank expression.
 [One named light source, what it hits, what stays dark, where highlights lose detail].
 [Material and skin texture visible at this distance only].
 ```
 
-ตรวจก่อนส่งให้ user ตกข้อไหนทำใหม่:
+ตรวจตามลำดับนี้ **ตกข้อไหนทำใหม่ ห้ามจดเป็นข้อติแล้วปล่อยผ่าน** นิ้ว แหวน และชุดตรวจทีหลังสุด:
 
-- [ ] ทุกคนกำลังทำอะไรอยู่ มือแตะของจริง น้ำหนักตัวลงที่เท้าหรือสิ่งที่พิง
+- [ ] **วางทุกภาพของซีนเรียงกันในแผ่นเดียว** ฉากหลังต่างกันตามมุมที่สั่ง ดูพระจันทร์ โคม และเสา ถ้าอยู่จุดเดิมแปลว่ามุมไม่เปลี่ยน
+- [ ] ปิดชื่อซีนแล้วยังบอกได้ว่ากำลังเกิดอะไร
+- [ ] ปิดภาพแล้วยังนึกออกหนึ่งอย่าง
+- [ ] หน้าของแต่ละคนต่างกัน และบอกอะไรที่ท่าทางไม่ได้บอก ไม่ใช่หน้าว่างปากเผยอ
+- [ ] ทุกคนกำลังทำอะไรอยู่ มือแตะของจริง น้ำหนักตัวลงที่เท้าหรือสิ่งที่พิง ไม่ใช่สองเท้าเท่ากันแขนห้อย
 - [ ] ไม่ยืนเรียงแถวหันเข้ากล้อง และไม่มีใครมองเลนส์โดยไม่ตั้งใจ
 - [ ] ชี้ได้ว่าแสงมาจากไหน และมีส่วนที่มืดจริง
 - [ ] มุมและขนาดภาพตรงกับที่เลือกใน `shots`
