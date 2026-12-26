@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-7-2DD4A8?style=flat-square" alt="Skills">
-  <img src="https://img.shields.io/badge/references-51-0F9B6E?style=flat-square" alt="References">
+  <img src="https://img.shields.io/badge/references-52-0F9B6E?style=flat-square" alt="References">
   <img src="https://img.shields.io/badge/models-Veo%20%7C%20Runway%20%7C%20Seedance%20%7C%20HappyWan%20%7C%20Muse%20Video%20%7C%20Kling%20%7C%20Omni%20%7C%20H3%20%7C%20Grok%20%7C%20FLUX%20%7C%20LTX-16213e?style=flat-square" alt="Models">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2DD4A8?style=flat-square" alt="License: MIT"></a>
 </p>
@@ -31,7 +31,7 @@
 | ลำดับ | ขั้น | Skill | คุณต้องทำอะไร |
 |---|---|---|---|
 | 1 | เขียนบท | `clvr-screenwriter` | |
-| 2 | ออกแบบซีน ทำภาพร่างและ master storyboard | `clvr-director` | **ดูทั้งเรื่องเป็นภาพ แล้วเลือก** |
+| 2 | ออกแบบซีนและช็อต ทำ master storyboard แผ่นเดียว | `clvr-director` | **ดูทั้งเรื่องเป็นภาพ แล้วเลือก** |
 | 3 | ทำภาพนิ่งจริงของช็อต | `clvr-cinematography` | **เลือกภาพนิ่ง** |
 | 4 | เขียน shot prompt จากภาพที่เลือก | `clvr-cinematography` | |
 | 5 | ตรวจ prompt ก่อน gen | `prompt-slop-check` | |
@@ -46,7 +46,7 @@
 |---|---|
 | **clvr-mode** | **Orchestrator** — รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default entry point) |
 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
-| **clvr-director** | เสนอแบบซีน 3 แบบพร้อมภาพร่าง ทำ master storyboard ทั้งเรื่อง แล้ววาง blocking staging performance และจังหวะ |
+| **clvr-director** | ออกแบบซีนและช็อตเป็น master storyboard แผ่นเดียวเห็นทั้งเรื่อง แล้ววาง blocking staging performance และจังหวะ |
 | **clvr-cinematography** | วางมุมกล้อง แสง สี แตกช็อต เขียน prompt เช็กความต่อเนื่อง |
 | **prompt-slop-check** | **บังคับก่อน gen** ตรวจ prompt ภาพนิ่งและวิดีโอทุกครั้งไม่ให้เป็น AI slop |
 | **video-slop-check** | **บังคับก่อนตัดต่อ** ตรวจคลิปทีละช็อต ทุกคลิปต้องผ่าน |
@@ -86,7 +86,7 @@ Mali นั่งฝั่งหน้าต่าง Fah นั่งตรง�
 
 ## Knowledge Base
 
-Skill pack มี reference files 51 ไฟล์ ครอบคลุม:
+Skill pack มี reference files 52 ไฟล์ ครอบคลุม:
 
 | หมวด | เนื้อหา |
 |---|---|
@@ -100,7 +100,7 @@ Skill pack มี reference files 51 ไฟล์ ครอบคลุม:
 | **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density, model matrix |
 | **Rules** | กฎกลาง 17 ข้อ, รายการ AI slop 12 แบบพร้อมตัวอย่างผิดและถูก |
 | **Screenwriting** | story structure, character bible, location & prop bible, scene writing, dialogue, genre, twists & foreshadowing, handoff format |
-| **Directing** | แบบซีน 9 แบบ, แบบช็อต 7 แบบ, scene design, blocking & staging patterns, performance direction (Weston + Laban), pacing & transitions |
+| **Directing** | master storyboard, แบบซีน 9 แบบ, แบบช็อต 7 แบบ, scene design, blocking & staging patterns, performance direction (Weston + Laban), pacing & transitions |
 | **Sound** | native audio vs post, sound design layers, foley matching, ambience, music, AI sound tools |
 
 ## Model Adapters
@@ -146,8 +146,8 @@ clvr-film/
 │   ├── prompt-slop-check/            ← ด่านก่อน gen: ตรวจ prompt ทุกครั้ง
 │   └── video-slop-check/             ← ด่านก่อนตัดต่อ: ตรวจคลิปทุกคลิป
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
-├── references/                       ← ฐานความรู้ 51 ไฟล์
-├── scripts/                          ← เครื่องมือ (storyboard, palette extraction, plan validation, production gate, slop check)
+├── references/                       ← ฐานความรู้ 52 ไฟล์
+├── scripts/                          ← เครื่องมือ (palette extraction, plan validation, production gate, slop check)
 ├── assets/                           ← SVG assets
 ├── agents/openai.yaml                ← OpenAI agent config
 ├── LICENSE                           ← MIT
@@ -187,9 +187,6 @@ python3 scripts/validate_shot_plan.py plan.json
 
 # ด่านบังคับก่อน gen งาน 2 คลิปขึ้นไป
 python3 scripts/production_gate.py project.json   # เริ่มจาก examples/production-project.json
-
-# master storyboard: ทั้งเรื่องเป็นภาพในหน้าเดียว
-python3 scripts/storyboard.py project.json storyboard.html
 
 # ดูทั้งเรื่องเป็นข้อความ หาแบบซีนที่ซ้ำ
 python3 scripts/production_gate.py project.json --board

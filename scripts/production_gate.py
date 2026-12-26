@@ -279,7 +279,7 @@ class Gate:
         self.fails, self.holds, self.claims, self.states = [], [], [], {}
         self.patches, self.hashes, self.kit, self.plan = {}, {}, "", []
         self.stills, self.cuts, self.undesigned = [], [], []
-        self.pictures, self.setups, self.unseen = [], {}, []
+        self.pictures, self.setups, self.unseen = [], {}, False
 
     def look(self, clip):
         """Color rule of this place, or the one for the whole film."""
@@ -616,13 +616,16 @@ class Gate:
         pattern = text(chosen.get("pattern"))
         if pattern and pattern not in SCENES and not re.match(r"custom: *\S.{7,}", pattern):
             self.fail(cid, 12, f"แบบซีนต้องเป็น {', '.join(SCENES)} หรือ \"custom: เหตุผล\"")
-        blank = [n for n, s in enumerate(clip.get("shots") or [], 1) if isinstance(s, dict) and not (s.get("draft") or s.get("keyframe"))]
-        if blank or not clip.get("shots"):
-            self.unseen.append(f"{cid} ช็อต {', '.join(map(str, blank)) or 'ทั้งหมด'}")
-        if blank or not clip.get("shots") or not pattern or not quote(chosen.get("ok")):
+        master = self.data.get("storyboard") if isinstance(self.data.get("storyboard"), dict) else {}
+        try:
+            with Image.open(self.folder / text(master.get("file"))) as im:
+                im.verify()
+        except (OSError, ValueError, SyntaxError):
+            self.unseen = True
+        if self.unseen or not pattern or not quote(master.get("ok")):
             self.undesigned.append(cid)
         else:
-            self.claim(cid, "เลือกแบบซีนและใบช็อต", chosen["ok"])
+            self.claim(cid, "เลือกจาก master storyboard", master["ok"])
 
     def staging(self, clip, cid):
         people, prompt = clip.get("staging"), text(clip.get("prompt")).lower()
@@ -877,10 +880,9 @@ def main():
     waiting = bool(gate.holds) or not group["ready"] and len(group["ok"]) < len(gate.states)
     verdict, exit_code = ("FAIL", 1) if gate.fails else ("HOLD", 3) if waiting else ("PASS", 0)
     if gate.unseen:
-        step = (f"ทำภาพร่างของ {gate.unseen[0]} ใส่ใน shots[].draft แล้วรัน storyboard.py ให้ user เห็นภาพก่อนเลือกแบบซีน")
+        step = "ทำ master storyboard แผ่นเดียวเห็นทั้งเรื่อง ใส่ใน storyboard.file แล้วส่งให้ user ดู ห้ามเขียน prompt วิดีโอก่อน"
     elif gate.undesigned:
-        step = (f"เสนอแบบซีน 3 แบบที่ต่างกันสำหรับ {gate.undesigned[0]} พร้อมใบช็อต ให้ user เลือก ใส่ใน designs "
-                "ห้ามเขียน prompt ต่อก่อนเลือก")
+        step = "ให้ user ดู master storyboard แล้วเลือก ใส่คำพูดจริงใน storyboard.ok และแบบซีนใน designs ห้ามเขียน prompt วิดีโอก่อน"
     elif gate.fails:
         step = f"แก้ {gate.fails[0][0]} กฎ {gate.fails[0][1]} ก่อน แล้วรันใหม่ ห้าม gen และห้ามส่ง prompt"
     elif gate.holds:

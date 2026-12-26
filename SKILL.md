@@ -30,7 +30,7 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 ## Pipeline
 
 ```
-Brief → Screenwriter → ภาพร่าง → master storyboard ★ → ภาพนิ่ง ★ → Cinematography
+Brief → Screenwriter → master storyboard ★ → ภาพนิ่ง ★ → Cinematography
       → prompt-slop-check → gen → video-slop-check → ตัดต่อ
 ```
 
@@ -39,7 +39,7 @@ Brief → Screenwriter → ภาพร่าง → master storyboard ★ → �
 ## Shared resources
 
 - `references/` — knowledge base (camera, lens, film, lighting, color, composition, prompts, screenwriting)
-- `scripts/` — read-only tools (`extract_palette.py`, `validate_shot_plan.py`, `storyboard.py`, `production_gate.py`, `slop_check.py`)
+- `scripts/` — read-only tools (`extract_palette.py`, `validate_shot_plan.py`, `production_gate.py`, `slop_check.py`)
 - `assets/` — SVG assets
 
 ## Routing

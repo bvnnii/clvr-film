@@ -40,7 +40,7 @@ clvr-screenwriter → clvr-director → (master storyboard) → clvr-cinematogra
 | ขั้น | Skill | ทำอะไร |
 |---|---|---|
 | 1 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat sheet ส่ง YAML handoff |
-| 2 | **clvr-director** | เสนอแบบซีน 3 แบบพร้อมภาพร่าง ทำ master storyboard ให้เลือกจากภาพ แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
+| 2 | **clvr-director** | ทำ master storyboard แผ่นเดียวให้เลือกจากภาพ แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
 | 3 | **clvr-cinematography** | วางมุมกล้อง แสง สี เขียน shot prompt เช็ก continuity |
 
 ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้:

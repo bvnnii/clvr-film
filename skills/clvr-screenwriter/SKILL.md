@@ -155,4 +155,4 @@ Load: [dialogue-patterns.md](../../references/screenwriting/dialogue-patterns.md
 2. ใช้ `beats[].visual_anchor_en` เป็นฐานของ shot description
 3. ใช้ `scenes[].setting` กำหนด lighting + geography
 4. ตรวจ `continuity_notes` ทุกจุด
-5. แปลง beat → shot prompt ตาม target model adapter
+5. เขียน prompt วิดีโอท้ายสุด หลัง user เลือกจาก [master storyboard](../../references/directing/master-storyboard.md) ที่ [director](../clvr-director/SKILL.md) ทำ และเลือกภาพนิ่งแล้ว ไม่ใช่ 1 beat ต่อ 1 ช็อต

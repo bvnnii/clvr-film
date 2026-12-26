@@ -41,7 +41,6 @@
 ```bash
 python3 scripts/production_gate.py project.json
 python3 scripts/production_gate.py project.json --board               # ทั้งเรื่องในหน้าเดียว ใช้ได้ก่อนมี prompt
-python3 scripts/storyboard.py project.json storyboard.html           # master storyboard เป็นภาพ ให้ user ดูก่อนเลือก
 python3 scripts/production_gate.py project.json --sheet compare.png   # ภาพเทียบให้ user ดู
 ```
 
@@ -49,13 +48,13 @@ python3 scripts/production_gate.py project.json --sheet compare.png   # ภา�
 |---|---|
 | ทุกผล | ทำตามบรรทัด **NEXT** ข้อเดียว แล้วรันใหม่ ห้ามข้ามไปขั้นอื่น |
 | **PASS** | ส่งหรือ gen **เฉพาะคลิปในบรรทัด READY** |
-| **HOLD** | ทำภาพร่าง เสนอแบบซีน ทำ keyframe ที่ขาด หรือถาม user ตามที่แจ้ง แล้วรอ |
+| **HOLD** | ทำ master storyboard ทำ keyframe ที่ขาด หรือถาม user ตามที่แจ้ง แล้วรอ |
 | **FAIL** | แก้ทุกข้อ แล้วรันใหม่ ห้ามส่ง prompt |
 | รันไม่ได้ | **หยุด** บอก user ว่ารันไม่ได้เพราะอะไร ส่งได้แค่ร่างที่ขึ้นหัวว่า `ร่าง — ยังไม่ผ่านด่าน ห้าม gen` |
 
 ลำดับที่ด่านปล่อยงาน:
 
-0. **ภาพร่างครบทุกช็อต** user ดู master storyboard แล้วเลือกแบบซีนและใบช็อต → ทำภาพนิ่งจริงให้ user เลือก → **เขียน prompt วิดีโอจากภาพที่เลือก** → prompt-slop-check ผ่าน
+0. user เลือกจาก [master storyboard](directing/master-storyboard.md) แผ่นเดียว → ทำภาพนิ่งจริงของแต่ละช็อตให้ user เลือก → **ท้ายสุดของ pre-production** จึงเขียน prompt วิดีโอจากภาพที่เลือก → prompt-slop-check ผ่าน
 1. คลิปแรกคลิปเดียว gen 3 takes ด้วย prompt เดิม แล้วเลือก (นับเป็น `attempts` หนึ่งรอบ)
 2. user อนุมัติคลิปแรก คลิปนี้เป็นตัวตั้งสีของสถานที่นั้น สถานที่ที่มีโทนของตัวเองใช้คลิปแรกของที่นั้น และต้องอนุมัติก่อนคลิปอื่นในที่เดียวกัน
 3. คลิปที่สองคลิปเดียว สีต้องตรงและ user อนุมัติ

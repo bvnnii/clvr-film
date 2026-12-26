@@ -30,7 +30,8 @@ Sources: [StudioBinder — Blocking and Staging](https://www.studiobinder.com/bl
 
 | File | โหลดเมื่อ |
 |---|---|
-| [scene-patterns.md](../../references/directing/scene-patterns.md) | **เริ่มที่นี่เสมอ** อ่านตาราง แล้วเปิดเฉพาะ 3 แบบที่จะเสนอ |
+| [scene-patterns.md](../../references/directing/scene-patterns.md) | **เริ่มที่นี่เสมอ** อ่านตาราง แล้วเปิดเฉพาะแบบที่น่าจะใช่ |
+| [master-storyboard.md](../../references/directing/master-storyboard.md) | **ทุกงานที่มีมากกว่า 1 ช็อต** ภาพแผ่นเดียวเห็นทั้งเรื่องให้ user เลือก |
 | [shot-patterns.md](../../references/directing/shot-patterns.md) | หลังเลือกแบบซีน ก่อนเขียน prompt — ใบช็อต จังหวะตัด ความยาว |
 | [scene-design.md](../../references/directing/scene-design.md) | **ทุก workflow ที่มีคนในช็อต** — จุดหัก ความต้องการ งานในมือ การเข้าฉาก สายตา |
 | [blocking-staging.md](../../references/directing/blocking-staging.md) | Full direction, Single scene — geometric patterns, movement, spatial power |
@@ -65,18 +66,18 @@ Director **ไม่ทำ**:
 
 ## ขั้นออกแบบ (ทำก่อนทุก workflow)
 
-**user ต้องเห็นภาพก่อนเลือก ห้ามให้เลือกจากข้อความอย่างเดียว** ส่วนที่เหลือ AI ทำเองจนถึงภาพนิ่งจริง **ห้ามเขียน prompt วิดีโอก่อนจบขั้นนี้**
+**user ต้องเห็นทั้งเรื่องเป็นภาพแผ่นเดียวก่อนเลือก** ห้ามให้เลือกจากข้อความ และ**ห้ามเขียน prompt วิดีโอในขั้นนี้** มันอยู่ท้ายสุดของ pre-production
 
-1. **Scene design:** เลือก 3 แบบจากคนละแถวใน [แบบซีน](../../references/directing/scene-patterns.md) แบบละ 2 บรรทัด คือจุดหัก และใครมีอำนาจตอนจบ **พร้อมภาพร่างแบบละ 1 ภาพ** วางเทียบกัน บอกแบบที่แนะนำพร้อมเหตุผลและข้อเสีย
-2. **Shot design:** แตกแบบที่ user เลือกเป็น[ใบช็อต](../../references/directing/shot-patterns.md) ช็อตละบรรทัด แล้วทำ**ภาพร่างทุกช็อต**ตาม[วิธีทำภาพร่าง](../../references/prompts/reference-sheets.md#ภาพร่างสำหรับ-storyboard) ใส่ใน `shots[].draft`
-3. **Master storyboard:** รัน `python3 scripts/storyboard.py project.json storyboard.html` แล้วส่งหน้านี้ให้ user เห็นทั้งเรื่องเป็นภาพ พร้อมเวลา สิ่งที่เห็น มุมกล้อง และฉากหลังที่ซ้ำ บอกจุดที่อ่อนที่สุดก่อนถาม
-4. **user ขีดซีนหรือช็อตที่ไม่เอา** ทำภาพร่างใหม่เฉพาะตัวนั้น พอใจแล้วคัดคำพูดจริงลง `designs[].ok` ถ้า user บอกให้เลือกแทน ให้คัดประโยคนั้น
-5. **หลายซีน** ใส่ `scene`, `design` และ `shots` (`size`, `seconds`, `reveals`, `cut`) ของทุกซีน รัน `production_gate.py project.json --board` เพื่อหาแบบซีนหรือความยาวที่ซ้ำกัน แก้ก่อนทำภาพร่าง
+1. **คิดวิธีเล่าของแต่ละซีน** หยิบจาก [แบบซีน](../../references/directing/scene-patterns.md) และ[แบบช็อต](../../references/directing/shot-patterns.md) เลือกแบบที่ดีที่สุดเอง ไม่ต้องถาม user ทีละซีน
+2. **ทำ [master storyboard](../../references/directing/master-storyboard.md) แผ่นเดียว** gen ครั้งเดียว เห็นทั้งเรื่อง
+3. **ส่งภาพให้ user** พร้อมบอกช่องที่อ่อนที่สุดและเพราะอะไร
+4. **user บอกช่องที่ไม่เอา** แก้คำสั่งของช่องนั้น แล้ว gen ทั้งแผ่นใหม่ พอใจแล้วคัดคำพูดจริงลง `storyboard.ok`
 
 โปรเจกต์ที่มีเรื่องอยู่แล้ว ออกแบบวิธีเล่าได้ แต่ห้ามเปลี่ยนเหตุการณ์ ถ้าแบบที่เสนอต้องเปลี่ยน ให้บอกตรงๆ
 
 ```json
-"designs": {"D1": {"title": "มื้อแรก", "change": "เริ่มด้วยกลัวถูกจับได้ จบด้วยรู้ว่าเขารู้แล้ว", "pattern": "heard_first", "poster": "S03-poster.png", "ok": "คำพูดจริงของ user"}}
+"storyboard": {"file": "master-storyboard.png", "ok": "คำพูดจริงของ user"},
+"designs": {"D1": {"pattern": "heard_first"}}
 ```
 
 ## Workflow: Full direction
@@ -199,7 +200,7 @@ Sources: [MasterClass — How to Block a Scene](https://www.masterclass.com/arti
 
 ## Quality gate
 
-- [ ] เสนอแบบซีน 3 แบบที่จุดหักต่างกัน และ user เลือกแล้วก่อนเขียน prompt
+- [ ] user เห็น master storyboard แผ่นเดียวทั้งเรื่องและเลือกแล้ว ก่อนเขียน prompt วิดีโอ
 - [ ] ทุก beat ที่มีคนมี `turn`, ความต้องการ และงานในมือ
 - [ ] ทุก beat ที่มีตัวละคร 2+ คนมี `spatial_relationship`
 - [ ] ทุกตัวละครที่เคลื่อนที่มี start + end position
