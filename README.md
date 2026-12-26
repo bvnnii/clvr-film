@@ -94,7 +94,7 @@ Skill pack มี reference files 51 ไฟล์ ครอบคลุม:
 | **Lens** | โปรไฟล์เลนส์ (รวมวินเทจ), ฟิลเตอร์ (diffusion, streak, split diopter), focal length, optical imperfections, skin & material realism, anti-AI tells |
 | **Film** | ฟิล์ม motion picture, still (รวม Kodachrome), print (รวม Technicolor), digital simulation, ฟอร์แมตย้อนยุค (VHS, MiniDV, Super 8, CCTV) |
 | **Lighting** | เทคนิคแสง, day for night, atmospheric perspective (depth haze) |
-| **Color** | วิเคราะห์ palette จากภาพ reference, ล็อกสีให้เหมือนกันทั้งเรื่อง |
+| **Color** | วิเคราะห์ palette จากภาพ reference, ล็อกสีต่อสถานที่ ให้ทุกคลิปในที่เดียวกันตรงกัน |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต, แบบให้คะแนนคลิปที่ gen แล้ว |
 | **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density, model matrix |
