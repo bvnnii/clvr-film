@@ -93,6 +93,7 @@ SLOP_CHECKS = ("empty_shot", "camera_drift", "sourceless_light", "anywhere_place
 STILL_CHECKS = ("empty_shot", "sourceless_light", "anywhere_place", "dead_people", "plastic", "stock_face", "flat_space")
 OWN_PROOF = ("anywhere_place", "plastic", "flat_space", "vacuum_sound")   # the rest is read from other fields
 PEOPLE_CHECKS = ("dead_people", "plastic", "stock_face")
+SHEET = ("does", "turn", "moves", "seat", "light", "cut")     # scene-design.md, in the order they are decided
 SCENES = ("object", "traces", "heard_first", "looks", "two_sides", "watcher", "unsure_hand", "hide_in_sight",
           "let_go")   # references/directing/scene-patterns.md
 SIZE_ORDER = dict(ECU=0, CU=1, INSERT=1, MCU=2, MS=3, MWS=4, WS=5, EWS=6)
@@ -224,6 +225,12 @@ def board(data):
         name = shape([pick(s, "size") for s in shots])
         rows.append((pattern, name))
         print(f"{clips[0].get('id')}-{clips[-1].get('id')}  ฉาก {scene or '-'}  แบบซีน {pattern}  แบบช็อต {name}")
+        sheet = (data.get("designs") or {}).get(design) or {}
+        if isinstance(sheet.get("from"), dict):
+            print(f"   จาก {text(sheet['from'].get('scene')) or '-'}: {text(sheet['from'].get('take')) or '-'}")
+        for key in SHEET:
+            if text(sheet.get(key)):
+                print(f"   {key:5} {text(sheet[key])}")
         for n, s in enumerate(shots, 1):
             lengths.append(s.get("seconds") or 0)
             why = text((s.get("cut") or {}).get("why")) if isinstance(s.get("cut"), dict) else ""
@@ -279,7 +286,7 @@ class Gate:
         self.fails, self.holds, self.claims, self.states = [], [], [], {}
         self.patches, self.hashes, self.kit, self.plan = {}, {}, "", []
         self.stills, self.cuts, self.undesigned = [], [], []
-        self.pictures, self.setups, self.unseen = [], {}, False
+        self.pictures, self.setups, self.unseen, self.blank = [], {}, False, []
 
     def look(self, clip):
         """Color rule of this place, or the one for the whole film."""
@@ -616,13 +623,20 @@ class Gate:
         pattern = text(chosen.get("pattern"))
         if pattern and pattern not in SCENES and not re.match(r"custom: *\S.{7,}", pattern):
             self.fail(cid, 12, f"แบบซีนต้องเป็น {', '.join(SCENES)} หรือ \"custom: เหตุผล\"")
+        real = chosen.get("from") if isinstance(chosen.get("from"), dict) else {}
+        source = text(real.get("source"))
+        found = re.match(r"https?://[^\s/]+\.[^\s/]+/\S", source) or source and (self.folder / source).is_file()
+        blank = [f"from.{k}" for k in ("scene", "take") if len(text(real.get(k))) < 8] + ([] if found else ["from.source"]) + \
+            [k for k in SHEET if len(text(chosen.get(k))) < 8]
+        if not pattern or blank:
+            self.blank.append(f"{cid} ({text(clip.get('design')) or 'ไม่มี design'}): {', '.join(blank) or 'pattern'}")
         master = self.data.get("storyboard") if isinstance(self.data.get("storyboard"), dict) else {}
         try:
             with Image.open(self.folder / text(master.get("file"))) as im:
                 im.verify()
         except (OSError, ValueError, SyntaxError):
             self.unseen = True
-        if self.unseen or not pattern or not quote(master.get("ok")):
+        if self.unseen or blank or not pattern or not quote(master.get("ok")):
             self.undesigned.append(cid)
         else:
             self.claim(cid, "เลือกจาก master storyboard", master["ok"])
@@ -879,7 +893,10 @@ def main():
     print(f"LOCKED: {', '.join(group['locked']) or '-'}")
     waiting = bool(gate.holds) or not group["ready"] and len(group["ok"]) < len(gate.states)
     verdict, exit_code = ("FAIL", 1) if gate.fails else ("HOLD", 3) if waiting else ("PASS", 0)
-    if gate.unseen:
+    if gate.blank:
+        step = (f"เปิดดูซีนจริงที่เป็นแบบ แล้วกรอกใบออกแบบซีนตาม references/directing/scene-design.md ขาด {gate.blank[0]} "
+                "ห้ามเขียน prompt ก่อน")
+    elif gate.unseen:
         step = "ทำ master storyboard แผ่นเดียวเห็นทั้งเรื่อง ใส่ใน storyboard.file แล้วส่งให้ user ดู ห้ามเขียน prompt วิดีโอก่อน"
     elif gate.undesigned:
         step = "ให้ user ดู master storyboard แล้วเลือก ใส่คำพูดจริงใน storyboard.ok และแบบซีนใน designs ห้ามเขียน prompt วิดีโอก่อน"

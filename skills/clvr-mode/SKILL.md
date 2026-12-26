@@ -69,10 +69,10 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 
 ### ขั้น 2: Director
 
-อ่าน [clvr-director](../clvr-director/SKILL.md) เริ่มที่ **ขั้นออกแบบ**: ทำ **master storyboard** แผ่นเดียวเห็นทั้งเรื่อง ให้ user ดูและเลือกจากภาพ แล้วเพิ่มชั้นการกำกับลงใน YAML:
+อ่าน [clvr-director](../clvr-director/SKILL.md) เริ่มที่ **ขั้นออกแบบ**: หาซีนจริงเป็นแบบ กรอกใบออกแบบซีน 6 ข้อ แล้วทำ **master storyboard** แผ่นเดียวเห็นทั้งเรื่อง ให้ user ดูและเลือกจากภาพ แล้วเพิ่มชั้นการกำกับลงใน YAML:
 
 - เพิ่ม blocking — ตำแหน่ง world-space, ทิศหัน, spatial relationship
-- เพิ่ม performance — emotional note, delivery, tempo, physicality
+- เพิ่ม performance — ทำอะไรใส่กัน, delivery, tempo, physicality
 - เพิ่ม pacing — transitions ระหว่าง beat
 - Output: YAML handoff + direction layer
 
@@ -113,7 +113,7 @@ User brief
     │                                    │
     ▼                                    │
 [2. Director]                            │
-  scene + shot design                    │
+  ซีนจริงเป็นแบบ → ใบออกแบบ 6 ข้อ       │
   → master storyboard ★ user เลือก        │
   blocking + performance                 │
   pacing + transitions                   │

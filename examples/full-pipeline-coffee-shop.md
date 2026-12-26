@@ -109,7 +109,7 @@ beats:
       key_gesture: "นิ้วชี้แตะขอบหน้ากระดาษค้างไว้"
       key_gesture_en: "Index finger rests on page edge"
     performance:
-      emotional_note: "สงบแต่เหงา — ไม่ใช่เศร้า ไม่ใช่สุข แค่อยู่คนเดียว"
+      does: "ทำให้ตัวเองเลิกมองประตู"
       delivery: null
       tempo: medium-slow
       physicality: "ร่างกายนิ่ง เบา ไหล่ผ่อน ตาค่อยๆ เลื่อนขึ้น"
@@ -130,7 +130,7 @@ beats:
       key_gesture: "นิ้วโอบรอบแก้วเซรามิก สัมผัสอุ่น"
       key_gesture_en: "Fingers wrap around ceramic cup, feeling warmth"
     performance:
-      emotional_note: "ความอุ่นจากแก้ว = comfort เล็กๆ ในวันฝนตก"
+      does: "ยืดเวลาให้ตัวเอง ยังไม่ต้องกลับบ้าน"
       tempo: slow
       physicality: "มือเคลื่อนช้า press quality — strong, sustained, direct"
       physicality_en: "Slow hand movement, press quality — strong, sustained, direct"
@@ -150,7 +150,7 @@ beats:
       key_gesture: "มุมปากยกขึ้นเบาๆ ไม่ยิ้มกว้าง"
       key_gesture_en: "Corners of mouth lift gently, not a wide smile"
     performance:
-      emotional_note: "ยอมรับ — finding peace in solitude ไม่ใช่ happy ending ตื๊ด"
+      does: "ปล่อยให้เก้าอี้ตรงข้ามว่างได้"
       tempo: medium-slow
       physicality: "glide quality — light, sustained, direct ไหล่ผ่อนลงอีกนิด"
       physicality_en: "Glide quality — light, sustained, direct, shoulders settle slightly"

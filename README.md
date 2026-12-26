@@ -31,7 +31,7 @@
 | ลำดับ | ขั้น | Skill | คุณต้องทำอะไร |
 |---|---|---|---|
 | 1 | เขียนบท | `clvr-screenwriter` | |
-| 2 | ออกแบบซีนและช็อต ทำ master storyboard แผ่นเดียว | `clvr-director` | **ดูทั้งเรื่องเป็นภาพ แล้วเลือก** |
+| 2 | หาซีนจริงเป็นแบบ ออกแบบซีน 6 ข้อ ทำ master storyboard แผ่นเดียว | `clvr-director` | **ดูทั้งเรื่องเป็นภาพ แล้วเลือก** |
 | 3 | ทำภาพนิ่งจริงของช็อต | `clvr-cinematography` | **เลือกภาพนิ่ง** |
 | 4 | เขียน shot prompt จากภาพที่เลือก | `clvr-cinematography` | |
 | 5 | ตรวจ prompt ก่อน gen | `prompt-slop-check` | |

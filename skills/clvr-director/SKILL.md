@@ -52,7 +52,7 @@ Director **ทำ**:
 
 Director **ไม่ทำ**:
 - เขียนบทใหม่, เปลี่ยน dialogue → screenwriter
-- เลือกเลนส์, มุมกล้อง, แสง → DP ([clvr-cinematography](../clvr-cinematography/SKILL.md))
+- เลือกเลนส์ ขนาดภาพ การเคลื่อนกล้อง และไฟแต่ละดวง → DP โดยต้องรับใช้ `seat` กับ `light` ที่ director กำหนด ([clvr-cinematography](../clvr-cinematography/SKILL.md))
 - Generate ภาพ/วิดีโอ → AI tool
 
 ## Route the request
@@ -68,7 +68,7 @@ Director **ไม่ทำ**:
 
 **user ต้องเห็นทั้งเรื่องเป็นภาพแผ่นเดียวก่อนเลือก** ห้ามให้เลือกจากข้อความ และ**ห้ามเขียน prompt วิดีโอในขั้นนี้** มันอยู่ท้ายสุดของ pre-production
 
-1. **คิดวิธีเล่าของแต่ละซีน** หยิบจาก [แบบซีน](../../references/directing/scene-patterns.md) และ[แบบช็อต](../../references/directing/shot-patterns.md) เลือกแบบที่ดีที่สุดเอง ไม่ต้องถาม user ทีละซีน
+1. **ออกแบบทีละซีน** ตาม [scene design](../../references/directing/scene-design.md): หาซีนจริงที่เปิดดูได้มาเป็นแบบ แล้วตอบ 6 ข้อตามลำดับ ทำอะไรใส่กัน → จุดหัก → การย้ายที่ → ที่นั่งของคนดู → แสงและเงา → เหตุที่ตัด ใช้ [แบบซีน](../../references/directing/scene-patterns.md) และ[แบบช็อต](../../references/directing/shot-patterns.md) ช่วยคิด เลือกแบบที่ดีที่สุดเอง ไม่ต้องถาม user ทีละซีน
 2. **ทำ [master storyboard](../../references/directing/master-storyboard.md) แผ่นเดียว** gen ครั้งเดียว เห็นทั้งเรื่อง
 3. **ส่งภาพให้ user** พร้อมบอกช่องที่อ่อนที่สุดและเพราะอะไร
 4. **user บอกช่องที่ไม่เอา** แก้คำสั่งของช่องนั้น แล้ว gen ทั้งแผ่นใหม่ พอใจแล้วคัดคำพูดจริงลง `storyboard.ok`
@@ -77,7 +77,8 @@ Director **ไม่ทำ**:
 
 ```json
 "storyboard": {"file": "master-storyboard.png", "ok": "คำพูดจริงของ user"},
-"designs": {"D1": {"pattern": "heard_first"}}
+"designs": {"D1": {"pattern": "heard_first", "from": {"scene": "...", "source": "https://...", "take": "..."},
+  "does": "...", "turn": "...", "moves": "...", "seat": "...", "light": "...", "cut": "..."}}
 ```
 
 ## Workflow: Full direction
@@ -93,7 +94,7 @@ Director **ไม่ทำ**:
 
 ### 2. Design the scene, then add blocking per beat
 
-กรอก **ใบสั่งงานผู้กำกับ** ใน [scene design](../../references/directing/scene-design.md) ให้ครบก่อน ถ้าเขียน `turn` ไม่ได้ ให้กลับไปถาม screenwriter หรือ user ห้ามเติมท่าลอยๆ แทน
+แตก blocking จาก**ใบออกแบบซีน**ใน [scene design](../../references/directing/scene-design.md) ที่กรอกครบแล้ว ถ้าเขียน `turn` ไม่ได้ ให้กลับไปถาม screenwriter หรือ user ห้ามเติมท่าลอยๆ แทน
 
 เพิ่ม `blocking` field ในแต่ละ beat:
 
@@ -120,7 +121,7 @@ beats:
 
 ```yaml
     performance:
-      emotional_note: "เหนื่อยใจ ไม่ใช่เศร้า — resigned ไม่ใช่ depressed"
+      does: "ทำให้ตัวเองเลิกรอโทรศัพท์"
       delivery: null  # ไม่มี dialogue ใน beat นี้
       tempo: slow
       physicality: "ร่างกายหนัก ไหล่ตก แต่ไม่ห่อ"
@@ -131,7 +132,7 @@ beats:
 
 ```yaml
     performance:
-      emotional_note: "ตกใจแต่พยายามไม่แสดงออก"
+      does: "ทำให้เขาคิดว่าเธอแค่บังเอิญผ่านมา"
       delivery:
         character: nong-ploy
         how: "เสียงเบา ลังเล หายใจก่อนพูด"
@@ -193,7 +194,7 @@ Sources: [MasterClass — How to Block a Scene](https://www.masterclass.com/arti
 
 ## Performance direction rules
 
-1. **อารมณ์ไม่ใช่ผลลัพธ์.** บอก internal state ("ตกใจแต่พยายามซ่อน") ไม่ใช่ผลที่ต้องการ ("ทำหน้าตกใจ")
+1. **สั่งเป็นกริยาที่ทำใส่อีกคน ไม่ใช่อารมณ์.** "ถ่วงเวลาไม่ให้เธอเห็นจดหมาย" ไม่ใช่ "กังวล" หรือ "ทำหน้าตกใจ"
 2. **Delivery = how, not what.** Dialogue เขียนไว้แล้ว Director บอกวิธีพูด (เบา/ดัง, เร็ว/ช้า, ลังเล/มั่นใจ)
 3. **Physicality ที่กล้องเห็น.** "ไหล่ตก" ใช่ "รู้สึกเหนื่อย" ไม่ใช่
 4. **Tempo ต่อ beat.** slow / medium-slow / medium / medium-fast / fast
@@ -201,7 +202,7 @@ Sources: [MasterClass — How to Block a Scene](https://www.masterclass.com/arti
 ## Quality gate
 
 - [ ] user เห็น master storyboard แผ่นเดียวทั้งเรื่องและเลือกแล้ว ก่อนเขียน prompt วิดีโอ
-- [ ] ทุก beat ที่มีคนมี `turn`, ความต้องการ และงานในมือ
+- [ ] ทุกซีนมีใบออกแบบครบ และมีซีนจริงที่เปิดดูแล้วเป็นแบบ
 - [ ] ทุก beat ที่มีตัวละคร 2+ คนมี `spatial_relationship`
 - [ ] ทุกตัวละครที่เคลื่อนที่มี start + end position
 - [ ] `facing` ไม่ขัดกับ `spatial_relationship`

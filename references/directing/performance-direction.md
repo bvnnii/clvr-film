@@ -136,24 +136,20 @@ She hears the door behind her. Her hand stops on the page. After a short pause h
 
 แหล่ง: [awesome-seedance — dialogue performance](https://github.com/LearnPrompt/awesome-seedance/blob/main/docs/templates/en/dialogue-performance-beats.md) (awesome-seedance / goodcase.ai, CC BY 4.0; ดัดแปลงและเขียนใหม่)
 
-### Emotion → Action translation table
+### ห้ามแปลงอารมณ์เป็นท่าสำเร็จรูป
 
-สำหรับ reference เวลา Director ต้องแปลง emotional note เป็น prompt:
+โกรธ = กำหมัด, กลัว = ปิดปาก, เศร้า = บีบมือ คือท่าที่ใช้กับใครก็ได้ จึงออกมาเหมือนหุ่น ให้เริ่มจาก `does` ใน[ใบออกแบบซีน](scene-design.md#ใบออกแบบซีน) แล้วถามว่า **คนนี้ ในที่นี้ จะใช้ร่างกายทำสิ่งนั้นอย่างไร**
 
-| Emotion | Laban effort | Posture | Weight | Hand action | Tempo |
-|---|---|---|---|---|---|
-| Grief | Wring (strong, sustained, indirect) | hunched | heavy | wringing hands | slow |
-| Joy | Float (light, sustained, indirect) | upright, open | buoyant | palms open wide | medium-fast |
-| Rage | Punch (strong, sudden, direct) | rigid, forward-leaning | planted | clenched fists | fast |
-| Fear | Dab (light, sudden, direct) | shrunk, shoulders up | weightless | covers mouth | fast |
-| Love | Glide (light, sustained, direct) | tilted toward partner | rooted | reaches for hand | slow |
-| Resignation | Press (strong, sustained, direct) | slumped | heavy | presses palms on table | slow |
-| Anxiety | Flick (light, sudden, indirect) | tense, shifting | unsettled | fidgets with object | medium-fast |
-| Confidence | Glide (light, sustained, direct) | upright, broad | planted | hands at sides or open | medium |
+| ❌ จากอารมณ์ | ✅ จากสิ่งที่ทำใส่กัน |
+|---|---|
+| โกรธ → `clenched fists` | ทำให้เขาเลิกหัวเราะ → `she takes the glass out of his hand mid-sip and sets it down out of his reach` |
+| กลัว → `covers mouth` | ไม่ให้เขารู้ว่าอยู่ตรงนี้ → `she eases her weight off the creaking board, one hand flat on the wall` |
+| เศร้า → `wringing hands` | รั้งเธอไว้อีกนิด → `he picks up her other shoe and keeps holding it while she waits by the door` |
 
 ## Quality gate
 
 - [ ] Performance direction ใช้ observable physicality ไม่ใช่ emotion word เดี่ยวๆ
+- [ ] ทุกท่ามาจาก `does` ของซีนนี้ เอาไปใส่ซีนอื่นแล้วไม่เข้า
 - [ ] มี Laban effort quality อย่างน้อย weight + time เมื่อบอก "how"
 - [ ] AI prompt มี posture + weight + hand action (three-keyword rule)
 - [ ] ไม่เกิน 1 upper + 1 lower body action ต่อ 4-6s clip

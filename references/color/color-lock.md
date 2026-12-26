@@ -145,7 +145,7 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 | `start` / `end` | สภาพที่ต้องต่อกัน วลีใน `start` ต้องอยู่ใน prompt และต้องตรงกับ `end` ของคลิปก่อนในฉากเดียวกัน |
 | `camera_waiver` | user รับช็อตที่กล้องไม่ตรงแผนได้ ใส่คำพูดของ user |
 | `samples` | `seen` คือสิ่งที่ดูจากคลิปจริงแล้วเห็น ห้ามลอกจากแผน; หนึ่งรายการต่อหนึ่งช็อต ด่านหาจุดตัดเองและ FAIL ถ้าขาดช็อตไหน `regions` คือจุดเทียบสี `[x0, y0, x1, y1]` สัดส่วน 0-1 ใช้ชื่อเดียวกันทุกคลิป ช็อตที่ไม่มีจุดเทียบใส่ `{}` |
-| `designs` / `clips[].design` | แบบซีนที่ user เลือก `{"D1": {"pattern": "..."}}` หลายคลิปใช้ร่วมกันได้ `pattern` มาจาก [แบบซีน](../directing/scene-patterns.md) หรือ `custom: เหตุผล` |
+| `designs` / `clips[].design` | [ใบออกแบบซีน](../directing/scene-design.md#ใบออกแบบซีน) ต้องมี `pattern`, `from` (`scene`, `source`, `take`), `does`, `turn`, `moves`, `seat`, `light`, `cut` หลายคลิปใช้ร่วมกันได้ `pattern` มาจาก [แบบซีน](../directing/scene-patterns.md) หรือ `custom: เหตุผล` |
 | `still` | มีคนยืนนิ่งโดยตั้งใจ `{"why": "เหตุ", "moves": "วลีใน prompt ว่าอะไรยังขยับ"}` |
 | `prompt_slop` | 4 ข้อที่ต้องตอบเอง: `anywhere_place`, `plastic`, `flat_space`, `vacuum_sound` เป็นวลีจริงจาก prompt ไม่ซ้ำกัน ([prompt-slop-check](../../skills/prompt-slop-check/SKILL.md)) |
 | `slop` | ผลเช็ก [AI slop](../ai-slop.md) 12 ข้อของคลิปที่ gen แล้ว แต่ละข้อเป็น `{found, saw}` เจอข้อเดียวคือ FAIL |

@@ -50,6 +50,12 @@ PROOF = dict(empty_shot="until her hand stops", camera_drift="eases to a stop", 
 SLOP_CHECK = SCRIPT.parent / "slop_check.py"
 
 
+SHEET = {"from": {"scene": "Panic in the Streets, first scene", "source": "https://www.davidbordwell.net/blog/?p=32808",
+                  "take": "one body hides another until he steps aside"},
+         "does": "she hurries the guest inside", "turn": "starts as a welcome, ends caught", "moves": "from the gate bar to half a step back",
+         "seat": "beside the guest, outside the gate", "light": "gate lantern on her, the other in the dark", "cut": "none, we learn it with her"}
+
+
 class GateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -97,7 +103,7 @@ class GateTest(unittest.TestCase):
                                f"Light comes from the iron lanterns beside the gate. Hood down, gate closed. Turned toward the gate she trails a hand on the rail, her weight on the back heel, until her hand stops and her jaw tightens, her sleeve still swaying. A wet rail in the foreground is out of focus; her heel scrapes stone. {extra}", **more)
         self.p = dict(
             model="muse-video-2.0", can_continue=True, max_chars=10000, dominant="warm",
-            look_approved="เอาโทนอุ่น", storyboard=dict(file="garden.png", ok="เอาแบบนี้"), designs={"D1": dict(pattern="heard_first")}, color_lock=LOCK, locks={"MALI": MALI}, marks={"MALI": "small jade hairpin"},
+            look_approved="เอาโทนอุ่น", storyboard=dict(file="garden.png", ok="เอาแบบนี้"), designs={"D1": dict(SHEET, pattern="heard_first")}, color_lock=LOCK, locks={"MALI": MALI}, marks={"MALI": "small jade hairpin"},
             kit=dict(camera="ARRI ALEXA 35", lens="Cooke S4/i S35", filter="none"),
             lighting={"garden": "iron lanterns beside the gate", "gate": "iron lanterns beside the gate"},
             references=[dict(file="garden.png", role="location"), dict(file="key.png", role="keyframe")],
@@ -367,15 +373,30 @@ class GateTest(unittest.TestCase):
         self.blocked(lambda: self.add(0, "Unblinking, she holds her gaze to the final frame."))
 
     def test_no_design_no_video(self):
-        for change in (lambda: self.p.pop("designs"), lambda: self.p["storyboard"].update(ok=""),
-                       lambda: self.p["clips"][0].pop("design")):
+        for change, step in ((lambda: self.p.pop("designs"), "เปิดดูซีนจริง"), (lambda: self.p["storyboard"].update(ok=""), "ให้ user ดู master storyboard"),
+                             (lambda: self.p["clips"][0].pop("design"), "เปิดดูซีนจริง")):
             self.setUp()
             change()
             self.assertEqual(self.gate(), 3, self.out)
             self.assertEqual(self.ready, "READY: -")
-            self.assertIn("NEXT: ให้ user ดู master storyboard", self.out)
+            self.assertIn("NEXT: " + step, self.out)
         self.setUp()
         self.blocked(lambda: self.p["designs"]["D1"].update(pattern="pretty"))
+
+    def test_scene_sheet_must_be_complete(self):
+        for key in ("does", "turn", "moves", "seat", "light", "cut", "from"):
+            self.setUp()
+            self.p["designs"]["D1"].pop(key)
+            self.assertEqual(self.gate(), 3, self.out)
+            self.assertEqual(self.ready, "READY: -")
+            self.assertIn("NEXT: เปิดดูซีนจริง", self.out)
+            self.assertIn(key, self.out)
+
+    def test_scene_sheet_needs_a_source_that_can_be_opened(self):
+        for source, code in (("จำได้จากหนัง", 3), ("https://", 3), ("nothere.mp4", 3), ("garden.png", 0)):
+            self.setUp()
+            self.p["designs"]["D1"]["from"] = dict(SHEET["from"], source=source)
+            self.assertEqual(self.gate(), code, source + self.out)
 
     def test_menu_choice_as_a_plain_word(self):
         s = self.p["clips"][0]["shots"][0]
@@ -652,7 +673,7 @@ class GateTest(unittest.TestCase):
         self.assertNotIn("จบด้วย Dolly in เหมือน", self.out)
 
     def test_two_clips_ending_on_the_same_move(self):
-        self.p["designs"]["D2"] = dict(pattern="let_go", ok="เอา")
+        self.p["designs"]["D2"] = dict(SHEET, pattern="let_go")
         self.p["clips"][1]["design"] = "D2"
         for clip, size in zip(self.p["clips"], ("a", "b")):
             clip["shots"][-1]["move"] = {"pick": "Dolly in", "cue": "pushes in"}
