@@ -48,7 +48,7 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 | ข้อมูล | Default ได้? | ถาม? |
 |---|---|---|
 | Duration | ไม่ได้ — กระทบจำนวน beat | ถามถ้าไม่ระบุ |
-| AI model (Veo/Runway/Seedance/...) | ได้ — ใช้ core template | ไม่ถาม |
+| AI model (Veo/Runway/Seedance/...) | ได้ — ใช้ Seedance 2.5 | ไม่ถาม |
 | จำนวนช็อต | ได้ — คำนวณจาก duration | ไม่ถาม |
 | ความละเอียดของ prompt | ได้ — แบบละเอียด ([กติกา](../../references/prompts/length-and-density.md)) | ไม่ถาม; ใช้แบบสั้นเมื่อ user ขอหรือเพดานโมเดลบังคับ |
 | โทนภาพ / mood | ได้ — infer จากเนื้อเรื่อง | ไม่ถาม |

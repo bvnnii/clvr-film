@@ -1,6 +1,51 @@
-# Seedance 2.x — ByteDance model-specific prompts
+# Seedance 2.x — โครง prompt มาตรฐานของ skill pack
 
-Research snapshot: 2026-12-22. Read the [core templates](core.md) for scene locks and physical shot planning. Distinguish direct ModelArk/Volcengine from a host such as Runway; their settings, accepted assets, modes, and token labels can differ. The examples below are original planning examples, not rendered results.
+**ทุก prompt วิดีโอเขียนด้วยโครงนี้ก่อน** ไม่ระบุโมเดลให้ใช้ Seedance 2.5 โมเดลอื่นใช้โครงเดียวกัน แล้วปรับตาม[ตารางแปลง](model-matrix.md#4-แปลงจากมาตรฐาน-seedance) (เจ้าของงานเลือกเป็นมาตรฐาน 2026-12-26)
+
+## 0. โครงมาตรฐาน
+
+```text
+[N]-second [live-action / animated] [kind of film] sequence, [ratio], in [place] at [time]: [n] shots joined by hard cuts at exactly [t1] s, [t2] s and [t3] s.
+Look: shot on [camera], [lens] lens, [filter] filter; [cues]. Grade: [coarse / fine] film grain, [desaturated / muted / rich] colour, [hue] shadows, [hue] from [real source] as the only bright accent, [hue] [source] bokeh, natural skin texture, not a polished render.
+
+REFERENCES: [label] controls [one job only]; if it disagrees with [other label], follow [which]. [location label] controls the setting in every shot: [fixed things in it].
+STATE LOCK: [what stays the same in every shot: hood, door, props, outfit, who may appear]. Hard cuts only.
+LIGHT: [main source] is the main light on faces; [second source] is only [what it touches].
+DIRECTION: [what each person is doing to the other, as behaviour the camera can see].
+
+SHOT FLOW
+0-[t1]s - SHOT A, [size]: First frame: [seat of the viewer, height, distance, mm], [bodies as one picture], [the accent colour where it falls]. Camera: [one move, where it stops]. [0-2s] [action and what it causes]. [2-4s] [reaction]. Ending state: [what the next shot must match, what is still moving].
+[t1]-[t2]s - SHOT B, [size]: Hard cut. First frame: ...
+
+SOUND: [sounds tied to what is seen]. [music / speech rule].
+CONSTRAINTS: [only what really goes wrong: no text, one crown only, no extra people].
+FINAL TONE: [the two colours and the feeling again, one line].
+```
+
+| ส่วน | ทำไมต้องมี | มาจาก |
+|---|---|---|
+| โทนอยู่บรรทัดแรก แล้วย้ำบรรทัดท้าย | คู่มือให้บอกสไตล์ตอนเปิดและย้ำในโน้ตท้าย | [คู่มือ 2.5](https://docs.byteplus.com/docs/en/modelark/seedance-2-5-prompt-guide.md) |
+| **หลายช็อตใน gen เดียว** | gen เดียวคิดโทนครั้งเดียว | prompt 15 วินาที 4 ช็อตของเจ้าของงาน ซึ่งเจ้าของบอกว่าโทนดีมาก (เรายังไม่ได้ดูคลิป) |
+| สองสี สองหน้าที่: เงาสีหนึ่ง สว่างอีกสีเดียว | "warm" อย่างเดียวตีความได้กว้าง | prompt เดียวกัน |
+| แสงมีตัวหลักตัวเดียว ตัวรองบอกว่าแตะตรงไหน | กันแสงแย่งกันบนหน้า | prompt เดียวกัน |
+| `Ending state` | ช็อตถัดไปรับต่อได้ | prompt เดียวกัน |
+
+- **ย้ำสีในช็อต** บอกว่าสีเด่นตกตรงไหน เช่น `emerald shadow on one side of her face, gold bokeh behind` ไม่ใช่แค่ `lit from one side`
+- **ภาพสถานที่หนึ่งใบ** คุมฉากทุกช็อตใน gen และสีในภาพต้องตรงกับที่เขียน
+- **แนบสตอรี่บอร์ดได้** ไม่เกิน 15 ช่อง เขียนว่า `Use it only as a guide for the order of the shots and the framing: panels 01-04 are shot A. The video never shows the sheet, its grid or its numbers.` ใช้แผ่นที่มีเฉพาะช็อตของ gen นั้น
+- **`DIRECTION`** มาจาก `does` ใน[ใบออกแบบซีน](../directing/scene-design.md#ใบออกแบบซีน) เขียนเป็นพฤติกรรมที่เห็น อย่าสั่งให้จ้องกล้อง ค้างสายตา หรือไม่กะพริบตา
+- อย่าเขียนอารมณ์เป็นเอฟเฟกต์ที่ตา คู่มือเตือนว่าอาจได้ตาเรืองแสง
+- โครงนี้ยังไม่ได้ทดสอบเทียบทีละส่วน จึงยังไม่รู้ว่าส่วนไหนช่วยมากสุด
+
+### รวมช็อตไว้ใน gen เดียว
+
+ช็อตที่ต่อกันและอยู่สถานที่เดียวกัน **รวมเป็น gen เดียว** จนเต็มความยาวที่ใช้ได้ผล เริ่มที่ 15 วินาที ใส่ใน `max_seconds` ของ `project.json` ช็อตละ 1 เหตุการณ์หลัก
+
+- การทดสอบ Muse Video 2.0 ของ [OpenArt](https://openart.ai/blog/muse-video-2-prompt-guide/): 3 ช่วงใน 20 วินาทีและ 5 ช่วงใน 30 วินาทีมาครบตามลำดับ แต่พอแยกคลิป เสื้อเปลี่ยนสีทั้งที่ข้อความเหมือนกัน
+- แยก gen ได้เมื่อมีเหตุ เช่น บทพูดต้องลองหลาย take หรือท่ายากที่ทำคลิปทั้งก้อนเสีย เขียนเหตุใน `split_why`
+- ช็อตหนึ่งเสีย ให้ตัดช็อตที่ดีไปใช้ แล้ว gen เฉพาะช่วงนั้นใหม่โดยใช้คลิปเดิมเป็นตัวตั้งสี
+
+Research snapshot: 2026-12-22. The sections below are Seedance-specific facts. Read the [core templates](core.md) for other modes (stills, first/last frame, corrections). Distinguish direct ModelArk/Volcengine from a host such as Runway; their settings, accepted assets, modes, and token labels can differ. The examples below are original planning examples, not rendered results.
 
 ## 1. Choose model, host and mode
 | Version / host | Documented ordinary generation duration | Distinctive settings |
@@ -36,15 +81,8 @@ Use plain natural language with concrete detail ([length and density](length-and
 [Camera movement and subject action in chronological order, ending state.]
 [Speaker and verbatim dialogue; sound or silence if supported.]
 ```
-**Reference-to-video / multi-shot**
-```text
-[Goal and duration.]
-[Actual image/video/audio labels and roles: appearance only, set layout, movement only, voice, etc.]
-[Global continuity: positions, wardrobe, props, world-space light, grade.]
-0–[t1]s: [framing, camera path, action, dialogue, contact end.]
-[t1]–[t2]s: [cut or continuation, next view, correct entry and end states.]
-[End interval: action settles, sound and relevant invariants.]
-```
+**Reference-to-video / multi-shot:** use the [standard format](#0-โครงมาตรฐาน).
+
 Time intervals and exact cut cues are planned timing, not frame guarantees. Maintain total time and realistic dialogue/action pacing; use shorter clips if the sequence is overloaded.
 
 ## 3. Referencing and keyframes
@@ -62,18 +100,29 @@ Hypothetical mapping: @Video 1 = approved gray camera blockout; @Image 1 = chara
 ```
 Check whether the blockout route is physically playable with the café assets; if not reconcile inputs before using.
 
-## 5. Multi-shot example — MAYBEE café, 15 seconds
-Hypothetical approved mapping: @Image 1 Mali, @Image 2 Fah, @Image 3 café layout. These names are sample labels, not evidence of uploads. North/south seats, east aisle and west rainy window are staging assumptions; adapt to actual layout. Runway 2.6 References, 15s.
+## 5. Worked example in the standard format — café, 15 seconds
+
+Hypothetical mapping, not rendered: @Image 1 Mali, @Image 2 Fah, @Image 3 the café. What they do: Mali stalls so Fah will stay; Fah hides that she has already decided.
+
 ```text
-A restrained Bangkok romance scene. Use @Image 1 for Mali's identity and wardrobe; @Image 2 for Fah's; @Image 3 for the café geometry and furniture. Mali sits north, Fah south, facing each other. Both hands rest apart beside the open book. Camera viewpoints remain east of the conversation axis. Diffuse rainy daylight comes from the west window, natural skin, muted cool green background and soft contrast.
+15-second live-action drama sequence, 16:9, in a narrow book café on a rainy evening: three shots joined by hard cuts at exactly 6 s and 10 s.
+Look: shot on ARRI ALEXA 35, Cooke S4/i S35 lens; gentle highlight roll-off with readable tonal detail in the shadows; natural facial detail and gentle tonal transitions. Grade: fine film grain, muted colour, deep green shadows, amber from the one table lamp as the only bright accent, amber lamp bokeh, natural skin texture, not a polished render.
 
-0–5s: Eye-level medium close-up of Mali from the southeast aisle. She looks at Fah and says softly in Thai: "อยู่ต่ออีกหน่อยได้ไหม". She waits, blinks once and draws a small breath; hands stay apart.
-5–10s: Cut to a close tabletop insert from the east. Fah reaches gently with her right hand and rests it over Mali's left. Natural touch and settling fingers; the book stays open.
-10–15s: Cut to an eye-level close-up of Fah from the northeast aisle. She looks toward Mali and smiles faintly, silent. Their joined hands remain together below frame.
+REFERENCES: @Image 1 controls Mali's face, hair and clothes only. @Image 2 controls Fah's face, hair and clothes only. @Image 3 controls the setting in every shot: walnut table, one brass lamp, tall window with rain, dark shelves.
+STATE LOCK: Fah's coat stays on. The book stays open under Mali's hand until shot C. Only Mali and Fah appear. Hard cuts only.
+LIGHT: the brass lamp is the main light on faces; the window is only a dim edge on hair and glass.
+DIRECTION: Mali keeps finding reasons for the table to need two people; Fah answers with her body already turned to the door.
 
-Rain and soft room tone; no extra speech, music or subtitles. Keep the same world-space window position and contact state between cuts.
+SHOT FLOW
+0-6s - SHOT A, MEDIUM TWO-SHOT: First frame: from behind Fah's coat at seated height, two metres away, 50mm; Mali leans across the table into the lamplight while Fah sits sideways on her chair, one boot out in the aisle. Camera: locked. [0-3s] Mali slides the open book toward Fah and turns it to face her; the page corner catches on a cup and she frees it with her thumb. [3-6s] Fah's knee swings back under the table before she looks down, and her hand comes out of her coat pocket. Ending state: Fah half turned in, one hand on the table edge, coffee still rocking in the cup.
+6-10s - SHOT B, INSERT: Hard cut. First frame: 85mm across the page at table height, amber on the paper, green dark behind. Camera: one short push along the page, stopping at the hands. [6-8s] Fah's finger follows a line of print, slows and leaves it. [8-10s] Mali's hand arrives at the same line a beat late and flattens the page instead of touching her. Ending state: two hands a finger's width apart, the page lifting at its corner.
+10-15s - SHOT C, WIDE: Hard cut. First frame: 35mm from outside the wet window, both small behind running water, the lamp the one bright shape. Camera: locked. [10-12s] Fah stands, and Mali shuts the book on her own hand. [12-15s] Fah stops with her sleeve on the chair back, her weight still toward the door; Mali has not let go of the book. Ending state: one standing, one seated, rain crossing them, Fah's sleeve sliding slowly off the chair.
+
+SOUND: rain on glass, the scrape of the cup, the thud of the cover, chair legs on boards. No music, no speech.
+CONSTRAINTS: no on-screen text, no other customers.
+FINAL TONE: green dark, one amber lamp, a goodbye that keeps finding something to do.
 ```
-Inspect whether it actually keeps all three cuts, uses the correct speaker and preserves hand contact.
+Inspect whether it keeps all three cuts, the hands stay separate in shot B, and the coat stays on.
 
 ## 6. Editing and extension
 - Select correct Edit mode and the source video. Explicitly request a local change rather than a new clip. Example: `In the tabletop insert of @Video 1, replace only the mug with the ceramic mug from @Image 1. Keep the hand contact, book, existing framing and dialogue.` Set source-matching length/ratio per actual API or UI; check geometry and original audio after editing.

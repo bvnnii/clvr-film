@@ -14,8 +14,8 @@ import numpy as np
 from PIL import Image
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "production_gate.py"
-LOCK = ("Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. "
-        "Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure. Skin stays natural.")
+LOCK = ("Grade: coarse film grain, desaturated colour, deep green shadows, warm amber from the iron lanterns as the only bright accent, "
+        "amber lantern bokeh, natural skin texture.")
 KIT = ("Look: shot on ARRI ALEXA 35, Cooke S4/i S35 lens; gentle highlight roll-off with readable tonal detail in the shadows; "
        "natural facial detail and gentle tonal transitions.")
 MALI = "Mali wears an ivory silk dress and a small jade hairpin."
@@ -221,6 +221,36 @@ class GateTest(unittest.TestCase):
         change()
         self.assertEqual(self.gate(), 1, self.out)
 
+    def test_grade_must_name_every_part(self):
+        for part in ("coarse film grain, ", "desaturated colour, ", "deep green shadows, ", " as the only bright accent", "Grade: "):
+            self.setUp()
+            self.blocked(lambda: self.relock(self.p["color_lock"].replace(part, "")))
+
+    def test_grade_comes_first(self):
+        c = self.p["clips"][0]
+        self.blocked(lambda: c.update(prompt=c["prompt"].replace(LOCK + " ", "") + " " + LOCK))
+
+    def test_second_color_named_in_the_light_line_is_fine(self):
+        light = "warm lantern glow is the main light on faces, the moon only a cool blue light on the stone"
+        self.p["lighting"]["garden"] = light
+        for c in self.p["clips"][:3]:
+            c["prompt"] += f" {light}."
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_short_neighbours_belong_in_one_generation(self):
+        self.p["max_seconds"] = 20
+        self.assertEqual(self.gate(), 1, self.out)
+        self.assertIn("ทำเป็น gen เดียว", self.out)
+        for c in self.p["clips"][1:3]:
+            c["split_why"] = "บทพูดต้องลองหลาย take"
+        self.assertEqual(self.gate(), 0, self.out)
+
+    def test_render_backfires_on_muse_only(self):
+        self.add(0, "Not a polished render.")
+        self.assertEqual(self.gate(), 1, self.out)
+        self.p["model"] = "seedance-2.5"
+        self.assertEqual(self.gate(), 0, self.out)
+
     def test_one_letter_color_lock(self): self.blocked(lambda: self.relock("a"))
     def test_one_letter_character_lock(self): self.blocked(lambda: self.p["locks"].update(MALI="M"))
     def test_cool_moonlight(self): self.blocked(lambda: self.add(1, "Her shoulder catching cool moonlight."))
@@ -311,7 +341,7 @@ class GateTest(unittest.TestCase):
         self.gate_fails(14, lambda: self.p["clips"][0]["shots"][0].update(keyframe_prompt="Film still. Mali works the latch."))
 
     def cool_gate(self):
-        lock = LOCK.replace("warm", "cool").replace("gentle amber", "pale violet")
+        lock = LOCK.replace("warm amber", "cool violet").replace("amber", "violet")
         self.p["looks"] = {"gate": dict(dominant="cool", color_lock=lock, look_approved="สวนนี้เอาม่วงเย็น")}
         self.p["clips"][3]["prompt"] = self.p["clips"][3]["prompt"].replace(LOCK, lock)
 

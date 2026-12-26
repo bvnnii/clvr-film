@@ -57,7 +57,7 @@ For look bible and color extraction workflows, prompt mode does not apply.
 | Grok Imagine 1.5 | [Grok Imagine guide](../../references/prompts/grok-imagine.md) | Image tags start at 0; a pinned first frame shifts numbering. |
 | FLUX 3 / 3.1 Video | [FLUX Video guide](../../references/prompts/flux-video.md) | 3 and 3.1 take different inputs; 3.1 always has audio. |
 | LTX-2.5 | [LTX guide](../../references/prompts/ltx.md) | One paragraph; 48/50 fps available; no reference-to-video listed. |
-| Not specified or unknown | Core templates only | Plain descriptive language, no model-specific syntax. Suggest a model from the [matrix](../../references/prompts/model-matrix.md) only if asked or if the brief needs a specific capability. |
+| Not specified or unknown | [Seedance standard format](../../references/prompts/seedance.md#0-โครงมาตรฐาน), assume Seedance 2.5 | Every model starts from this format, then its row in the [conversion table](../../references/prompts/model-matrix.md#4-แปลงจากมาตรฐาน-seedance). Suggest another model from the [matrix](../../references/prompts/model-matrix.md) only if asked or if the brief needs a specific capability. |
 
 ### 4. Load references selectively
 

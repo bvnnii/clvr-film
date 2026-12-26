@@ -1,5 +1,7 @@
 # Prompt Templates & Preflight — ใช้ความรู้ทั้ง Bible
 
+**Video prompts start from the [Seedance standard format](seedance.md#0-โครงมาตรฐาน), whatever the model.** This file covers what it does not: stills, first/last frame, corrections and shot clauses.
+
 Use for shot prompts, still frames, storyboard panels, text/image/reference-to-video, first/last frame transitions, scene coverage, and targeted corrections. These templates are working structures, not universal special syntax, and are not mandatory word-for-word. Write **detailed prompts by default**; use compact ones only on request or when the model's text cap requires it. Detail describes what is in the shot, not extra events: follow [length and density](length-and-density.md) for the action budget, model caps and cut order. Never fill missing facts just to satisfy a field.
 
 ## Contents
@@ -86,12 +88,8 @@ If binding uses @ names, use only token format and actual asset names chosen by 
 
 ### F — Multi-shot generation / storyboard video
 Use only if the selected tool really supports the mode; otherwise give separate shot prompts and edit order. Specify planned timestamps using contiguous intervals, not unsupported command syntax. Each shot gets distinct camera angle/size, subject action, artifact continuity and cut type. Do not insert implicit edits in a requested one-take.
-```text
-Shared scene anchors: [identity/wardrobe/set/props/source light/look].
-0–[t1]s — Shot A: [entry, view, motion or static, action, exit].
-[t1]–[t2]s — Cut to Shot B: [state carried, new view, action, exit].
-[t2]–[total]s — Cut to Shot C: [state carried, new view, reaction or completion].
-```
+Write it in the [Seedance standard format](seedance.md#0-โครงมาตรฐาน), then apply the target model's [conversion](model-matrix.md#4-แปลงจากมาตรฐาน-seedance).
+
 If source storyboard grid attached as one reference, distinguish layout/panel order from actual single clip first frame. Don't animate all panels on a sheet simultaneously unless explicitly requested; extract/supply individual frames when needed.
 
 ### G — Correction / targeted edit

@@ -29,8 +29,7 @@ def check_prompt(args):
         raise ValueError("prompt ว่าง")
     if not args.still and not args.seconds:
         raise ValueError("ใส่ --seconds ความยาวคลิป หรือ --still ถ้าเป็นภาพนิ่ง")
-    bare = re.sub(r"Color lock:.*?(?=Look:|\n|$)|Look: [^\n.]*\.", " ", prompt)
-    fails = gate.slop_in(bare, args.seconds)
+    fails = gate.slop_in(re.sub(r"\b(?:Look|Grade): [^\n.]*\.", " ", prompt), args.seconds)
     keys = gate.STILL_CHECKS if args.still else gate.SLOP_CHECKS
     proof = json.loads(args.proof.read_text(encoding="utf-8")) if args.proof else None
     todo = [] if proof is None else gate.proof_gaps(proof, prompt, keys, not args.no_people)

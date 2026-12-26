@@ -97,7 +97,7 @@ Skill pack มี reference files 52 ไฟล์ ครอบคลุม:
 | **Color** | วิเคราะห์ palette จากภาพ reference, ล็อกสีต่อสถานที่ ให้ทุกคลิปในที่เดียวกันตรงกัน |
 | **Composition** | coverage patterns |
 | **Continuity** | ตรวจสอบความต่อเนื่องระหว่างช็อต, แบบให้คะแนนคลิปที่ gen แล้ว |
-| **Prompts** | core template + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density, model matrix |
+| **Prompts** | มาตรฐาน Seedance + adapters (Veo, Runway, Seedance, HappyWan, Muse Video, Kling, Gemini Omni, MiniMax H3, Grok Imagine, FLUX Video, LTX) + reference sheets, length & density, model matrix |
 | **Rules** | กฎกลาง 17 ข้อ, รายการ AI slop 12 แบบพร้อมตัวอย่างผิดและถูก |
 | **Screenwriting** | story structure, character bible, location & prop bible, scene writing, dialogue, genre, twists & foreshadowing, handoff format |
 | **Directing** | master storyboard, แบบซีน 9 แบบ, แบบช็อต 7 แบบ, scene design, blocking & staging patterns, performance direction (Weston + Laban), pacing & transitions |
@@ -119,7 +119,7 @@ Skill pack มี reference files 52 ไฟล์ ครอบคลุม:
 - **FLUX Video** (Black Forest Labs) — 3 / 3.1
 - **LTX** (Lightricks) — 2.5
 
-ไม่ระบุ model ก็ได้ — ระบบใช้ core template ที่ไม่ผูกกับ model ใดโดยเฉพาะ
+ไม่ระบุ model ก็ได้ — ระบบเขียนตาม **มาตรฐาน Seedance 2.5** แล้วแปลงให้โมเดลอื่นเมื่อระบุ
 
 ## หลักการออกแบบ
 

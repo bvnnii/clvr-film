@@ -30,16 +30,20 @@ MV ฉากสวนกลางคืน gen แยกสองคลิปด
 
 ## 3. ประโยค color lock
 
-บอก 5 อย่าง: ฝั่งที่คุมภาพ, เงา, ไฮไลต์, ความสว่าง, ผิว
+ใช้ประโยค `Grade:` ตาม[โครงมาตรฐาน](../prompts/seedance.md#0-โครงมาตรฐาน) บอก 5 อย่าง: **เกรน, ความสด, สีเงา, สีสว่างสีเดียวและมาจากไฟอะไร, ผิว** อยู่ต่อจากประโยค `Look:` ใน**บรรทัดแรกๆ** ของ prompt
 
 ```text
-Color lock: [warm / neutral / cool] overall image. Shadows are [hue], soft and readable. Highlights are [tint], limited to [actual sources]. [Low / medium / bright] exposure with [contrast]. Skin stays natural.
+Grade: [coarse / fine] film grain, [desaturated / muted / rich] colour, [hue] shadows, [hue] from [real source] as the only bright accent, [hue] [source] bokeh, natural skin texture, not a polished render.
 ```
 
 **ตัวอย่าง: กลางคืนโทนอุ่น**
 ```text
-Color lock: warm overall image at night. Shadows are deep neutral brown, soft and readable. Highlights are gentle amber, limited to the iron lanterns. Low-medium exposure with moderate contrast. Skin stays natural.
+Grade: coarse film grain, desaturated colour, emerald-green shadows, warm gold from the hanging lanterns as the only bright accent, creamy gold lantern bokeh, natural skin texture, not a polished render.
 ```
+
+- **เงากับแสงคนละสี** สีเดียวทั้งภาพ เช่น เงาน้ำตาลกับไฮไลต์อำพัน ออกมาแบนและตีความได้กว้าง
+- บอกลำดับแสงใน `lighting` ของสถานที่ ใส่ใน prompt คำต่อคำ เช่น `warm gold lantern glow is the main light on faces, the moon only a cool edge on hair and stone` สีรองที่อยู่ในประโยคนี้ไม่นับว่าสวนโทน
+- **Muse Video** ตัด `not a polished render` ออก
 
 มีพระจันทร์ในโทนอุ่นได้ แต่ให้เป็นวัตถุ ไม่ใช่แหล่งแสงหลัก:
 
@@ -53,8 +57,8 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 
 ```json
 "looks": {
-  "fire_garden": {"dominant": "warm", "look_approved": "คำพูดของ user", "color_lock": "Color lock: warm deep red image. ..."},
-  "mirror_pond": {"dominant": "cool", "look_approved": "คำพูดของ user", "color_lock": "Color lock: cool violet image. ..."}
+  "fire_garden": {"dominant": "warm", "look_approved": "คำพูดของ user", "color_lock": "Grade: ... ember-red shadows, warm fire orange from the braziers as the only bright accent ..."},
+  "mirror_pond": {"dominant": "cool", "look_approved": "คำพูดของ user", "color_lock": "Grade: ... ink-violet shadows, cool silver from the moon as the only bright accent ..."}
 }
 ```
 
@@ -88,12 +92,13 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 
 ```json
 {
-  "model": "muse-video-2.0",
+  "model": "seedance-2.5",
   "can_continue": true,
-  "max_chars": 10000,
+  "max_chars": null,
+  "max_seconds": 15,
   "dominant": "warm",
   "look_approved": "คำพูดจริงของ user ตอนเลือกโทน",
-  "color_lock": "Color lock: warm overall image at night. ...",
+  "color_lock": "Grade: coarse film grain, desaturated colour, ...",
   "kit": {"camera": "ARRI ALEXA 35", "lens": "Cooke Panchro/i Classic S35", "filter": "Black Pro-Mist"},
   "lighting": {"garden": "iron lanterns beside the gate"},
   "locks": {"MALI": "Mali from @Image1, ivory silk dress, small mole beneath her left eye."},
@@ -123,6 +128,7 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 
 | ช่อง | กติกา |
 |---|---|
+| `max_seconds` | ความยาวต่อ gen ที่ใช้ได้ผล ไม่ใส่ถือว่า 15 คลิปติดกันในสถานที่เดียวกันที่รวมแล้วไม่เกินนี้ต้องเป็น gen เดียว ยกเว้นใส่เหตุใน `clips[].split_why` ([รวมช็อต](../prompts/seedance.md#รวมช็อตไว้ใน-gen-เดียว)) |
 | `kit` | กล้อง เลนส์ ฟิลเตอร์ ชุดเดียวทั้งเรื่อง เลือกจาก [เมนู](../catalog.json) ด่านแปลงเป็นประโยค `Look:` ที่มีชื่อรุ่น ต้องอยู่ในทุก prompt เหมือนกันคำต่อคำ ห้ามปนรุ่นอื่น ชื่อกล้องช่วยบอกลักษณะภาพ **ยังไม่มีผลทดสอบว่าทำให้โทนตรงกันข้ามคลิป** จึงยังต้องมี `color_lock` |
 | `lighting` | แหล่งแสงหลักของแต่ละฉาก วลีนี้ต้องอยู่ในทุก prompt ของฉากนั้น |
 | `shots` | ทุกช็อต: `size`, `angle`, `move`, `rig`, `light` เขียนสั้นเป็นคำเดียวได้ เช่น `"size": "WS"` ด่านจะหาคำใน prompt เอง หรือเป็น `{pick, cue}` โดย `pick` มาจากเมนูและ `cue` คือคำที่ใช้จริงใน prompt บวก `mm`, `seconds`, `reveals`, `viewpoint` (วลีใน prompt ว่ากล้องอยู่ตรงไหน ไกลแค่ไหน), `keyframe` (ไฟล์ภาพนิ่งที่แนบใน `labels`), `keyframe_prompt` (prompt ของภาพนั้น) และ `keyframe_ok` (คำพูดของ user ตอนเลือก) |

@@ -36,7 +36,8 @@ MAX_EFFECTS, MAX_ATTEMPTS, MIN_SHARED_REGIONS, MIN_REGION = 3, 3, 2, 0.03
 SAME_BACKDROP, MAX_SAME_SETUP = 0.08, 3   # share of picture tiles that match; stills per camera position
 MAX_EVEN = 1       # words like smoothly and calmly per clip (proposed)
 SCENE_CUT = 0.25   # ffmpeg scene score that counts as a cut
-ACTIONS = ((5, 1), (10, 2), (15, 3), (30, 6))   # seconds up to -> main actions allowed
+MAX_SECONDS = 15   # one generation; clips of the same place that fit together belong in one
+ACTIONS = ((5, 1), (10, 2), (15, 4), (30, 6))   # seconds up to -> main actions allowed
 
 COLOR = {"warm": r"warm|golden|gold|amber|orange|tungsten",
          "cool": r"cool|cold|icy|blue|bluish|teal|cyan|silver|silvery"}
@@ -45,7 +46,10 @@ SOURCE = {"warm": r"candlelight|candlelit|firelight|golden hour",
 LIGHT = (r"light|lights|lighting|sunlight|daylight|lantern|lanterns|glow|shadow|shadows|"
          r"highlight|highlights|tone|tones|tint|cast|grade|image|palette|ambience|ambient|rim|haze")
 EMPTY = (r"cinematic|masterpiece|8k|4k quality|ultra[- ]?hd|hyper[- ]?realistic|best quality|high quality|award[- ]winning|"
-         r"photo-?realistic|make it realistic|mannequins?|placeholder|blender|3d render|render")
+         r"make it realistic")
+MUSE_BACKFIRES = r"mannequins?|placeholder|blender|render"   # Meta: these make people look like mannequins
+GRADE = (("เกรน", r"\bgrain\b"), ("ความสด", r"saturat|\bmuted\b|\brich colou?r"), ("สีเงา", r"\w shadows?\b"),
+         ("สีสว่างสีเดียว", r"only bright accent"), ("ผิว", r"\bskin\b"))   # references/prompts/seedance.md
 EFFECTS = {
     "film grain": r"\bgrain\b", "halation": r"halation", "bloom": r"\bbloom\b",
     "chromatic aberration": r"chromatic aberration|optical aberration|color fringing",
@@ -136,6 +140,11 @@ def slop_words(prompt):
             for m in sorted({m.lower() for m in re.findall(rf"\b(?:{pat})\b", prompt, re.I)})]
 
 
+def tone_free(prompt):
+    """The prompt without the lines that set the tone; soft and gentle are normal there."""
+    return re.sub(r"(?m)^(?:LIGHT|FINAL TONE)\b[^\n]*|\b(?:Look|Grade): [^\n.]*\.", " ", prompt)
+
+
 def even_words(prompt):
     """Movement with no effort in it, the wording that makes people move like puppets."""
     return [m.lower() for m in re.findall(rf"\b(?:{EVEN})\b", prompt, re.I)]
@@ -164,6 +173,7 @@ def slop_in(prompt, seconds=None):
     for kind, pat in (("คำลอย", rf"\b(?:{EMPTY})\b"), ("ผิวพลาสติก", PLASTIC), ("สั่งให้คนค้าง", FROZEN),
                       ("ยืนเหมือนหุ่น", LINEUP)):
         out += [f"{kind}: \"{m}\"" for m in sorted({m.group(0).lower() for m in re.finditer(pat, prompt, re.I)})]
+    prompt = tone_free(prompt)
     if len(even := even_words(prompt)) > MAX_EVEN:
         out.append(f"เรียบเหมือนเครื่อง: {', '.join(even)}")
     hedges = len(re.findall(rf"\b(?:{HEDGE})\b", prompt, re.I))
@@ -322,6 +332,14 @@ class Gate:
                 self.fail(name, 4, "looks มีสถานที่ที่ไม่มีคลิปไหนใช้: ชื่อต้องตรงกับ scene ของคลิป")
         for where, own in [*looks.items(), *([] if places <= set(looks) else [("project", d)])]:
             self.tone(where, own)
+        limit = d.get("max_seconds", MAX_SECONDS)
+        for a, b in zip(self.clips, self.clips[1:]):
+            both = [c.get("seconds") for c in (a, b)]
+            if (text(a.get("scene")) and a.get("scene") == b.get("scene") and all(type(n) in (int, float) for n in both)
+                    and type(limit) in (int, float) and sum(both) <= limit
+                    and not (text(a.get("output")) or text(b.get("output"))) and len(text(b.get("split_why"))) < 8):
+                self.fail(b.get("id"), 4, f"อยู่ที่เดียวกับ {a.get('id')} และรวมกันแค่ {sum(both):g} วินาที: "
+                                          "ทำเป็น gen เดียวเพื่อให้โทนตรงกัน หรือใส่เหตุใน split_why")
         self.kit = self.kit_line(d.get("kit"))
         if not isinstance(d.get("lighting"), dict):
             self.fail("project", 5, "ไม่มี lighting: ระบุแหล่งแสงหลักของแต่ละฉาก")
@@ -354,11 +372,11 @@ class Gate:
         dominant, lock = own.get("dominant"), text(own.get("color_lock"))
         if dominant not in ("warm", "neutral", "cool"):
             self.fail(where, 5, "dominant ต้องเป็น warm, neutral หรือ cool")
-        missing = [w for w in ("shadow", "highlight", "exposure", "skin") if w not in lock.lower()]
-        if missing or not re.search(rf"\b{dominant}\b", lock, re.I):
-            self.fail(where, 4, f"color_lock ต้องระบุโทน {dominant}, shadows, highlights, exposure และ skin")
-        for phrase in clash(lock, dominant) if dominant != "neutral" else []:
-            self.fail(where, 5, f"color_lock ขัดกับโทน {dominant} เอง: \"{phrase}\"")
+        missing = [name for name, pat in GRADE if not re.search(pat, lock, re.I)]
+        if missing or not lock.startswith("Grade: "):
+            self.fail(where, 4, f"color_lock ต้องเป็นประโยค Grade: ตาม references/prompts/seedance.md ขาด {', '.join(missing) or 'คำว่า Grade:'}")
+        if dominant in COLOR and not re.search(rf"\b(?:{COLOR[dominant]})\b", lock, re.I):
+            self.fail(where, 5, f"color_lock ไม่มีสีฝั่ง {dominant} ที่ user เลือก")
         if quote(own.get("look_approved")):
             self.claim(where, "เลือกโทน", own["look_approved"])
         else:
@@ -512,7 +530,14 @@ class Gate:
                 self.fail(cid, 4, "สองคลิปแรกเป็นตัวตั้งโทน ใช้ look_exception ไม่ได้")
             if lock and lock not in prompt:
                 self.fail(cid, 4, "ประโยค color_lock ไม่ตรงคำต่อคำ หรือไม่มี")
-            for phrase in clash(prompt.replace(lock, " ") if lock else prompt, dominant):
+            elif lock and prompt.find(lock) > len(prompt) / 3:
+                self.fail(cid, 4, "ประโยค Grade อยู่ท้ายเกินไป: ย้ายไปบรรทัดแรกๆ ของ prompt")
+            key = text((d.get("lighting") or {}).get(clip.get("scene")))
+            shots_only = prompt.replace(lock or "\0", " ").replace(key or "\0", " ")
+            named = {w.lower() for side in COLOR.values() for w in re.findall(rf"\b(?:{side})\b", lock, re.I)}
+            for phrase in clash(shots_only, dominant):
+                if named & set(re.findall(r"\w+", phrase.lower())):      # the grade itself names this color
+                    continue
                 self.fail(cid, 5, f"คำแสงสวนโทน {dominant}: \"{phrase}\"")
 
         locks, uses = d.get("locks") or {}, clip.get("uses")
@@ -561,6 +586,8 @@ class Gate:
             self.fail(cid, 7, "มีภาษาไทยนอกเครื่องหมายคำพูด: prompt ใช้อังกฤษ บทพูดอยู่ในเครื่องหมายคำพูด")
         for word in sorted({m.lower() for m in re.findall(rf"\b(?:{EMPTY})\b", prompt, re.I)}):
             self.fail(cid, 7, f"คำลอย: \"{word}\"")
+        if "muse" in text(d.get("model")).lower() and (bad := re.search(rf"\b(?:{MUSE_BACKFIRES})\b", prompt, re.I)):
+            self.fail(cid, 7, f"Muse ทำให้คนเหมือนหุ่นโชว์เมื่อเจอคำว่า \"{bad.group(0)}\" ลบออก")
         for hole in re.findall(r"\[[^\]\n]+\]", prompt):
             if not re.fullmatch(r"\[(?:Image|Video|Audio) ?\d+\]", hole, re.I):
                 self.fail(cid, 7, f"ยังไม่ได้เติมช่อง {hole}")
@@ -569,6 +596,7 @@ class Gate:
             bare = bare.replace(fixed, " ") if fixed else bare
         for kind, word in slop_words(bare):
             self.fail(cid, 15, f"slop ({kind}): \"{word}\" เขียนสิ่งที่กล้องเห็นแทน")
+        bare = tone_free(bare)
         if len(even := even_words(bare)) > MAX_EVEN:
             self.fail(cid, 12, f"ขยับเรียบเหมือนเครื่อง: {', '.join(even)} เกิน {MAX_EVEN} คำ บอกแรงหรือจุดสะดุดแทน")
         hedges = len(re.findall(rf"\b(?:{HEDGE})\b", bare, re.I))
