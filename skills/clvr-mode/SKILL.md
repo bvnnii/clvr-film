@@ -69,7 +69,7 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 
 ### ขั้น 2: Director
 
-อ่าน [clvr-director](../clvr-director/SKILL.md) เริ่มที่ **ขั้นออกแบบ**: เสนอแบบซีน 3 แบบพร้อมใบช็อต ให้ user เลือก เป็นจุดหยุดถามจุดเดียวก่อนถึงภาพนิ่ง แล้วเพิ่มชั้นการกำกับลงใน YAML:
+อ่าน [clvr-director](../clvr-director/SKILL.md) เริ่มที่ **ขั้นออกแบบ**: เสนอแบบซีน 3 แบบพร้อมภาพร่าง แล้วทำ **master storyboard** ทั้งเรื่องให้ user ดูและเลือกจากภาพ แล้วเพิ่มชั้นการกำกับลงใน YAML:
 
 - เพิ่ม blocking — ตำแหน่ง world-space, ทิศหัน, spatial relationship
 - เพิ่ม performance — emotional note, delivery, tempo, physicality
@@ -113,20 +113,22 @@ User brief
     │                                    │
     ▼                                    │
 [2. Director]                            │
-  scene design → shot design ★ user เลือก │
+  scene design → ภาพร่าง                  │
+  → master storyboard ★ user เลือก        │
   blocking + performance                 │
   pacing + transitions                   │
     │                                    │
     ▼                                    ◀
 [3. Cinematography]
   camera + lens + lighting
-  shot prompts + continuity
+  ภาพนิ่งจริงของทุกช็อต ★ user เลือก
+  shot prompts จากภาพที่เลือก + continuity
     │
     ▼
 [4. prompt-slop-check] ─── ไม่ผ่าน ──▶ เขียนใหม่
     │
     ▼
-Output: shot prompts ที่ CLEAR → keyframe → gen
+Output: shot prompts ที่ CLEAR → gen
     │
     ▼
 [5. video-slop-check] ─── ไม่ผ่าน ──▶ แก้แล้ว gen ใหม่
@@ -143,7 +145,7 @@ POST: CLEAR → ตัดต่อ
 2. สร้าง `project.json` ตาม [color lock](../../references/color/color-lock.md) ให้ user เลือกโทนของแต่ละสถานที่ถ้ายังไม่เลือก
 3. ใส่คลิปที่ gen แล้วเป็น `output` ด้วย คลิปที่สีไม่ตรงต้องแก้หรือให้ user รับก่อน
 4. **ห้ามข้ามขั้นผู้กำกับ** ช็อตที่มีคน ให้ทำขั้นออกแบบของ [ผู้กำกับ](../clvr-director/SKILL.md) ก่อน แล้วใส่ `design`, `turn` และ `staging` จากนั้นเลือกกล้อง เลนส์ และแสงของทุกช็อตจาก [เมนู](../../references/catalog.json) โดยไม่เปลี่ยนเนื้อเรื่อง
-5. รัน `production_gate.py` ทำตามบรรทัด `NEXT` ทีละข้อ ช็อตที่ยังไม่มี keyframe ต้องทำภาพนิ่งให้ user เลือกก่อน แล้วส่งเฉพาะคลิป READY
+5. รัน `production_gate.py` ทำตามบรรทัด `NEXT` ทีละข้อ งานที่ยังไม่มี storyboard ให้รัน `storyboard.py` จากภาพนิ่งที่มีอยู่ ให้ user เห็นทั้งเรื่องก่อน ช็อตที่ยังไม่มี keyframe ต้องทำภาพนิ่งให้ user เลือกก่อน แล้วส่งเฉพาะคลิป READY
 6. ได้คลิปใหม่ทุกครั้ง ให้รันใหม่ก่อนไปต่อ
 
 ## Partial pipeline

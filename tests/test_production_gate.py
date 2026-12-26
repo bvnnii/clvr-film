@@ -406,6 +406,62 @@ class GateTest(unittest.TestCase):
         self.p["clips"][0]["shots"][0]["seconds"] = 12
         self.assertEqual(self.gate(), 1, self.out)
 
+    def early(self):
+        """A plan with no video prompts yet."""
+        for c in self.p["clips"]:
+            c.pop("prompt")
+            c.pop("staging")
+
+    def test_no_choice_before_there_is_a_picture(self):
+        self.early()
+        for c in self.p["clips"]:
+            c["shots"][0].pop("keyframe")
+        self.assertEqual(self.gate(), 3, self.out)
+        self.assertIn("NEXT: ทำภาพร่างของ S01 ช็อต 1", self.out)
+
+    def test_after_the_storyboard_comes_the_still(self):
+        self.early()
+        for c in self.p["clips"]:
+            c["shots"][0].pop("keyframe")
+            c["shots"][0]["draft"] = "garden.png"
+        self.assertEqual(self.gate(), 3, self.out)
+        self.assertIn("NEXT: ทำ S01 ช็อต 1 เป็นภาพนิ่ง", self.out)
+
+    def test_video_prompt_is_written_from_the_chosen_still(self):
+        self.early()
+        self.assertEqual(self.gate(), 1, self.out)
+        self.assertIn("เขียนจากภาพนิ่งที่ user เลือกแล้ว", self.out)
+
+    def storyboard(self, *flags):
+        (self.dir / "p.json").write_text(json.dumps(self.p, ensure_ascii=False), encoding="utf-8")
+        r = subprocess.run([sys.executable, SCRIPT.parent / "storyboard.py", self.dir / "p.json", self.dir / "b.html", *flags],
+                           capture_output=True, text=True)
+        self.out = r.stdout + r.stderr
+        return r.returncode
+
+    def test_storyboard_page(self):
+        self.early()
+        self.p["title"] = "คืน <สุดท้าย>"
+        self.p["clips"][0]["shots"][0].pop("keyframe")
+        self.p["clips"][1]["shots"][0]["draft"] = {"file": self.garden("sheet.png", 9), "box": [0, 0, .5, .5]}
+        self.assertEqual(self.storyboard(), 0, self.out)
+        html = (self.dir / "b.html").read_text(encoding="utf-8")
+        self.assertIn("ยังไม่มีภาพ 1", self.out)
+        self.assertEqual((html.count("<figure"), html.count("data:image/jpeg")), (4, 3))
+        self.assertIn("คืน &lt;สุดท้าย&gt;", html)
+        self.assertIn("0:08–0:16", html)
+
+    def test_storyboard_shows_repeated_backdrops(self):
+        self.stills(self.garden("r1.png", 21), self.garden("r22.png", 21))
+        self.assertEqual(self.storyboard(), 0, self.out)
+        self.assertIn("ฉากหลังซ้ำกับ S01/1", (self.dir / "b.html").read_text(encoding="utf-8"))
+
+    def test_storyboard_missing_picture_or_scene(self):
+        self.p["clips"][0]["shots"][0]["draft"] = "nothere.png"
+        self.assertEqual(self.storyboard(), 2, self.out)
+        self.setUp()
+        self.assertEqual(self.storyboard("--scene", "roof"), 2, self.out)
+
     def test_board_works_before_any_prompt(self):
         for c in self.p["clips"]:
             c.pop("prompt")
@@ -688,7 +744,7 @@ class GateTest(unittest.TestCase):
         r = subprocess.run([sys.executable, SCRIPT, example], capture_output=True, text=True)
         self.assertEqual(r.returncode, 3, r.stdout + r.stderr)      # clean, waiting for keyframes
         self.assertNotIn("FAIL", r.stdout)
-        self.assertIn("NEXT: ทำ S01 ช็อต 1", r.stdout)
+        self.assertIn("NEXT: ทำภาพร่างของ S01 ช็อต 1", r.stdout)
 
     def test_hood_changes_between_clips(self):
         self.p["clips"][1]["start"]["hood"] = "hood up"

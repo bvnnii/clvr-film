@@ -34,13 +34,13 @@ Clover Film เป็น skill pack สำหรับ AI cinematic production �
 ### Pipeline
 
 ```
-clvr-screenwriter → clvr-director → clvr-cinematography → prompt-slop-check → gen → video-slop-check → ตัดต่อ
+clvr-screenwriter → clvr-director → (master storyboard) → clvr-cinematography → prompt-slop-check → gen → video-slop-check → ตัดต่อ
 ```
 
 | ขั้น | Skill | ทำอะไร |
 |---|---|---|
 | 1 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat sheet ส่ง YAML handoff |
-| 2 | **clvr-director** | เสนอแบบซีน 3 แบบกับใบช็อตให้เลือก แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
+| 2 | **clvr-director** | เสนอแบบซีน 3 แบบพร้อมภาพร่าง ทำ master storyboard ให้เลือกจากภาพ แล้ววาง blocking, staging, performance direction, จังหวะ, เสียง |
 | 3 | **clvr-cinematography** | วางมุมกล้อง แสง สี เขียน shot prompt เช็ก continuity |
 
 ใช้ครบ pipeline หรือข้ามไปขั้นที่ต้องการก็ได้:
@@ -91,6 +91,7 @@ clvr-screenwriter → clvr-director → clvr-cinematography → prompt-slop-chec
 |---|---|
 | วาง blocking | `วาง blocking ฉากจีบในร้านกาแฟ Mali นั่งฝั่งหน้าต่าง Fah ตรงข้าม` |
 | กำกับการแสดง | `กำกับฉากนี้ — Mali ตกใจแต่พยายามไม่แสดงออก` |
+| เห็นทั้งเรื่องเป็นภาพ | `ทำ master storyboard ของเรื่องนี้ให้ดูก่อน ยังไม่ต้องเขียน prompt` |
 | จัดจังหวะ | `ปรับจังหวะ beat sheet นี้ให้ build tension ช่วงกลาง [วาง YAML]` |
 
 ### Cinematography (ขั้น 3)

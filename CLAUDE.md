@@ -36,6 +36,7 @@ references/                         ← Shared knowledge base (all skills read f
 scripts/                            ← Shared tools (read-only)
   extract_palette.py                ← Palette extraction (requires Pillow + numpy)
   validate_shot_plan.py             ← Shot plan consistency checker (stdlib only)
+  storyboard.py                     ← Master storyboard: the planned film as pictures in one HTML page (Pillow + numpy)
   production_gate.py                ← Mandatory stage gate for 2+ clips (Pillow + numpy; ffmpeg for clips)
   slop_check.py                     ← Slop check for one prompt; frame sheet and motion hints for clips
 tests/                              ← test_production_gate.py
@@ -62,16 +63,17 @@ python3 scripts/validate_shot_plan.py /path/to/plan.json   # stdlib only, exit 0
 python3 scripts/production_gate.py project.json            # exit 0=PASS 1=FAIL 2=error 3=HOLD
 python3 scripts/production_gate.py project.json --board    # whole film as scenes and shots, before prompts exist
 python3 scripts/production_gate.py project.json --post     # exit 0 only when every clip may go to editing
+python3 scripts/storyboard.py project.json board.html       # master storyboard with pictures, before video prompts
 python3 scripts/slop_check.py prompt shot.txt --seconds 8 --proof proof.json   # exit 0=CLEAR 1=FAIL 3=HOLD
 python3 tests/test_production_gate.py                      # run after any change to the gate
 python3 scripts/extract_palette.py image.png --colors 6 --region "skin:100,200,300,400"  # JSON to stdout
 ```
 
-Scripts never change their inputs; `--sheet` writes one new image.
+Scripts never change their inputs; `--sheet` writes one new image and `storyboard.py` one new HTML file.
 
 ## Key design principles
 
-- **Design before prompts**: the user picks a scene pattern and a shot sheet first; everything after that is filled in by the AI until the keyframes.
+- **Design before prompts**: the user picks scenes and shots from pictures on the master storyboard first; everything after that is filled in by the AI until the keyframes.
 - **Three-scope hierarchy**: series → scene → shot. Each scope has distinct locked facts.
 - **World-space anchoring**: positions relative to set landmarks, not screen-left/right.
 - **Evidence over invention**: distinguish measured/observed/inferred/proposed. Never invent facts.

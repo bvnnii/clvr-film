@@ -125,12 +125,13 @@ Color lock: warm overall image at night. Shadows are deep neutral brown, soft an
 |---|---|
 | `kit` | กล้อง เลนส์ ฟิลเตอร์ ชุดเดียวทั้งเรื่อง เลือกจาก [เมนู](../catalog.json) ด่านแปลงเป็นประโยค `Look:` ที่ต้องอยู่ในทุก prompt ห้ามใส่ชื่อรุ่นใน prompt |
 | `lighting` | แหล่งแสงหลักของแต่ละฉาก วลีนี้ต้องอยู่ในทุก prompt ของฉากนั้น |
-| `shots` | ทุกช็อต: `size`, `angle`, `move`, `rig`, `light` เขียนสั้นเป็นคำเดียวได้ เช่น `"size": "WS"` ด่านจะหาคำใน prompt เอง หรือเป็น `{pick, cue}` โดย `pick` มาจากเมนูและ `cue` คือคำที่ใช้จริงใน prompt บวก `mm`, `seconds`, `reveals`, `viewpoint` (วลีใน prompt ว่ากล้องอยู่ตรงไหน ไกลแค่ไหน), `keyframe` (ไฟล์ภาพนิ่งที่แนบใน `labels`), `keyframe_prompt` (prompt ของภาพนั้น) และ `keyframe_ok` (คำพูดของ user ตอนเลือก) |
+| `shots` | ทุกช็อต: `size`, `angle`, `move`, `rig`, `light` เขียนสั้นเป็นคำเดียวได้ เช่น `"size": "WS"` ด่านจะหาคำใน prompt เอง หรือเป็น `{pick, cue}` โดย `pick` มาจากเมนูและ `cue` คือคำที่ใช้จริงใน prompt บวก `mm`, `seconds`, `reveals`, `draft` (ภาพร่างสำหรับ storyboard), `key` (ภาพจำของซีน), `viewpoint` (วลีใน prompt ว่ากล้องอยู่ตรงไหน ไกลแค่ไหน), `keyframe` (ไฟล์ภาพนิ่งที่แนบใน `labels`), `keyframe_prompt` (prompt ของภาพนั้น) และ `keyframe_ok` (คำพูดของ user ตอนเลือก) |
 | `can_continue`, `max_chars` | เอาจาก adapter ของโมเดลและ host ที่ใช้ เอกสารไม่ระบุเพดานให้ใส่ `null` |
 | `locks` / `uses` | ข้อความที่ต้องเหมือนเดิมคำต่อคำ / อันไหนอยู่ในช็อตนี้ |
 | `marks` | จุดจำเฉพาะตัวของตัวละครแต่ละคน วลีต้องอยู่ใน `locks` และไม่ซ้ำกัน เช่น `{"MALI": "small mole beneath her left eye"}` |
 | `shots[].cut` | `{pick, why}` ช็อตนี้ต่อจากช็อตก่อนด้วยอะไร ทุกช็อตยกเว้นช็อตแรกของเรื่อง เหตุผลห้ามซ้ำ ([AI slop ข้อ 10](../ai-slop.md)) |
 | `looks` | โทนของแต่ละสถานที่ ดูหัวข้อ 3 |
+| `title`, `format`, `designs[].title / change / poster` | ใช้ในหน้า storyboard: ชื่อเรื่อง สัดส่วนภาพ เช่น `"16:9"` ชื่อซีน สิ่งที่เปลี่ยน และภาพจำ |
 | `labels` | ไฟล์ที่แนบกับคลิปนี้จริง ใช้ได้ทั้ง `@Image1` และ `@ชื่อไฟล์.png` หนึ่งภาพมีหนึ่งหน้าที่ |
 | `references[].shows` | สภาพที่เห็นในภาพ เช่น `{"hood": "hood down"}` ต้องตรงกับ `start` ของคลิปที่แนบ |
 | `link` | `new` คลิปแรกเท่านั้น / `previous` / `color_frame` |

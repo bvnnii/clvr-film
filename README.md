@@ -31,14 +31,14 @@
 | ลำดับ | ขั้น | Skill | คุณต้องทำอะไร |
 |---|---|---|---|
 | 1 | เขียนบท | `clvr-screenwriter` | |
-| 2 | ออกแบบซีนและช็อต วาง blocking | `clvr-director` | **เลือกแบบซีนและใบช็อต** |
-| 3 | เขียน shot prompt | `clvr-cinematography` | |
-| 4 | ตรวจ prompt ก่อน gen | `prompt-slop-check` | |
-| 5 | ทำภาพนิ่งของช็อต | `clvr-cinematography` | **เลือกภาพนิ่ง** |
+| 2 | ออกแบบซีน ทำภาพร่างและ master storyboard | `clvr-director` | **ดูทั้งเรื่องเป็นภาพ แล้วเลือก** |
+| 3 | ทำภาพนิ่งจริงของช็อต | `clvr-cinematography` | **เลือกภาพนิ่ง** |
+| 4 | เขียน shot prompt จากภาพที่เลือก | `clvr-cinematography` | |
+| 5 | ตรวจ prompt ก่อน gen | `prompt-slop-check` | |
 | 6 | gen วิดีโอ แล้วตรวจคลิป | `video-slop-check` | |
 | 7 | ตัดต่อ เมื่อทุกคลิปผ่าน | | |
 
-> มี input พร้อมแล้ว เริ่มจากขั้นกลางได้ แต่ข้ามการเลือกแบบซีน ภาพนิ่ง และการตรวจ slop ไม่ได้
+> มี input พร้อมแล้ว เริ่มจากขั้นกลางได้ แต่ข้าม storyboard ภาพนิ่ง และการตรวจ slop ไม่ได้
 
 ## Skills
 
@@ -46,7 +46,7 @@
 |---|---|
 | **clvr-mode** | **Orchestrator** — รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default entry point) |
 | **clvr-screenwriter** | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
-| **clvr-director** | เสนอแบบซีน 3 แบบพร้อมใบช็อตให้เลือก แล้ววาง blocking staging performance และจังหวะ |
+| **clvr-director** | เสนอแบบซีน 3 แบบพร้อมภาพร่าง ทำ master storyboard ทั้งเรื่อง แล้ววาง blocking staging performance และจังหวะ |
 | **clvr-cinematography** | วางมุมกล้อง แสง สี แตกช็อต เขียน prompt เช็กความต่อเนื่อง |
 | **prompt-slop-check** | **บังคับก่อน gen** ตรวจ prompt ภาพนิ่งและวิดีโอทุกครั้งไม่ให้เป็น AI slop |
 | **video-slop-check** | **บังคับก่อนตัดต่อ** ตรวจคลิปทีละช็อต ทุกคลิปต้องผ่าน |
@@ -123,7 +123,7 @@ Skill pack มี reference files 51 ไฟล์ ครอบคลุม:
 
 ## หลักการออกแบบ
 
-- **Design before prompts** — เลือกแบบซีนและใบช็อตก่อน แล้วค่อยเขียน prompt
+- **See before you choose** — เห็นทั้งเรื่องเป็นภาพใน master storyboard ก่อนเลือก แล้วค่อยเขียน prompt
 - **Three-scope hierarchy** — series &rarr; scene &rarr; shot แต่ละ scope ล็อกข้อเท็จจริงของตัวเอง
 - **World-space anchoring** — ระบุตำแหน่งจาก landmark ในฉาก ไม่ใช่ซ้าย/ขวาของจอ
 - **Evidence over invention** — แยก measured / observed / inferred / proposed ไม่แต่งข้อเท็จจริง
@@ -147,7 +147,7 @@ clvr-film/
 │   └── video-slop-check/             ← ด่านก่อนตัดต่อ: ตรวจคลิปทุกคลิป
 ├── examples/                         ← ตัวอย่าง output ครบ pipeline
 ├── references/                       ← ฐานความรู้ 51 ไฟล์
-├── scripts/                          ← เครื่องมือ (palette extraction, plan validation, production gate, slop check)
+├── scripts/                          ← เครื่องมือ (storyboard, palette extraction, plan validation, production gate, slop check)
 ├── assets/                           ← SVG assets
 ├── agents/openai.yaml                ← OpenAI agent config
 ├── LICENSE                           ← MIT
@@ -188,7 +188,10 @@ python3 scripts/validate_shot_plan.py plan.json
 # ด่านบังคับก่อน gen งาน 2 คลิปขึ้นไป
 python3 scripts/production_gate.py project.json   # เริ่มจาก examples/production-project.json
 
-# ดูทั้งเรื่องในหน้าเดียว ใช้ได้ก่อนมี prompt
+# master storyboard: ทั้งเรื่องเป็นภาพในหน้าเดียว
+python3 scripts/storyboard.py project.json storyboard.html
+
+# ดูทั้งเรื่องเป็นข้อความ หาแบบซีนที่ซ้ำ
 python3 scripts/production_gate.py project.json --board
 
 # ภาพเทียบสีคลิปให้ดูด้วยตา

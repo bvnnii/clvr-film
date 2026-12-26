@@ -57,6 +57,25 @@ The same empty location as the supplied image, photographed from beside [opposit
 Reference photographs of one [prop]: front, three-quarter, side, and [detail or underside]. [Dimensions relative to a hand], [material], [color], [distinctive mark and its exact position]. Same object and scale in every view. Plain background, soft even light, no hands, no added text.
 ```
 
+### ภาพร่างสำหรับ storyboard
+
+ใช้ตอนวางแผน ก่อนเขียน prompt วิดีโอ ให้ user เห็นว่าเรื่องเล่าอย่างไร **ภาพร่างไม่ใช่ภาพจริง** หน้า มือ และชุดเพี้ยนได้ แต่ฉาก มุม ระยะ และสิ่งที่กำลังเกิดต้องอ่านออก
+
+ทำซีนละ 1 แผ่น แล้วตัดเป็นช่อง ประหยัดกว่าทำทีละภาพ และคนกับฉากมีโอกาสเข้าชุดกันมากกว่า [เสนอ ยังไม่ได้ทดสอบเทียบ]
+
+```text
+A storyboard sheet of [N] film frames in a [rows x columns] grid, thin black gaps, every frame [16:9]. The same [people] and the same [place] in all frames. Every frame is photographed from a different camera position, so the background changes each time.
+Frame 1: [size, where the camera stands]. [Who is caught halfway through what, which foot, hip or hand carries the weight].
+Frame 2: ...
+Light: [source]. No text, numbers, arrows or labels.
+```
+
+- ใส่ใน `shots[].draft` เป็น `{"file": "S03-sheet.png", "box": [0, 0, 0.5, 0.5]}` ชื่อช็อต เวลา และคำอธิบายให้ `storyboard.py` ใส่เอง อย่าให้โมเดลภาพเขียนตัวหนังสือ
+- ทำเครื่องหมาย `"key": true` ให้ภาพจำของซีน 1 ช็อต ถ้าทั้งซีนไม่มีภาพไหนน่าจำ ให้กลับไปแก้ซีน
+- `reveals` เขียนไม่เกิน 1 บรรทัด บอกสิ่งที่เห็น ไม่ใช่ความหมาย
+- ทดสอบก่อนส่ง: ปิดข้อความทั้งหมด ดูภาพเรียงกันแล้วยังเล่าเรื่องได้
+- **ห้ามใช้แผ่น storyboard เป็นภาพตั้งต้นของวิดีโอ** ภาพร่างที่ user ชอบให้ใช้เป็นแนวองค์ประกอบ แล้วทำ keyframe จริงตามหัวข้อถัดไป
+
 ### Keyframe ภาพนิ่งของช็อต
 
 หนึ่งภาพต่อหนึ่งช็อต เป็น**วินาทีที่กำลังเกิดเรื่อง** ไม่ใช่ท่าก่อนเริ่ม ทำ 3–5 แบบ ให้ user เลือกหนึ่ง

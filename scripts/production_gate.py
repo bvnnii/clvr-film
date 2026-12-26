@@ -279,7 +279,7 @@ class Gate:
         self.fails, self.holds, self.claims, self.states = [], [], [], {}
         self.patches, self.hashes, self.kit, self.plan = {}, {}, "", []
         self.stills, self.cuts, self.undesigned = [], [], []
-        self.pictures, self.setups = [], {}
+        self.pictures, self.setups, self.unseen = [], {}, []
 
     def look(self, clip):
         """Color rule of this place, or the one for the whole film."""
@@ -444,8 +444,11 @@ class Gate:
         if still and still != "user supplied" and any(text(p.get("weight")) not in ("", "unseen") for p in seen) \
                 and pick(shot, "size") not in ("ECU", "INSERT") and not re.search(rf"\b(?:{BODY})\b", still, re.I):
             self.fail(cid, 14, f"ช็อต {n}: keyframe_prompt ไม่ได้บอกว่าน้ำหนักตัวอยู่ตรงไหน จะได้ท่ายืนของภาพอ้างอิงแทน")
-        tag = next((t for t, f in (clip.get("labels") or {}).items() if f == name), None)
-        if not tag or tag not in prompt:
+        if not prompt:
+            tag = None      # the still is chosen first; the video prompt is written from it
+        else:
+            tag = next((t for t, f in (clip.get("labels") or {}).items() if f == name), None)
+        if prompt and (not tag or tag not in prompt):
             self.fail(cid, 14, f"ช็อต {n}: {name} ไม่ได้แนบใน labels หรือไม่ได้อ้างใน prompt")
         if quote(shot.get("keyframe_ok")):
             self.claim(cid, f"อนุมัติ keyframe ช็อต {n}", shot["keyframe_ok"])
@@ -490,7 +493,7 @@ class Gate:
         own, link = self.look(clip), clip.get("link")
         lock, dominant = text(own.get("color_lock")), own.get("dominant")
         if not prompt:
-            return self.fail(cid, 7, "ไม่มี prompt")
+            return self.fail(cid, 7, "ไม่มี prompt: เขียนจากภาพนิ่งที่ user เลือกแล้ว")
         if not text(clip.get("scene")):
             self.fail(cid, 9, "ไม่มี scene")
         excused = quote(clip.get("look_exception"))
@@ -613,7 +616,10 @@ class Gate:
         pattern = text(chosen.get("pattern"))
         if pattern and pattern not in SCENES and not re.match(r"custom: *\S.{7,}", pattern):
             self.fail(cid, 12, f"แบบซีนต้องเป็น {', '.join(SCENES)} หรือ \"custom: เหตุผล\"")
-        if not pattern or not quote(chosen.get("ok")):
+        blank = [n for n, s in enumerate(clip.get("shots") or [], 1) if isinstance(s, dict) and not (s.get("draft") or s.get("keyframe"))]
+        if blank or not clip.get("shots"):
+            self.unseen.append(f"{cid} ช็อต {', '.join(map(str, blank)) or 'ทั้งหมด'}")
+        if blank or not clip.get("shots") or not pattern or not quote(chosen.get("ok")):
             self.undesigned.append(cid)
         else:
             self.claim(cid, "เลือกแบบซีนและใบช็อต", chosen["ok"])
@@ -771,6 +777,14 @@ class Gate:
             if not text(clip.get("id")) or cid in seen:
                 self.fail(cid, 9, "id ว่างหรือซ้ำ")
             self.design(clip, cid)
+            if not text(clip.get("prompt")) and not text(clip.get("output")):
+                waiting = len(self.stills)
+                for n, shot in enumerate(clip.get("shots") or [], 1):
+                    if isinstance(shot, dict):
+                        self.keyframe(clip, cid, n, shot, "")
+                if cid in self.undesigned or len(self.stills) > waiting:
+                    seen.append(cid)
+                    continue
             self.prompt(i, clip, cid, seen)
             self.staging(clip, cid)
             self.shots(i, clip, cid)
@@ -862,7 +876,9 @@ def main():
     print(f"LOCKED: {', '.join(group['locked']) or '-'}")
     waiting = bool(gate.holds) or not group["ready"] and len(group["ok"]) < len(gate.states)
     verdict, exit_code = ("FAIL", 1) if gate.fails else ("HOLD", 3) if waiting else ("PASS", 0)
-    if gate.undesigned:
+    if gate.unseen:
+        step = (f"ทำภาพร่างของ {gate.unseen[0]} ใส่ใน shots[].draft แล้วรัน storyboard.py ให้ user เห็นภาพก่อนเลือกแบบซีน")
+    elif gate.undesigned:
         step = (f"เสนอแบบซีน 3 แบบที่ต่างกันสำหรับ {gate.undesigned[0]} พร้อมใบช็อต ให้ user เลือก ใส่ใน designs "
                 "ห้ามเขียน prompt ต่อก่อนเลือก")
     elif gate.fails:
