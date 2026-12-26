@@ -23,7 +23,6 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 | [clvr-cinematography](skills/clvr-cinematography/SKILL.md) | วางมุมกล้อง แสง สี แตกช็อต เขียนพรอมต์ เช็กความต่อเนื่อง |
 | [prompt-slop-check](skills/prompt-slop-check/SKILL.md) | **บังคับก่อน gen** ตรวจ prompt ภาพนิ่งและวิดีโอไม่ให้เป็น AI slop |
 | [video-slop-check](skills/video-slop-check/SKILL.md) | **บังคับก่อนตัดต่อ** ตรวจคลิปจริงทีละช็อต ทุกคลิปต้องผ่าน |
-| [clvr-idea](skills/clvr-idea/SKILL.md) | **เริ่มที่นี่ถ้ายังไม่มีไอเดีย หรือมี story แล้วแต่ซีนธรรมดา** สุ่มตัวเลือกจาก[คลัง](references/screenwriting/idea-index.md) แล้วจับคู่ด้วยเหตุผล |
 | [clvr-help](skills/clvr-help/SKILL.md) | ถามวิธีใช้ ขอตัวอย่าง prompt ดู route tree |
 | [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md) | เขียนบท สร้างตัวละคร แตก beat เขียนไดอะล็อก ส่ง YAML handoff |
 | [clvr-director](skills/clvr-director/SKILL.md) | วาง blocking staging performance direction จัดจังหวะ |
@@ -31,7 +30,7 @@ description: "Clover Film — AI cinematic production skill pack. Full pipeline:
 ## Pipeline
 
 ```
-Idea ★ → Brief → Screenwriter → scene design ★ → shot design ★ → Cinematography
+Brief → Screenwriter → scene design ★ → shot design ★ → Cinematography
       → prompt-slop-check → keyframe ★ → gen → video-slop-check → ตัดต่อ
 ```
 
@@ -40,7 +39,7 @@ Idea ★ → Brief → Screenwriter → scene design ★ → shot design ★ →
 ## Shared resources
 
 - `references/` — knowledge base (camera, lens, film, lighting, color, composition, prompts, screenwriting)
-- `scripts/` — read-only tools (`idea_draw.py`, `extract_palette.py`, `validate_shot_plan.py`, `production_gate.py`, `slop_check.py`)
+- `scripts/` — read-only tools (`extract_palette.py`, `validate_shot_plan.py`, `production_gate.py`, `slop_check.py`)
 - `assets/` — SVG assets
 
 ## Routing
@@ -48,7 +47,6 @@ Idea ★ → Brief → Screenwriter → scene design ★ → shot design ★ →
 บอกสิ่งที่ต้องการ แล้วระบบจะ route ไปยัง skill ที่ถูกต้อง:
 
 - brief ภาษาคนไม่ระบุขั้น / ต้องการครบ pipeline → [clvr-mode](skills/clvr-mode/SKILL.md) **(default)**
-- คิดไอเดียไม่ออก / หาคอนเซปต์ / มีแต่ lore / มี story แล้วแต่ซีนธรรมดา → [clvr-idea](skills/clvr-idea/SKILL.md)
 - เขียนบท / สร้างตัวละคร / แตก beat → [clvr-screenwriter](skills/clvr-screenwriter/SKILL.md)
 - วาง blocking / กำกับฉาก / จัดจังหวะ → [clvr-director](skills/clvr-director/SKILL.md)
 - แตกช็อต / เขียน prompt / เช็กความต่อเนื่อง / look bible → [clvr-cinematography](skills/clvr-cinematography/SKILL.md)

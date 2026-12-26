@@ -12,7 +12,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 SKILL.md                            ← Pack entry point (routes to skills below)
 skills/
   clvr-mode/SKILL.md                ← Orchestrator: รับ brief แล้ววิ่ง pipeline ให้จบอัตโนมัติ (default)
-  clvr-idea/SKILL.md                ← Idea: story, scene and shot ideas drawn at random from the library, before any script
   clvr-cinematography/SKILL.md      ← Main DP skill: routing, shot prompts, look bibles, continuity
   clvr-help/SKILL.md                ← Navigator: help, examples, troubleshooting
   clvr-screenwriter/SKILL.md        ← Screenwriter: story structure, characters, scenes, YAML handoff
@@ -31,16 +30,15 @@ references/                         ← Shared knowledge base (all skills read f
   color/                            ← palette-extraction.md, color-lock.md
   composition/                      ← coverage.md
   continuity/                       ← shot-plan-validation.md, output-review.md
-  screenwriting/                    ← story-structure.md, character-bible.md, idea-library.json (stories and devices for idea_draw.py; read it only through the script), idea-index.md (generated, for people to browse), idea-deck.json (four-card mode), location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
+  screenwriting/                    ← story-structure.md, character-bible.md, location-prop-bible.md, scene-writing.md, handoff-format.md, dialogue-patterns.md, genre-conventions.md, twists-foreshadowing.md
   directing/                        ← scene-patterns.md, shot-patterns.md, scene-design.md, blocking-staging.md, performance-direction.md, pacing-transitions.md
   sound/                            ← sound-design.md
 scripts/                            ← Shared tools (read-only)
   extract_palette.py                ← Palette extraction (requires Pillow + numpy)
   validate_shot_plan.py             ← Shot plan consistency checker (stdlib only)
   production_gate.py                ← Mandatory stage gate for 2+ clips (Pillow + numpy; ffmpeg for clips)
-  idea_draw.py                      ← Random draw from idea-library.json or idea-deck.json; `index` rebuilds idea-index.md (stdlib only)
   slop_check.py                     ← Slop check for one prompt; frame sheet and motion hints for clips
-tests/                              ← test_production_gate.py, test_idea_draw.py
+tests/                              ← test_production_gate.py
 assets/                             ← SVG assets
 agents/openai.yaml                  ← OpenAI agent config
 .claude/skills/                     ← Symlinks to skills/ for Claude Code auto-discovery
@@ -66,9 +64,6 @@ python3 scripts/production_gate.py project.json --board    # whole film as scene
 python3 scripts/production_gate.py project.json --post     # exit 0 only when every clip may go to editing
 python3 scripts/slop_check.py prompt shot.txt --seconds 8 --proof proof.json   # exit 0=CLEAR 1=FAIL 3=HOLD
 python3 tests/test_production_gate.py                      # run after any change to the gate
-python3 scripts/idea_draw.py real --n 5 --mix --for mv      # candidate pairs; add --story "<scene>" --kind scene|shot when the story exists
-python3 scripts/idea_draw.py index                         # rebuild idea-index.md after editing the library
-python3 tests/test_idea_draw.py                            # run after any change to the library or the draw
 python3 scripts/extract_palette.py image.png --colors 6 --region "skin:100,200,300,400"  # JSON to stdout
 ```
 

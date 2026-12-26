@@ -24,8 +24,6 @@ Orchestrator ของ clvr-film skill pack. รับ brief จาก user แ�
 
 | Input ที่ user ให้มา | เริ่มที่ขั้น |
 |---|---|
-| ไม่มีไอเดีย หรือมีแค่เพลง ตัวละคร หรือ lore | **[Idea](../clvr-idea/SKILL.md)** (ก่อนขั้น 1) |
-| มี story หรือบทแล้ว แต่ซีนหรือช็อตธรรมดา หรือขอไอเดียซีน/ช็อต | **[Idea](../clvr-idea/SKILL.md#มี-story-แล้ว)** ทาง "มี story แล้ว" (ก่อนขั้น 2 และ story ถูกล็อก) |
 | ไอเดีย / brief ภาษาคน | **Screenwriter** (ขั้น 1) |
 | Beat sheet / script / YAML handoff จาก screenwriter | **Director** (ขั้น 2) |
 | Script + blocking / YAML handoff จาก director | **Cinematography** (ขั้น 3) |
